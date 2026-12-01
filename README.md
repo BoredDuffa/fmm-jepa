@@ -63,7 +63,13 @@ At 8,000 updates, FMM-JEPA took **48 minutes longer on average** than wide ViT. 
 
 A later single-seed replay reduced full-update time by **3.8%** with tiled local attention and left the model slower than wide ViT. [Speed study and limits](docs/SPEED.md)
 
+I’m currently working on a targeted speed-up for the training implementation. After that, I plan a larger optimization pass to improve throughput further and test whether the accuracy gain holds at equal GPU time.
+
 [Full figure atlas](results/fmm_jepa_figure_atlas.pdf) · [Figure index and tables](results/README.md) · [Cite this project](CITATION.cff)
+
+## Longer-term research direction
+
+My goal is to develop methods and tools for building joint-embedding models that learn useful latent spaces for reasoning, prediction, and other tasks. One application I’m particularly interested in exploring is a model for detecting structural breaks in time series, where the statistical process generating the data changes over time.
 
 ## License
 
