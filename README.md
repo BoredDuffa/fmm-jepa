@@ -1,0 +1,70 @@
+# FMM-JEPA
+
+**A learned global–local encoder for self-supervised vision. In 24 paired Food101 runs, it improved frozen-probe accuracy by 2.49 percentage points over a near-parameter-matched ViT.**
+
+Use the trained image encoder, audit every seed, or try a new attention variant from a notebook.
+
+[Get embeddings](notebooks/02_image_embeddings.ipynb) · [Recompute the result](notebooks/01_audit_food101.ipynb) · [Try a training update](notebooks/03_training_sandbox.ipynb) · [Read the model card](MODEL_CARD.md) · [Contribute](CONTRIBUTING.md)
+
+## The result
+
+| Encoder | Trainable parameters | Mean frozen linear-probe top-1 |
+| --- | ---: | ---: |
+| **FMM-JEPA** | 2,361,624 | **18.98%** |
+| Standard ViT | 2,263,296 | 16.64% |
+| Wide ViT (primary control) | 2,361,856 | 16.49% |
+
+The paired 95% interval against wide ViT was **+1.78 to +3.20 percentage points**, above the prespecified **+0.5** target. FMM-JEPA led the wide control in **22 of 24 seeds**. Each model trained for **8,000 successful optimizer updates** and was evaluated on the same **5,050 fixed Food101 test images**.
+
+[![Mean frozen linear-probe accuracy by encoder and paired confidence intervals for the gains. The primary interval clears the 0.5-point target.](results/figures/01_primary-effect.png)](results/fmm_jepa_figure_atlas.pdf)
+
+The interval describes training-seed variation under this Food101 protocol. Prior use of the fixed test images could only be partially audited. The result establishes a within-study representation gain. The absolute scores reflect this small-scale training setup.
+
+## How it works
+
+The encoder splits an image into patches. Each block learns how much to use two kinds of context. A **global branch** summarizes all visible patches using learned query and key features. A **local branch** uses exact softmax over visible neighbors on the original patch grid. A learned gate mixes their contributions separately for each attention head. During JEPA training, a predictor uses the visible context to predict embeddings of masked patches from a moving-average target encoder.
+
+```mermaid
+flowchart LR
+    A["Visible image patches"] --> B["Learned global summaries"]
+    A --> C["Local softmax on the patch grid"]
+    B --> D["Learned per-head gate"]
+    C --> D
+    D --> E["Patch embeddings"]
+    E --> F["Mean pooling for image embeddings"]
+```
+
+[Architecture and experiment protocol](docs/STUDY.md)
+
+## Run it
+
+Use Python 3.10 or later. Start JupyterLab **from the repository root**. The audit runs on CPU and takes seconds. The embedding notebook is a short CPU example and accepts a local image path. It ships with the trained FMM-JEPA encoder and both controls from the first registered seed. It needs no Food101 download.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m jupyterlab
+```
+
+| If you want to… | Start here |
+| --- | --- |
+| See how the reported numbers were calculated | [Audit the 72 Food101 readouts](notebooks/01_audit_food101.ipynb) |
+| Use the model on your own image | [Load the trained encoder and extract embeddings](notebooks/02_image_embeddings.ipynb) |
+| Compare the three encoders on your own labeled images | [Run a small frozen-probe experiment](notebooks/04_compare_on_your_images.ipynb) |
+| Change the mixer or check a new training idea | [Run a short, matched JEPA training example](notebooks/03_training_sandbox.ipynb) |
+| Inspect the actual local and global operators | [Baseline operator](recovered_source/experiments/19_compute_and_gate/operator.ipynb) · [Learned feature definitions](recovered_source/experiments/18_learned_kernel/operator.ipynb) |
+
+## Speed is the next question
+
+At 8,000 updates, FMM-JEPA took **48 minutes longer on average** than wide ViT. Median throughput was **45.5 vs. 52.1 images/s**. The timing breakdown places nearly all the overhead in model compute. The key follow-up is whether a faster implementation preserves the accuracy gain at **equal GPU time**.
+
+[![Matched accuracy gain and extra training minutes for each seed. FMM-JEPA typically gains accuracy and uses about 48 extra minutes.](results/figures/12_time-and-accuracy.png)](results/figures/11_training_step_components.png)
+
+A later single-seed replay reduced full-update time by **3.8%** with tiled local attention and left the model slower than wide ViT. [Speed study and limits](docs/SPEED.md)
+
+[Full figure atlas](results/fmm_jepa_figure_atlas.pdf) · [Figure index and tables](results/README.md) · [Cite this project](CITATION.cff)
+
+## License
+
+The project code, documentation and released encoder tensors are under the [MIT License](LICENSE). Food101 images are obtained separately from the dataset provider.

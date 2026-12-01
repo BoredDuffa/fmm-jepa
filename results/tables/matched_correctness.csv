@@ -1,0 +1,9 @@
+control,outcome,decisions,total_matched_decisions,percent
+vit,Both correct,11832,121200,9.762376237623762
+vit,FMM-JEPA only correct,11170,121200,9.216171617161717
+vit,Control only correct,8341,121200,6.882013201320132
+vit,Both incorrect,89857,121200,74.13943894389439
+vit_wide,Both correct,11753,121200,9.697194719471947
+vit_wide,FMM-JEPA only correct,11249,121200,9.281353135313532
+vit_wide,Control only correct,8233,121200,6.792904290429043
+vit_wide,Both incorrect,89965,121200,74.22854785478548

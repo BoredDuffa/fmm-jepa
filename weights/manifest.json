@@ -1,0 +1,34 @@
+{
+  "encoder": "ema_target",
+  "encoders": {
+    "kernel": {
+      "bytes": 7668528,
+      "checkpoint_sha256": "bcbe8f9ce0b63324d3c2c3b6e214db3925a2e8aba90e4307444054ea9e9e7add",
+      "encoder_state_sha256": "a19973e779f40d14eaccb802219a6a5f698473ec11747d760d9bfb3c202d842a",
+      "filename": "kernel-s2026111801-u8000-ema.safetensors",
+      "seed_frozen_linear_probe_accuracy_percent": 19.04950495049505,
+      "sha256": "84d5cc021e448c411d6ca5fc1f0e848e577962aa17c4c29b57ddee04dbf57f2a"
+    },
+    "vit": {
+      "bytes": 7272312,
+      "checkpoint_sha256": "62259b8fbe49e1c10a25d2622476c1acf4f98d1fa012fc415019cc294659a0f0",
+      "encoder_state_sha256": "f0894151ed7df857f6430364d42c4dba75dc7337dc8668ef477610a71916771d",
+      "filename": "vit-s2026111801-u8000-ema.safetensors",
+      "seed_frozen_linear_probe_accuracy_percent": 14.336633663366335,
+      "sha256": "61f9c1b2ddc8212d79a25b1ee3d984d1f693bd3bebec682d3de68708d2f078e2"
+    },
+    "vit_wide": {
+      "bytes": 7666560,
+      "checkpoint_sha256": "3dde54535a35da9973b4ca2829246bf13b7117ba50326facc20fe1f44898a501",
+      "encoder_state_sha256": "32f1d2bdca0f985b7bac0ad717efb43f5a79f67dc8b3d6640e9c0361609bfb94",
+      "filename": "vit_wide-s2026111801-u8000-ema.safetensors",
+      "seed_frozen_linear_probe_accuracy_percent": 14.633663366336632,
+      "sha256": "93c077cc2dccc15747f21004b1399dbf5149a0b3850a0d2c54c0c90f45d71699"
+    }
+  },
+  "schema": "fmm-jepa-encoder-release/v1",
+  "seed": 2026111801,
+  "selection": "first registered confirmation seed, same seed in every arm",
+  "study_run_id": "two-gpu-confirmation-20261117-001",
+  "successful_updates": 8000
+}

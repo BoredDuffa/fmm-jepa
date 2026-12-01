@@ -1,0 +1,9 @@
+.DS_Store
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+artifacts/
+checkpoints/
+*.pt
+*.pth
+*.tmp

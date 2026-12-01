@@ -1,0 +1,93 @@
+{
+  "effect_unit": "percentage_points",
+  "gain_exceeds_0_5pp_at_95pct_confidence": true,
+  "historical_final_test_freshness": [
+    "UNVERIFIED_HISTORICAL_LEDGER_INCOMPLETE"
+  ],
+  "inferential_status": "DEFINED",
+  "inferential_unit": "independent paired training seed",
+  "limitations": [
+    "Inference is conditional on the fixed dataset, memberships and training/readout protocol.",
+    "A positive interval and a lower bound above 0.5 pp are separate claims.",
+    "Development comparisons retain development status.",
+    "Nonsignificance does not establish equivalence."
+  ],
+  "mean_accuracy_percent": {
+    "kernel": 18.97854785478548,
+    "vit": 16.644389438943893,
+    "vit_wide": 16.49009900990099
+  },
+  "mean_difference_pp": 2.4884488448844877,
+  "observed_mean_at_least_0_5pp": true,
+  "pair_count": 24,
+  "pair_outcomes": {
+    "declines": 2,
+    "improvements": 22,
+    "ties": 0
+  },
+  "paired_ci95_pp": [
+    1.7809020632431967,
+    3.1959956265257787
+  ],
+  "paired_differences_pp": [
+    4.415841584158416,
+    1.9009900990098991,
+    1.10891089108911,
+    3.326732673267326,
+    4.2772277227722775,
+    3.029702970297027,
+    4.792079207920795,
+    1.0693069306930667,
+    2.3564356435643568,
+    1.9603960396039604,
+    -1.1881188118811892,
+    2.5148514851485135,
+    3.445544554455445,
+    3.2871287128712865,
+    -0.059405940594061235,
+    5.623762376237622,
+    0.9702970297029694,
+    1.029702970297027,
+    2.990099009900991,
+    2.9900990099009874,
+    1.0891089108910883,
+    2.990099009900991,
+    0.9108910891089081,
+    4.891089108910892
+  ],
+  "paired_sd_pp": 1.675606997929945,
+  "paired_seeds": [
+    2026111801,
+    2026111802,
+    2026111803,
+    2026111804,
+    2026111805,
+    2026111806,
+    2026111807,
+    2026111808,
+    2026111809,
+    2026111810,
+    2026111811,
+    2026111812,
+    2026111813,
+    2026111814,
+    2026111815,
+    2026111816,
+    2026111817,
+    2026111818,
+    2026111819,
+    2026111820,
+    2026111821,
+    2026111822,
+    2026111823,
+    2026111824
+  ],
+  "positive_95pct_interval": true,
+  "primary_contrast": "kernel_minus_vit_wide",
+  "query_scope": "official_test",
+  "schema": "fmm26-paired-seed-comparison/v1",
+  "standard_error_pp": 0.34203184619709287,
+  "status": "COMPLETE_PAIRED_COMPARISON",
+  "t_statistic": 7.275488737532764,
+  "two_sided_p_value": 2.1007586804163596e-07
+}

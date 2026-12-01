@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite the version and study you used."
+title: "FMM-JEPA: A learned global–local encoder for self-supervised vision"
+type: software
+authors:
+  - family-names: Falkenburg
+    given-names: Benjamin
+version: 0.1.0
+repository-code: "https://github.com/BoredDuffa/fmm-jepa"

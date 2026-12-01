@@ -1,0 +1,112 @@
+{
+  "schema": "fmm47-result/v1",
+  "status": "COMPLETE",
+  "units": "seconds per optimizer update",
+  "completed_utc": "2026-12-01T14:59:16.819953+00:00",
+  "seed": 2026111801,
+  "implementation46": "d6f57afe9e2409c14a7d7d7757f64096383049dd7c4a498893f90129c4a78553",
+  "summary": {
+    "original": {
+      "step_s": 2.476193304390142,
+      "compute_s": 1.7562905826568604,
+      "data_s": 0.7199027217332817,
+      "peak_gib": 2.7501189708709717,
+      "examples_per_step_second": 51.692248651615245
+    },
+    "tiled": {
+      "step_s": 2.3830566740867476,
+      "compute_s": 1.6629618723127577,
+      "data_s": 0.7200948017739898,
+      "peak_gib": 2.2103657722473145,
+      "examples_per_step_second": 53.712528699743615
+    },
+    "wide": {
+      "step_s": 2.1591931161734585,
+      "compute_s": 1.4443128262625802,
+      "data_s": 0.7148802899108786,
+      "peak_gib": 1.7676374912261963,
+      "examples_per_step_second": 59.28140426218233
+    }
+  },
+  "original_minus_tiled": {
+    "mean_s": 0.09313663030339454,
+    "nominal_block_ci95": [
+      0.04457585852035697,
+      0.1416974020864321
+    ],
+    "min_s": 0.051595898250972105,
+    "max_s": 0.1733899999322217,
+    "blocks": [
+      0.1733899999322217,
+      0.12198816076953234,
+      0.051595898250972105,
+      0.0604929233996665,
+      0.07968136038716533,
+      0.07167143908080931
+    ]
+  },
+  "wide_minus_tiled": {
+    "mean_s": -0.22386355791328905,
+    "nominal_block_ci95": [
+      -0.25163385722864,
+      -0.19609325859793808
+    ],
+    "min_s": -0.2573240545183264,
+    "max_s": -0.19754171045271995,
+    "blocks": [
+      -0.2112106828462177,
+      -0.21713723886129488,
+      -0.2573240545183264,
+      -0.25652174938221783,
+      -0.20344591141895751,
+      -0.19754171045271995
+    ]
+  },
+  "decision": {
+    "positive_speed_interval": true,
+    "half_gap_met": false,
+    "wide_parity_on_means": false,
+    "wide_parity_or_faster_interval": false
+  },
+  "timing_blocks": 6,
+  "timed_updates_per_block": 3,
+  "checkpoint_resume": {
+    "status": "PASS",
+    "step": 1002,
+    "checks": {
+      "model": true,
+      "optimizer": true,
+      "scheduler": true,
+      "rng": true,
+      "sampler": true,
+      "ema_position": true,
+      "scaler": true,
+      "traces": true,
+      "losses": true
+    }
+  },
+  "numerical_one_step": {
+    "loss_abs": 9.313225746154785e-10,
+    "gradient": {
+      "max_abs": 4.656612873077393e-10,
+      "rel_l2": 9.907892169142907e-08,
+      "worst_tensor": "context.patch_embed.weight"
+    },
+    "online_update": {
+      "max_abs": 2.9802322387695312e-08,
+      "rel_l2": 3.072619005129039e-06,
+      "worst_tensor": "context.blocks.1.mixer.query_features"
+    },
+    "teacher": {
+      "max_abs": 7.450580596923828e-09,
+      "rel_l2": 1.902193834376982e-10,
+      "worst_tensor": "target.blocks.3.mixer.qkv.weight"
+    },
+    "gates": {
+      "loss": true,
+      "gradients": true,
+      "online": true,
+      "teacher": true
+    }
+  }
+}

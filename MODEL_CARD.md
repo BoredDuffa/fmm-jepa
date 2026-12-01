@@ -1,0 +1,24 @@
+# FMM-JEPA encoder model card
+
+FMM-JEPA is a research image encoder from the fixed-update Food101 study. It returns patch embeddings and a pooled image embedding that can be used as input to a probe or retrieval experiment.
+
+## Released checkpoint
+
+The release contains the EMA target encoder from the **first registered training seed, 2026111801**, for each of the three study arms. All are the final snapshot at **8,000 successful updates**. This rule allows a same-seed comparison and is independent of observed performance. The accuracy in the README is the mean over the full 24-seed study.
+
+The tensor-only files, source checkpoint hashes, frozen encoder hashes, and matching per-arm readout are documented in the [weight manifest](weights/manifest.json). Image preprocessing and strict checkpoint loading are implemented in the [embedding notebook](notebooks/02_image_embeddings.ipynb).
+
+## Inputs and outputs
+
+- RGB image resized to 256 × 256 with bilinear interpolation. Pixel values are standardized with mean 0.5 and standard deviation 0.5 in each channel.
+- 8 × 8 patches in an original 32 × 32 grid. The encoder yields 1,024 vectors with 192 components each for a full image.
+- Mean pooling across final normalized patch vectors gives one 192-dimensional image embedding.
+- The package contains encoder tensors. It has no classifier head, text interface, optimizer state, or Food101 images.
+
+## Training and evaluation
+
+The model was self-supervised on a class-balanced 10,100-image subset of Food101. The study fitted a separate supervised linear classifier on frozen embeddings. It evaluated the final probe on a fixed, balanced 5,050-image subset of the official test split. Prior test membership use could only be partially audited. Matching the recorded test scores requires the registered memberships, training and probe configuration, and the original evaluation workflow.
+
+This model is an early research encoder for representation experiments. Performance outside the tested Food101 setup remains unestablished. The atlas records a higher training cost than both ViT variants at the same update count. Local inference cost is workload-dependent.
+
+[Study protocol](docs/STUDY.md) · [Recomputed study results](notebooks/01_audit_food101.ipynb)
