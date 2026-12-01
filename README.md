@@ -61,9 +61,11 @@ At 8,000 updates, FMM-JEPA took **48 minutes longer on average** than wide ViT. 
 
 [![Matched accuracy gain and extra training minutes for each seed. FMM-JEPA typically gains accuracy and uses about 48 extra minutes.](results/figures/12_time-and-accuracy.png)](results/figures/11_training_step_components.png)
 
-A later single-seed replay reduced full-update time by **3.8%** with tiled local attention and left the model slower than wide ViT. [Speed study and limits](docs/SPEED.md)
+I started with **local attention**. The original implementation gathers a separate set of keys and values for every patch’s neighborhood. I replaced that gather with a tiled GPU kernel that reads neighbors directly and accumulates the same local softmax. During backpropagation it recomputes the few attention weights it needs from the saved normalization statistics. The neighborhood rule and learned gate stay the same.
 
-I’m currently working on a targeted speed-up for the training implementation. After that, I plan a larger optimization pass to improve throughput further and test whether the accuracy gain holds at equal GPU time.
+In a matched single-seed A100 replay, the change saved **93 ms per update (3.8%)** and cut peak allocated GPU memory by **19.6%**. The tiled model still took **224 ms more per update** than wide ViT.
+
+For the larger speed-up, I’m targeting **global attention’s backward pass**. The student’s global backward pass took **149 ms per update** in the original profile. I’ll reprofile it with local tiling enabled to see which feature and summary operations to fuse. I’ll also test larger microbatches while keeping the effective batch size fixed. The accuracy question is whether FMM-JEPA keeps its edge at **equal GPU time**. [Method, timings, and validation](docs/SPEED.md)
 
 [Full figure atlas](results/fmm_jepa_figure_atlas.pdf) · [Figure index and tables](results/README.md) · [Cite this project](CITATION.cff)
 
