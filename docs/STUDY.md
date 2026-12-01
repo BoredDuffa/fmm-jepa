@@ -27,9 +27,10 @@ Four separate development pilot triplets informed the sample size and were exclu
 
 ## Reproduce the checks
 
-- **From a public checkout**, recompute both paired comparisons from the integer correct counts. The notebook checks the reported standard errors, intervals, win counts and zero-effect tests. [Public audit notebook](../notebooks/01_audit_food101.ipynb)
+- **From a public checkout**, recount correct predictions for every image, seed and encoder, then recompute both paired comparisons. The notebook checks the reported standard errors, intervals, win counts and zero-effect tests. [Reproduction commands](REPRODUCING.md) · [Public audit notebook](../notebooks/01_audit_food101.ipynb)
+- **With the public first-seed feature bundle**, fit the three linear classifiers again and compare their predictions. [Probe refit](../notebooks/06_refit_food101_probes.ipynb)
 - **With the original archive**, reconstruct the predictions from the saved classifier weights and frozen embeddings. The independent audit matched every one of the 363,600 top-1 decisions, the training objective and gradient norm of all 72 fitted probes, and every cosine 20-neighbor score. The class, image and confusion tables also matched the archived predictions. [Archived readout audit](../notebooks/91_verify_archived_readouts.ipynb)
-- **For the released weights**, check the EMA tensor digests against the corresponding readouts. Recreating the complete training campaign requires the original sample memberships and training runner. The public training example uses synthetic inputs. [Archive export](../notebooks/90_export_from_study_archive.ipynb) · [Training sandbox](../notebooks/03_training_sandbox.ipynb)
+- **For encoder training**, the ordered image memberships and configuration are public. An exact rerun still requires the original campaign runner and training pipeline. The public training example uses synthetic inputs. [Memberships and input layout](REPRODUCING.md#3-use-the-same-images-for-a-new-experiment) · [Training sandbox](../notebooks/03_training_sandbox.ipynb)
 
 ## Prior work and naming
 

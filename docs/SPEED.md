@@ -33,7 +33,7 @@ The replay used the benchmarked kernel above. Both FMM-JEPA variants started fro
 | Tiled FMM-JEPA | 2.383 | 2.210 GiB |
 | Wide ViT | 2.159 | 1.768 GiB |
 
-Update times average the 18 measured updates per arm and include input preparation and GPU compute. Warmup, checkpoint I/O and notebook orchestration are excluded from those times. Memory is the median of six peak PyTorch CUDA allocations, one per five-update invocation. Each invocation’s peak appears on all three timed rows for that block. [All 54 timing records](../results/tables/tiled_replay_timing_blocks.csv)
+Update times average the 18 measured updates per arm and include input preparation and GPU compute. Warmup, checkpoint I/O and notebook orchestration are excluded from those times. Memory is the median of six peak PyTorch CUDA allocations, one per five-update invocation. Each invocation’s peak appears on all three timed rows for that block. The public CPU audit recomputes these summaries directly. [All 54 timing records](../results/tables/tiled_replay_timing_blocks.csv) · [Run the audit](REPRODUCING.md#1-recount-the-24-seed-result)
 
 Tiling saved **93 ms per update (3.8% of the original time)** and reduced median peak allocation by **19.6%**. All six block means improved, with savings from **52 to 173 ms**. The mean saving closed **29.4%** of the original-to-wide replay gap, leaving **224 ms per update**. The one-step comparison passed its loss, gradient, and parameter-update tolerances, including the EMA teacher. Reloading after one tiled update reproduced the uninterrupted training state and losses at the end of the second update.
 

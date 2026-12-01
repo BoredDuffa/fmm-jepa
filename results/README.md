@@ -2,6 +2,8 @@
 
 24 paired Food101 training seeds, 72 final readouts and 8,000 updates per model. Start with the [figure atlas PDF](fmm_jepa_figure_atlas.pdf).
 
+To recalculate a figure's headline, start with the [reproduction guide](../docs/REPRODUCING.md). The [prediction table](tables/confirmation_predictions.csv.gz) contains each model's top-1 class for each test image. The [membership table](data/food101_membership.csv.gz) maps the study's image IDs and class numbers to the original Food-101 files.
+
 Each numbered figure is one PDF page after the index. The paired interval uses seeds as the unit. Historical use of the fixed Food101 test membership is unverified.
 
 **01 · FMM-JEPA clears the prespecified gain against wide ViT**   [SVG](figures/01_primary-effect.svg) · [PNG](figures/01_primary-effect.png)

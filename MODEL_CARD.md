@@ -19,7 +19,7 @@ The released FMM-JEPA encoder contains 1,915,260 parameter values. During traini
 
 ## Training and evaluation
 
-The model was self-supervised on a class-balanced 10,100-image subset of Food101. The study fitted a separate supervised linear classifier on frozen embeddings. It evaluated the final probe on a fixed, balanced 5,050-image subset of the official test split. Prior test membership use could only be partially audited. Matching the recorded test scores requires the registered memberships, training and probe configuration, and the original evaluation workflow.
+The model was self-supervised on a class-balanced 10,100-image subset of Food101. The study fitted a separate supervised linear classifier on frozen embeddings and evaluated it on a fixed, balanced 5,050-image subset of the official test split. You can recount predictions for all 24 seeds and refit the three probes for the released seed using the public embeddings. Prior use of the test images could only be partially audited. [Reproduction guide](docs/REPRODUCING.md)
 
 This model is an early research encoder for representation experiments. Performance outside the tested Food101 setup remains unestablished. The atlas records a higher training cost than both ViT variants at the same update count. Local inference cost is workload-dependent.
 

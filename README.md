@@ -6,7 +6,7 @@ I plan to test FMM-JEPA on more datasets over time to see how well the Food101 f
 
 Use the trained image encoder, audit every seed, or try a new attention variant from a notebook.
 
-[Get embeddings](notebooks/02_image_embeddings.ipynb) · [Recompute the result](notebooks/01_audit_food101.ipynb) · [Try a training update](notebooks/03_training_sandbox.ipynb) · [Read the model card](MODEL_CARD.md) · [Contribute](CONTRIBUTING.md) · [Share feedback](#feedback-and-ideas)
+[Reproduce the result](#reproduce-the-food101-result) · [Get embeddings](notebooks/02_image_embeddings.ipynb) · [Read the model card](MODEL_CARD.md) · [Contribute](CONTRIBUTING.md) · [Share feedback](#feedback-and-ideas)
 
 ## The result
 
@@ -23,6 +23,23 @@ The paired 95% interval against wide ViT was **+1.78 to +3.20 percentage points*
 [![Mean frozen linear-probe accuracy by encoder and paired confidence intervals for the gains. The primary interval clears the 0.5-point target.](results/figures/01_primary-effect.png)](results/fmm_jepa_figure_atlas.pdf)
 
 The interval describes training-seed variation under this Food101 protocol. Prior use of the fixed test images could only be partially audited. The result establishes a within-study representation gain. The absolute scores reflect this small-scale training setup.
+
+## Reproduce the Food101 result
+
+**Recount every prediction on CPU.** The checkout includes all 363,600 held-out predictions from the 24 seeds and three encoders. With Git and Python 3.11 installed, run the following in a macOS or Linux terminal. The only download after cloning is the Python environment. [Windows instructions](docs/REPRODUCING.md#1-recount-the-24-seed-result)
+
+```bash
+git clone --branch v0.2.0 --depth 1 https://github.com/BoredDuffa/fmm-jepa.git
+cd fmm-jepa
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-audit.txt
+jupyter nbconvert --execute --to markdown --no-input --stdout notebooks/01_audit_food101.ipynb
+```
+
+Look for **+2.49 pp [+1.78, +3.20], 22/24 wins** against wide ViT. Each seed contributes one paired difference. [See the audit notebook](notebooks/01_audit_food101.ipynb)
+
+**Refit a classifier yourself.** A second CPU notebook starts three classifiers from scratch using the released frozen embeddings for seed `2026111801`. Its target is that seed’s result for each encoder. Repeating the original 72 encoder-training runs still requires the original training runner. [Probe refit, Windows commands, and exact data splits](docs/REPRODUCING.md)
 
 ## How it works
 
@@ -42,20 +59,18 @@ Each head mixes a global summary and an exact neighborhood softmax. For global o
 
 [Mathematical formulation](docs/ATTENTION.md) · [Experiment protocol](docs/STUDY.md)
 
-## Run it
+## Use the model
 
-Use Python 3.10 or later. Start JupyterLab **from the repository root**. The audit runs on CPU and takes seconds. The embedding notebook is a short CPU example and accepts a local image path. It ships with the trained FMM-JEPA encoder and both controls from the first registered seed. It needs no Food101 download.
+From the activated checkout above, install the model dependencies and open the embedding example. For a CPU-only install on Linux or Windows, use the [PyTorch CPU install command](docs/REPRODUCING.md#2-fit-the-three-probes-on-cpu) first. The example uses the included encoder weights. Set `IMAGE_PATH` to try your own image.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m jupyterlab
+python -m jupyterlab notebooks/02_image_embeddings.ipynb
 ```
 
 | If you want to… | Start here |
 | --- | --- |
-| See how the reported numbers were calculated | [Audit the 72 Food101 readouts](notebooks/01_audit_food101.ipynb) |
+| Refit the probes for the first released seed | [Fit three classifiers to real Food101 embeddings](notebooks/06_refit_food101_probes.ipynb) |
 | Use the model on your own image | [Load the trained encoder and extract embeddings](notebooks/02_image_embeddings.ipynb) |
 | Compare the three encoders on your own labeled images | [Run a small frozen-probe experiment](notebooks/04_compare_on_your_images.ipynb) |
 | Change the mixer or check a new training idea | [Run a short, matched JEPA training example](notebooks/03_training_sandbox.ipynb) |

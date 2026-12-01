@@ -1,0 +1,148 @@
+{
+  "arms": [
+    "kernel",
+    "vit_wide",
+    "vit"
+  ],
+  "arrays": {
+    "test_kernel": {
+      "dtype": "float32",
+      "sha256": "cdb790c2872e00d56bddf5148ec9479e839ffade135e7c38e14f92e2830a64f2",
+      "shape": [
+        5050,
+        192
+      ]
+    },
+    "test_labels": {
+      "dtype": "int64",
+      "sha256": "2a0f65a070627c7dc6b6619f6017d93ceb1b4895c214134a9a77871683152e31",
+      "shape": [
+        5050
+      ]
+    },
+    "test_vit": {
+      "dtype": "float32",
+      "sha256": "903edad0283544ea52880ef02d3aeea229fa7ff4ef74c8c07a5368025659335a",
+      "shape": [
+        5050,
+        192
+      ]
+    },
+    "test_vit_wide": {
+      "dtype": "float32",
+      "sha256": "b01e00a45917787c195857f22f0bc9ced1822ffa0c5fe238064d7bf0ee89a067",
+      "shape": [
+        5050,
+        192
+      ]
+    },
+    "train_kernel": {
+      "dtype": "float32",
+      "sha256": "a03e1e473f20497886f85c833dc49447a16934e9e6615f7c28aa1910bdeac559",
+      "shape": [
+        10100,
+        192
+      ]
+    },
+    "train_labels": {
+      "dtype": "int64",
+      "sha256": "2acd1a32f0785e4b2c344c993f4b7dbfafdd3cfc95144d8824b8ace1388274a8",
+      "shape": [
+        10100
+      ]
+    },
+    "train_vit": {
+      "dtype": "float32",
+      "sha256": "cd33b78c10b6942fe775fbf8949a4c8e1ec145649507973dfd46fb315049f9a0",
+      "shape": [
+        10100,
+        192
+      ]
+    },
+    "train_vit_wide": {
+      "dtype": "float32",
+      "sha256": "9ca05853102a26c16504b190c700f20ad16444b5189f43a9e1b37125c773a150",
+      "shape": [
+        10100,
+        192
+      ]
+    }
+  },
+  "asset": {
+    "bytes": 32365135,
+    "filename": "food101-s2026111801-probe-inputs.npz",
+    "sha256": "decae3bff51bbfd3e3618e24423d4c988ccddaf36f53cdacc9b235ec0143f464",
+    "url": "https://github.com/BoredDuffa/fmm-jepa/releases/download/v0.2.0/food101-s2026111801-probe-inputs.npz"
+  },
+  "classes": 101,
+  "dataset": "Food101",
+  "pooled_dimensions": 192,
+  "probe_configuration": {
+    "checkpoint_every": 10,
+    "cpu_threads": 2,
+    "dtype": "float64",
+    "gradient_inf_tolerance": 1e-05,
+    "history_size": 50,
+    "knn_k": 20,
+    "knn_query_chunk": 128,
+    "knn_train_chunk": 2048,
+    "l2": 0.0001,
+    "lr": 1.0,
+    "max_steps": 1000,
+    "num_classes": 101,
+    "optimizer": "torch_LBFGS_full_batch_strong_wolfe",
+    "relative_objective_tolerance": 1e-09,
+    "schema": "standardized-convex-linear/v1",
+    "stable_checks": 3,
+    "standardization_epsilon": 1e-06
+  },
+  "run_id": "two-gpu-confirmation-20261117-001",
+  "schema": "fmm-jepa-first-seed-probe-inputs/v1",
+  "seed": 2026111801,
+  "sources": {
+    "kernel": {
+      "cache_sha256": {
+        "test": "878744505602176893ffbf8d22e2bd2e418ce0fcd27ea2c9a945113466acb43a",
+        "train": "1a1d602292febba125176593ec3f7d0c17a119a8d3b9e3978aeefd37557506f0"
+      },
+      "encoder_state_sha256": "a19973e779f40d14eaccb802219a6a5f698473ec11747d760d9bfb3c202d842a",
+      "evaluation_sha256": "cc49ef0c70f9c09b09cc9d85737923860c70fd27db65e0409333e3e13d5c54e8",
+      "probe_receipt_sha256": "4f7d15e25904bd1aae59a3b92e6e16df69e3310b12a2c58b416aff142a1aa925",
+      "registered_correct": 962,
+      "registered_gradient_inf_norm": 1.6849169127463513e-06,
+      "registered_optimizer_steps": 285,
+      "registered_training_objective": 2.9282782465772335
+    },
+    "vit": {
+      "cache_sha256": {
+        "test": "7f2949f349a4b1d7608f7b6c7922663eedbb92b4acad347ac860205bc0fcd024",
+        "train": "eb0438bd6c52c822915f0beb76b3a4e6c06416f15b77ba000d2656dca575bb23"
+      },
+      "encoder_state_sha256": "f0894151ed7df857f6430364d42c4dba75dc7337dc8668ef477610a71916771d",
+      "evaluation_sha256": "314ffb7403d38c94603a2160daa761cc2dc445fba91595752c6a51ad704b8278",
+      "probe_receipt_sha256": "e4816c0e81331f9ed9db0133bb3cc7573b05ddacbb5bc9d45cf8be9abc830317",
+      "registered_correct": 724,
+      "registered_gradient_inf_norm": 6.888689034055296e-07,
+      "registered_optimizer_steps": 270,
+      "registered_training_objective": 2.9344001443764762
+    },
+    "vit_wide": {
+      "cache_sha256": {
+        "test": "1830e80fc0835c5a9ae4d6c62ec9839f9753d9303e94bfd0efaee79d024e5e1a",
+        "train": "a37c080d88508e0d8d9407e980a3c9b137fc4c56791a50e887e2b860141e2f8f"
+      },
+      "encoder_state_sha256": "32f1d2bdca0f985b7bac0ad717efb43f5a79f67dc8b3d6640e9c0361609bfb94",
+      "evaluation_sha256": "9f2cf2459c4380530999bd6b11b787d04b1b31e7855ca82030a3baa71ea6d8bc",
+      "probe_receipt_sha256": "597e302e0ecc01feba65eb324aa47b5ab4b97b1b15714e5b81b12d03656d8644",
+      "registered_correct": 739,
+      "registered_gradient_inf_norm": 4.6030993158701944e-07,
+      "registered_optimizer_steps": 248,
+      "registered_training_objective": 2.9361184575001245
+    }
+  },
+  "successful_updates": 8000,
+  "test_images": 5050,
+  "test_membership_sha256": "18ea1369c55c73fe5547a8bf8e19525986af739a937829527d0267f319f88538",
+  "train_membership_sha256": "7ecca331ab8178e380dba09badb8170814077765b375bca81122d57c9755687e",
+  "training_images": 10100
+}
