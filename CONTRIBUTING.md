@@ -6,4 +6,14 @@ For a proposed comparison, explain the question and provide the baseline, datase
 
 Keep executable research changes in `.ipynb` notebooks. Provide a small Run All example. For a long experiment, follow the checkpoint and resume requirements in [AGENTS.md](AGENTS.md). Use data you have permission to share. For a bug report, include the notebook name, environment, and the smallest input that reproduces the issue.
 
+## CPU smoke tests
+
+The [GitHub Actions workflow](https://github.com/BoredDuffa/fmm-jepa/actions/workflows/cpu-notebooks.yml) runs the six public notebooks on CPU. With the repository requirements installed, run the same checks from the checkout root.
+
+```bash
+FMM_TILED_DEVICE=cpu jupyter execute --timeout=150 notebooks/0[0-5]_*.ipynb
+```
+
+The tiled attention notebook also has a CUDA mode for its optimized kernel and numerical checks.
+
 [Share feedback or report an issue](https://github.com/BoredDuffa/fmm-jepa/issues/new?template=project-feedback.yml)

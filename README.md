@@ -1,7 +1,5 @@
 # FMM-JEPA
 
-[![CPU notebook smoke tests](https://github.com/BoredDuffa/fmm-jepa/actions/workflows/cpu-notebooks.yml/badge.svg)](https://github.com/BoredDuffa/fmm-jepa/actions/workflows/cpu-notebooks.yml)
-
 **A learned global–local encoder for self-supervised vision. In 24 paired Food101 runs, it improved frozen-probe accuracy by 2.49 percentage points over a near-parameter-matched ViT.**
 
 Use the trained image encoder, audit every seed, or try a new attention variant from a notebook.
@@ -81,6 +79,7 @@ For the larger speed-up, I’m targeting **global attention’s backward pass**.
 | **Measured** | Tiled local attention reduced step time in a matched same-GPU replay. The CUDA notebook checks the optimized path against the reference on full and masked patch grids. |
 | **Next** | Profile the global backward pass with tiling enabled, then test kernel fusion and larger microbatches at the same effective batch size. Compare full-step time, memory, and numerical agreement with the reference. |
 | **Then** | Measure frozen-probe accuracy against wide ViT at equal GPU time. A full Food101 comparison requires both models trained on the same full split. |
+
 ### Longer-term research direction
 
 My goal is to develop methods and tools for joint-embedding models that learn latent spaces for reasoning, prediction, and other tasks. An application I’m particularly interested in is detecting structural breaks in time series.
