@@ -10,11 +10,13 @@ Use the trained image encoder, audit every seed, or try a new attention variant 
 
 ## The result
 
-| Encoder | Trainable parameters | Mean frozen linear-probe top-1 |
-| --- | ---: | ---: |
-| **FMM-JEPA** | 2,361,624 | **18.98%** |
-| Standard ViT | 2,263,296 | 16.64% |
-| Wide ViT (primary control) | 2,361,856 | 16.49% |
+| Study arm | Trainable encoder parameters | Trainable encoder + predictor | Mean frozen linear-probe top-1 |
+| --- | ---: | ---: | ---: |
+| **FMM-JEPA** | 1,915,224 | 2,361,624 | **18.98%** |
+| Standard ViT | 1,816,896 | 2,263,296 | 16.64% |
+| Wide ViT (primary control) | 1,915,456 | 2,361,856 | 16.49% |
+
+The FMM-JEPA encoder had 232 fewer trainable parameters than wide ViT. Each arm used the same 446,400-parameter predictor during training. The released weights contain the frozen EMA encoder.
 
 The paired 95% interval against wide ViT was **+1.78 to +3.20 percentage points**, above the prespecified **+0.5** target. FMM-JEPA led the wide control in **22 of 24 seeds**. Each model trained for **8,000 successful optimizer updates** and was evaluated on the same **5,050 fixed Food101 test images**.
 
@@ -68,7 +70,7 @@ At 8,000 updates, FMM-JEPA took **48 minutes longer on average** than wide ViT. 
 
 I started with **local attention**. The original implementation gathers a separate set of keys and values for every patch’s neighborhood. I replaced that gather with a tiled GPU kernel that reads neighbors directly and accumulates the same local softmax. During backpropagation it recomputes the few attention weights it needs from the saved normalization statistics. The neighborhood rule and learned gate stay the same.
 
-In a matched single-seed A100 replay, the change saved **93 ms per update (3.8%)** and cut peak allocated GPU memory by **19.6%**. The tiled model still took **224 ms more per update** than wide ViT.
+In a matched single-seed A100 replay, the first tiled kernel saved **93 ms per update (3.8%)** and cut the **median peak GPU allocation across six timing blocks by 19.6%**. It fell short of the **180 ms** saving target and still took **224 ms more per update** than wide ViT. The public reference and tiled kernels now include backward-pass precision fixes. The replay timings apply to the earlier implementations. [Kernel tests and benchmark details](docs/SPEED.md)
 
 For the larger speed-up, I’m targeting **global attention’s backward pass**. The student’s global backward pass took **149 ms per update** in the original profile. I’ll reprofile it with local tiling enabled to see which feature and summary operations to fuse. I’ll also test larger microbatches while keeping the effective batch size fixed. The accuracy question is whether FMM-JEPA keeps its edge at **equal GPU time**. [Method, timings, and validation](docs/SPEED.md)
 

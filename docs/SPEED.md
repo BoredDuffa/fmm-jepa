@@ -1,6 +1,6 @@
 # How I’m speeding up FMM-JEPA
 
-The 24-seed study used the original FMM-JEPA mixer. It improved frozen-probe accuracy at 8,000 updates and took an average of 48 minutes longer than wide ViT. The timing breakdown placed almost all of the difference in model compute. [Figure atlas](../results/fmm_jepa_figure_atlas.pdf)
+The 24-seed study used the original FMM-JEPA mixer. It improved frozen-probe accuracy at 8,000 updates and took **48.1 minutes longer on average** than wide ViT, including checkpoint writes and diagnostics. The step timer excluded the first two updates of each run. Over the remaining 7,998, FMM-JEPA spent 361 ms more on compute and 2 ms less on input preparation per update, on average. [Paired training times](../results/tables/accuracy_and_extra_training_time.csv) · [Paired step components](../results/tables/step_component_paired_differences.csv)
 
 ## Profile a complete training update
 
@@ -11,33 +11,35 @@ I profiled the original model on real Food101 batches in FP32 on one A100. Each 
 | Local attention | 30 ms | 62 ms | 27 ms | 119 ms |
 | Global attention | 54 ms | 149 ms | 38 ms | 242 ms |
 
-These component timings come from a short instrumented replay. Totals are calculated before rounding. Shared projections, the gate, the predictor, and the rest of the training step sit outside these branch totals. [Profile and local kernel measurements](../results/attention_profile.json)
+These are mean CUDA-stream timings over five measured updates after two warmup updates. Totals are calculated before rounding. Shared projections, the gate, the predictor, and the rest of the training step sit outside these branch totals. [Profile and local kernel measurements](../results/attention_profile.json)
 
 ## Replace the local gather with a tiled reduction
 
-Each patch attends to at most nine visible patches on the original grid, including itself. The original path builds a tensor of the neighboring keys and values for every query. At the full teacher shape, that gather alone contains **216 MiB** of FP32 values per layer and microbatch.
+In the local branch, each visible patch attends to at most nine visible patches on the original grid, including itself. The original path builds a tensor of the neighboring keys and values for every query. At the full teacher shape, that gather alone contains **216 MiB** per layer and microbatch (16 images × 3 heads × 1,024 queries × 9 slots × 2 vectors × 64 coordinates × 4 bytes).
 
-The replacement works on a tile of queries at a time. It reads each valid neighbor directly and maintains a running maximum, a softmax normalizer, and a weighted sum of values. Dividing the sum by the normalizer gives the same local softmax output. The backward pass reconstructs the weights using the saved log-normalizer and uses the saved output to compute gradients. Masked gaps and padded positions are handled on the original patch grid. The global summaries, gate, and prediction objective use the original definitions. [Reference mixer](../recovered_source/experiments/19_compute_and_gate/operator.ipynb) · [Mathematical formulation](ATTENTION.md)
+The replacement works on a tile of queries at a time. It reads each valid neighbor directly and maintains a running maximum, a softmax normalizer, and a weighted sum of values. Dividing the sum by the normalizer evaluates the same local softmax in exact arithmetic. The backward pass reconstructs the weights and uses the saved output to compute gradients. Masked gaps and padded positions are handled on the original patch grid. [Reference mixer](../recovered_source/experiments/19_compute_and_gate/operator.ipynb) · [Mathematical formulation](ATTENTION.md)
 
-The tiled kernel is specialized for FP32, 64-dimensional heads, and a radius-one neighborhood. It passed **80 numerical checks**, including comparisons against a small double-precision reference and tests on full teacher and masked student inputs. In the isolated teacher forward benchmark, incremental peak allocation fell from **240 MiB to about 48 MiB**. [Profile and local kernel measurements](../results/attention_profile.json)
+The **benchmarked kernel** used FP32, 64-dimensional heads, and a radius-one neighborhood. It passed 80 numerical checks on the original fixtures, including a small double-precision reference and full teacher and masked student inputs. In the isolated teacher forward benchmark, its incremental peak allocation above live inputs fell from **240 MiB to 48.19 MiB**. [Benchmarked kernel](https://github.com/BoredDuffa/fmm-jepa/blob/7f45d120270fe8840d71d1485828ee3f08704c19/notebooks/05_tiled_local_attention.ipynb) · [Original measurements](../results/attention_profile.json)
 
-Run the [public tiled attention notebook](../notebooks/05_tiled_local_attention.ipynb) for the kernel, CUDA checks, and operator microbenchmark. Its default CPU mode checks the reference fallback against a dense oracle. The CUDA mode exercises the optimized kernel.
+The audit reproduced two FP32 gradient errors. With two equal logits of 16,777,216, the tiled kernel's saved log-normalizer lost the log(2) term and backward gave each neighbor weight 1 instead of ½. The corrected kernel saves the row maximum and shifted sum separately. With a large shared value coordinate, both the original reference and the first tiled kernel could lose a real gradient. The public implementations now subtract the output from each value before the gradient dot product. The corrected tiled kernel passed **88 CUDA checks on an A100**, including exact regressions for both cases. The notebook also checks the portable reference against closed-form examples and a dense double-precision calculation on CPU. [Current kernel and tests](../notebooks/05_tiled_local_attention.ipynb) · [A100 test results](../results/tiled_attention_equivalence.json)
 
 ## Replay real training on the same GPU
 
-Both FMM-JEPA variants started from the same model and optimizer checkpoint at update 1,000. Wide ViT started from its own checkpoint at the same seed and update. The three arms received the same images, augmentations, and masks in each of six timing blocks, with three measured updates per block and balanced execution order.
+The replay used the benchmarked kernel above. Both FMM-JEPA variants started from the same model and optimizer checkpoint at update 1,000. Wide ViT started from its own checkpoint at the same seed and update. Each timing block used the same images, augmentations, and masks across all three arms. Six consecutive blocks covered all six execution orders. Each invocation ran two warmup updates followed by three measured updates.
 
-| Implementation | Seconds per full training update | Peak allocation |
+| Implementation | Mean seconds per training update | Median peak allocation per invocation |
 | --- | ---: | ---: |
 | Original FMM-JEPA | 2.476 | 2.750 GiB |
 | Tiled FMM-JEPA | 2.383 | 2.210 GiB |
 | Wide ViT | 2.159 | 1.768 GiB |
 
-Tiling saved **93 ms per update (3.8%)** and reduced peak allocation by **19.6%**. It improved timing in all six blocks and closed **29.4%** of the measured gap to wide ViT, leaving **224 ms per update**. The one-step comparison passed the loss, gradient, and parameter-update checks, including the EMA teacher. The separate save-and-resume check reproduced the uninterrupted tiled run exactly over the tested continuation.
+Update times average the 18 measured updates per arm and include input preparation and GPU compute. Warmup, checkpoint I/O and notebook orchestration are excluded from those times. Memory is the median of six peak PyTorch CUDA allocations, one per five-update invocation. Each invocation’s peak appears on all three timed rows for that block. [All 54 timing records](../results/tables/tiled_replay_timing_blocks.csv)
+
+Tiling saved **93 ms per update (3.8% of the original time)** and reduced median peak allocation by **19.6%**. All six block means improved, with savings from **52 to 173 ms**. The mean saving closed **29.4%** of the original-to-wide replay gap, leaving **224 ms per update**. The one-step comparison passed its loss, gradient, and parameter-update tolerances, including the EMA teacher. Reloading after one tiled update reproduced the uninterrupted training state and losses at the end of the second update.
 
 ![Matched A100 timing for each of the six blocks. Tiling improves on the original FMM-JEPA in every block, and wide ViT is faster throughout.](../results/figures/tiled_attention_replay.png)
 
-The plotted 180 ms target was set using the earlier fixed-update study. The replay measures speed, memory, and short-run numerical agreement for one seed. Accuracy after a full training run with the tiled implementation remains open. The released weights use the original study implementation. [Replay data and validation checks](../results/tiled_attention_replay.json)
+The 93 ms mean saving fell short of the **180 ms target** set from the earlier fixed-update study. The nominal 95% paired Student *t* interval was 45–142 ms, calculated from the six within-block mean differences with five degrees of freedom. It describes timing variation in this one sequence on one A100. The six-block training replay predates the backward-pass correction. Its timings apply to the benchmarked revision. The released weights use the original untiled implementation. Accuracy after a full tiled training run remains open. [Replay summary and validation checks](../results/tiled_attention_replay.json)
 
 ## Target the global backward pass next
 

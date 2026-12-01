@@ -8,6 +8,8 @@ The release contains the EMA target encoder from the **first registered training
 
 The tensor-only files, source checkpoint hashes, frozen encoder hashes, and matching per-arm readout are documented in the [weight manifest](weights/manifest.json). Image preprocessing and strict checkpoint loading are implemented in the [embedding notebook](notebooks/02_image_embeddings.ipynb).
 
+The released FMM-JEPA encoder contains 1,915,260 parameter values. During training, the online encoder learned 1,915,224 of them and held 36 geometry and temperature scalars fixed. The training predictor added 446,400 trainable parameters. The EMA copy used for inference has all its parameters frozen.
+
 ## Inputs and outputs
 
 - RGB image resized to 256 × 256 with bilinear interpolation. Pixel values are standardized with mean 0.5 and standard deviation 0.5 in each channel.
