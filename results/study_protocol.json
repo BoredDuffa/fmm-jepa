@@ -137,6 +137,14 @@
     2026111704
   ],
   "plan_file_sha256": "176bec87b40d597091a68458b2e6314b0780be3e8da0dd96ec074140bafd0f39",
+  "portable_tagged_source_sha256": {
+    "recovered_source/experiments/15_vit_geometry/encoder.ipynb": "672fcdd6bab04736d108b11ffad6d21e277fb60b849c70aa834908542fbd6968",
+    "recovered_source/experiments/18_learned_kernel/operator.ipynb": "e7e56a715601a336ead96e29e2110386fe06fbda6178d913c93f3573c5ca6057",
+    "recovered_source/experiments/19_compute_and_gate/operator.ipynb": "ca2dec01fe6d68e3bade9644d1cae72176badb1eab9cdde4bd463c0e6694bdc7",
+    "recovered_source/fmm_jepa/bootstrap.ipynb": "c61b5924dc644c86a179f4c538711fd9afbbf3fed331fe68a59e3cc58d6982cd",
+    "recovered_source/fmm_jepa/data.ipynb": "7d3f014558698469ac67a553ab5930d4381e7b93b8c0647d14ebe003f5ffdfba",
+    "recovered_source/fmm_jepa/models.ipynb": "47d84ac809c0f0c1372e34a63e6745baafff328aaa2d536f33267d6f3c406a7b"
+  },
   "practical_target_pp": 0.5,
   "primary_contrast": "kernel_minus_vit_wide_final_frozen_linear_probe",
   "probe_training_membership_sha256": "7ecca331ab8178e380dba09badb8170814077765b375bca81122d57c9755687e",

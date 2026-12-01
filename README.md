@@ -1,5 +1,7 @@
 # FMM-JEPA
 
+[![CPU notebook smoke tests](https://github.com/BoredDuffa/fmm-jepa/actions/workflows/cpu-notebooks.yml/badge.svg)](https://github.com/BoredDuffa/fmm-jepa/actions/workflows/cpu-notebooks.yml)
+
 **A learned global–local encoder for self-supervised vision. In 24 paired Food101 runs, it improved frozen-probe accuracy by 2.49 percentage points over a near-parameter-matched ViT.**
 
 Use the trained image encoder, audit every seed, or try a new attention variant from a notebook.
@@ -34,7 +36,9 @@ flowchart LR
     E --> F["Mean pooling for image embeddings"]
 ```
 
-[Architecture and experiment protocol](docs/STUDY.md)
+Each head mixes a global summary and an exact neighborhood softmax. For global output $g_i$, local output $\ell_i$, and a learned gate $\gamma$, the output is $y_i=(1-\gamma)g_i+\gamma\ell_i$.
+
+[Mathematical formulation](docs/ATTENTION.md) · [Experiment protocol](docs/STUDY.md)
 
 ## Run it
 
@@ -53,6 +57,7 @@ python -m jupyterlab
 | Use the model on your own image | [Load the trained encoder and extract embeddings](notebooks/02_image_embeddings.ipynb) |
 | Compare the three encoders on your own labeled images | [Run a small frozen-probe experiment](notebooks/04_compare_on_your_images.ipynb) |
 | Change the mixer or check a new training idea | [Run a short, matched JEPA training example](notebooks/03_training_sandbox.ipynb) |
+| Run the tiled kernel or check its numerical agreement | [Tiled attention and tests](notebooks/05_tiled_local_attention.ipynb) |
 | Inspect the actual local and global operators | [Baseline operator](recovered_source/experiments/19_compute_and_gate/operator.ipynb) · [Learned feature definitions](recovered_source/experiments/18_learned_kernel/operator.ipynb) |
 
 ## Speed is the next question
@@ -69,9 +74,18 @@ For the larger speed-up, I’m targeting **global attention’s backward pass**.
 
 [Full figure atlas](results/fmm_jepa_figure_atlas.pdf) · [Figure index and tables](results/README.md) · [Cite this project](CITATION.cff)
 
-## Longer-term research direction
+## Research roadmap
 
-My goal is to develop methods and tools for building joint-embedding models that learn useful latent spaces for reasoning, prediction, and other tasks. One application I’m particularly interested in exploring is a model for detecting structural breaks in time series, where the statistical process generating the data changes over time.
+| Stage | What I want to learn |
+| --- | --- |
+| **Measured** | Tiled local attention reduced step time in a matched same-GPU replay. The CUDA notebook checks the optimized path against the reference on full and masked patch grids. |
+| **Next** | Profile the global backward pass with tiling enabled, then test kernel fusion and larger microbatches at the same effective batch size. Compare full-step time, memory, and numerical agreement with the reference. |
+| **Then** | Measure frozen-probe accuracy against wide ViT at equal GPU time. A full Food101 comparison requires both models trained on the same full split. |
+### Longer-term research direction
+
+My goal is to develop methods and tools for joint-embedding models that learn latent spaces for reasoning, prediction, and other tasks. An application I’m particularly interested in is detecting structural breaks in time series.
+
+[Speed method, timings, and validation](docs/SPEED.md)
 
 ## Feedback and ideas
 

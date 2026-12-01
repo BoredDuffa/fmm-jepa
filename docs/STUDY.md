@@ -27,4 +27,6 @@ FMM-JEPA is inspired by the separation of near and far interactions in the fast 
 - Nguyen et al. (2021), [FMMformer: Efficient and Flexible Transformer via Decomposed Near-field and Far-field Attention](https://proceedings.neurips.cc/paper/2021/hash/f621585df244e9596dc70a39b579efb1-Abstract.html)
 - Bossard et al. (2014), [Food-101 dataset](https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/)
 
-[Figures and tables](../results/README.md) · [Public source and weight bindings](../weights/manifest.json)
+The study protocol records archived and portable tagged-source hashes separately. Three portable source notebooks resolve their root from the loader. The archive export verifies that this is the only source change for those notebooks.
+
+[Figures and tables](../results/README.md) · [Source hashes](../results/study_protocol.json) · [Weight manifest](../weights/manifest.json)

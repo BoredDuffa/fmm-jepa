@@ -17,9 +17,11 @@ These component timings come from a short instrumented replay. Totals are calcul
 
 Each patch attends to at most nine visible patches on the original grid, including itself. The original path builds a tensor of the neighboring keys and values for every query. At the full teacher shape, that gather alone contains **216 MiB** of FP32 values per layer and microbatch.
 
-The replacement works on a tile of queries at a time. It reads each valid neighbor directly and maintains a running maximum, a softmax normalizer, and a weighted sum of values. Dividing the sum by the normalizer gives the same local softmax output. The backward pass reconstructs the weights using the saved log-normalizer and uses the saved output to compute gradients. Masked gaps and padded positions are handled on the original patch grid. The global summaries, gate, and prediction objective use the original definitions. [Reference mixer](../recovered_source/experiments/19_compute_and_gate/operator.ipynb)
+The replacement works on a tile of queries at a time. It reads each valid neighbor directly and maintains a running maximum, a softmax normalizer, and a weighted sum of values. Dividing the sum by the normalizer gives the same local softmax output. The backward pass reconstructs the weights using the saved log-normalizer and uses the saved output to compute gradients. Masked gaps and padded positions are handled on the original patch grid. The global summaries, gate, and prediction objective use the original definitions. [Reference mixer](../recovered_source/experiments/19_compute_and_gate/operator.ipynb) · [Mathematical formulation](ATTENTION.md)
 
 The tiled kernel is specialized for FP32, 64-dimensional heads, and a radius-one neighborhood. It passed **80 numerical checks**, including comparisons against a small double-precision reference and tests on full teacher and masked student inputs. In the isolated teacher forward benchmark, incremental peak allocation fell from **240 MiB to about 48 MiB**. [Profile and local kernel measurements](../results/attention_profile.json)
+
+Run the [public tiled attention notebook](../notebooks/05_tiled_local_attention.ipynb) for the kernel, CUDA checks, and operator microbenchmark. Its default CPU mode checks the reference fallback against a dense oracle. The CUDA mode exercises the optimized kernel.
 
 ## Replay real training on the same GPU
 
