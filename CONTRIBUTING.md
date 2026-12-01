@@ -6,4 +6,4 @@ For a proposed comparison, explain the question and provide the baseline, datase
 
 Keep executable research changes in `.ipynb` notebooks. Provide a small Run All example. For a long experiment, follow the checkpoint and resume requirements in [AGENTS.md](AGENTS.md). Use data you have permission to share. For a bug report, include the notebook name, environment, and the smallest input that reproduces the issue.
 
-[Open an issue](https://github.com/BoredDuffa/fmm-jepa/issues/new)
+[Share feedback or report an issue](https://github.com/BoredDuffa/fmm-jepa/issues/new?template=project-feedback.yml)

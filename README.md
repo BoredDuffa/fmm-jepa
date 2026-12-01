@@ -4,7 +4,7 @@
 
 Use the trained image encoder, audit every seed, or try a new attention variant from a notebook.
 
-[Get embeddings](notebooks/02_image_embeddings.ipynb) · [Recompute the result](notebooks/01_audit_food101.ipynb) · [Try a training update](notebooks/03_training_sandbox.ipynb) · [Read the model card](MODEL_CARD.md) · [Contribute](CONTRIBUTING.md)
+[Get embeddings](notebooks/02_image_embeddings.ipynb) · [Recompute the result](notebooks/01_audit_food101.ipynb) · [Try a training update](notebooks/03_training_sandbox.ipynb) · [Read the model card](MODEL_CARD.md) · [Contribute](CONTRIBUTING.md) · [Share feedback](#feedback-and-ideas)
 
 ## The result
 
@@ -70,6 +70,12 @@ I’m currently working on a targeted speed-up for the training implementation. 
 ## Longer-term research direction
 
 My goal is to develop methods and tools for building joint-embedding models that learn useful latent spaces for reasoning, prediction, and other tasks. One application I’m particularly interested in exploring is a model for detecting structural breaks in time series, where the statistical process generating the data changes over time.
+
+## Feedback and ideas
+
+If you spot an error, have a correction, or see a way to improve FMM-JEPA, I’d love to hear from you. Ideas for experiments and new applications are especially welcome. A short note is enough.
+
+[Drop me a message on GitHub](https://github.com/BoredDuffa/fmm-jepa/issues/new?template=project-feedback.yml)
 
 ## License
 

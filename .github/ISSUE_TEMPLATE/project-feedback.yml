@@ -1,0 +1,19 @@
+name: Project feedback
+description: Suggest an improvement, flag an error, or share a possible application.
+body:
+  - type: dropdown
+    id: topic
+    attributes:
+      label: What are you sharing?
+      options:
+        - Suggested improvement or change
+        - Correction or error
+        - Possible application
+        - Something else
+  - type: textarea
+    id: message
+    attributes:
+      label: Your message
+      description: A short note is welcome. If you spotted an error, a link to the relevant figure or notebook helps.
+    validations:
+      required: true
