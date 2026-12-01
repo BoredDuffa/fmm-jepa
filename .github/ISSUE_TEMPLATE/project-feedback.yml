@@ -1,5 +1,5 @@
 name: Project feedback
-description: Suggest an improvement, flag an error, or share a possible application.
+description: Suggest an improvement, flag an error, suggest a dataset, or share a possible application.
 body:
   - type: dropdown
     id: topic
@@ -8,12 +8,13 @@ body:
       options:
         - Suggested improvement or change
         - Correction or error
+        - Dataset suggestion
         - Possible application
         - Something else
   - type: textarea
     id: message
     attributes:
       label: Your message
-      description: A short note is welcome. If you spotted an error, a link to the relevant figure or notebook helps.
+      description: A short note is welcome. If you spotted an error, a link to the relevant figure or notebook helps. For a dataset suggestion, share the Hugging Face link if available.
     validations:
       required: true

@@ -2,6 +2,8 @@
 
 **A learned global–local encoder for self-supervised vision. In 24 paired Food101 runs, it improved frozen-probe accuracy by 2.49 percentage points over a near-parameter-matched ViT.**
 
+I plan to test FMM-JEPA on more datasets over time to see how well the Food101 findings carry over. [Suggest a dataset](#feedback-and-ideas)
+
 Use the trained image encoder, audit every seed, or try a new attention variant from a notebook.
 
 [Get embeddings](notebooks/02_image_embeddings.ipynb) · [Recompute the result](notebooks/01_audit_food101.ipynb) · [Try a training update](notebooks/03_training_sandbox.ipynb) · [Read the model card](MODEL_CARD.md) · [Contribute](CONTRIBUTING.md) · [Share feedback](#feedback-and-ideas)
@@ -89,6 +91,8 @@ My goal is to develop methods and tools for joint-embedding models that learn la
 ## Feedback and ideas
 
 If you spot an error, have a correction, or see a way to improve FMM-JEPA, I’d love to hear from you. Ideas for experiments and new applications are especially welcome. A short note is enough.
+
+You’re welcome to suggest any dataset you’d like me to try. **Openly licensed datasets hosted on Hugging Face** are especially helpful. Please include a link if you have one.
 
 [Drop me a message on GitHub](https://github.com/BoredDuffa/fmm-jepa/issues/new?template=project-feedback.yml)
 
