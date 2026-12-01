@@ -34,11 +34,11 @@ Four separate development pilot triplets informed the sample size and were exclu
 
 ## Prior work and naming
 
-FMM-JEPA is inspired by the separation of near and far interactions in the fast multipole method. It directly evaluates its learned finite kernel with global summaries and applies a separately normalized neighborhood softmax. The FMM name reflects the inspiration. The predictor uses dense attention and whole-model speed is measured empirically.
+The “FMM” name comes from the fast multipole method of Greengard and Rokhlin (1987), which groups distant particle interactions and evaluates nearby ones directly. FMMformer later applied that idea to attention. FMM-JEPA borrows the near/global distinction. Its global summary includes every visible patch, even the nearby ones. [A Fast Algorithm for Particle Simulations](https://web.stanford.edu/class/cme324/classics/greengard-rokhlin.pdf) · [Related attention models](../README.md#related-work)
 
-- Assran et al. (2023), [Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture](https://arxiv.org/abs/2301.08243)
-- Nguyen et al. (2021), [FMMformer: Efficient and Flexible Transformer via Decomposed Near-field and Far-field Attention](https://proceedings.neurips.cc/paper/2021/hash/f621585df244e9596dc70a39b579efb1-Abstract.html)
-- Bossard et al. (2014), [Food-101 dataset](https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/)
+The controls follow the Vision Transformer architecture of Dosovitskiy et al. (ICLR 2021). We trained the two small ViTs specified above using the same I-JEPA-style objective as FMM-JEPA. All three reported accuracies come from this study. [Vision Transformer paper](https://research.google/pubs/an-image-is-worth-16x16-words-transformers-for-image-recognition-at-scale/) · [I-JEPA paper](https://openaccess.thecvf.com/content/CVPR2023/html/Assran_Self-Supervised_Learning_From_Images_With_a_Joint-Embedding_Predictive_Architecture_CVPR_2023_paper.html)
+
+Bossard, Guillaumin and Van Gool introduced Food-101 at ECCV 2014. Their dataset contains 101,000 images across 101 classes. Our reported scores use the fixed subsets listed above. [Original Food-101 paper and dataset](https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/) · [Exact images used in this study](REPRODUCING.md#3-use-the-same-images-for-a-new-experiment)
 
 The study protocol records separate hashes for the archived and portable source. Three portable notebooks resolve their location from the loader. The public reference operator also corrects the order of arithmetic in the local backward pass. Its forward calculation uses the study operations in their original order. Pass `archived_backward=True` to `learned_kernel_attention` to select the original local gradient calculation when comparing implementations. [Reference operator](../recovered_source/experiments/19_compute_and_gate/operator.ipynb) · [Numerical examples](ATTENTION.md)
 

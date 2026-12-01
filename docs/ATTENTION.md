@@ -26,6 +26,8 @@ M=\sum_{j\in S}\phi_k(k_j)v_j^\top,\quad z=\sum_{j\in S}\phi_k(k_j).
 
 The encoder builds $M$ and $z$ once per head and reuses them for each query. Positivity gives a nonzero denominator for each visible query. On the visible patches, the global affinity matrix factors as $\Phi_q\Phi_k^\top$, so its rank is at most $R$. Dividing each row by its positive sum preserves that rank. The global branch includes the local neighbors as well as distant patches. The rank bound applies to the global branch alone.
 
+This rearrangement is the normalized linear-attention identity in Katharopoulos et al. (ICML 2020, §3.2). Here the query and key feature maps use separate sets of learned directions, and each summary covers the whole visible image. [Transformers are RNNs](https://proceedings.mlr.press/v119/katharopoulos20a.html)
+
 ## Local branch
 
 The neighborhood $\mathcal N(i)$ contains visible patches $j$ at original-grid distance $\lVert p_i-p_j\rVert_\infty\leq r$. It includes the query itself and up to eight visible neighbors at radius one. Masking keeps gaps in the grid. The local branch uses raw query and key magnitudes with $\tau=\sqrt d$ in the confirmation model.
@@ -58,6 +60,8 @@ A learned logit $b$ sets the local weight $\gamma=\sigma(b)$. Each valid query r
 ```math
 y_i=(1-\gamma)g_i+\gamma\ell_i.
 ```
+
+Nguyen et al. already learned weights for local and global attention in FMMformer (§3.3, Eq. 12). Their formulation has two learned positive weights. Here one scalar per head sets both weights, which sum to one, and the local window follows the two-dimensional patch coordinates even after masking. [FMMformer paper](https://proceedings.neurips.cc/paper/2021/file/f621585df244e9596dc70a39b579efb1-Paper.pdf#page=6)
 
 For $n$ token slots (including batch padding) and $L=(2r+1)^2$ possible neighbors, the two feature projections and global summary contractions take $O(nRd)$ work per head. The local reductions take $O(nLd)$. With these dimensions fixed, the mixing work is linear in $n$. Building the neighborhood lookup also requires a table over the full original image grid, including masked positions. The JEPA predictor retains dense attention.
 

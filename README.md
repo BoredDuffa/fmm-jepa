@@ -6,7 +6,7 @@ I plan to test FMM-JEPA on more datasets over time to see how well the Food101 f
 
 Use the trained image encoder, audit every seed, or try a new attention variant from a notebook.
 
-[Reproduce the result](#reproduce-the-food101-result) · [Get embeddings](notebooks/02_image_embeddings.ipynb) · [Read the model card](MODEL_CARD.md) · [Contribute](CONTRIBUTING.md) · [Share feedback](#feedback-and-ideas)
+[Reproduce the result](#reproduce-the-food101-result) · [Get embeddings](notebooks/02_image_embeddings.ipynb) · [Related work](#related-work) · [Read the model card](MODEL_CARD.md) · [Contribute](CONTRIBUTING.md) · [Share feedback](#feedback-and-ideas)
 
 ## The result
 
@@ -58,6 +58,14 @@ flowchart LR
 Each head mixes a global summary and an exact neighborhood softmax. For global output $g_i$, local output $\ell_i$, and a learned gate $\gamma$, the output is $y_i=(1-\gamma)g_i+\gamma\ell_i$.
 
 [Mathematical formulation](docs/ATTENTION.md) · [Experiment protocol](docs/STUDY.md)
+
+## Related work
+
+- **I-JEPA** (Assran et al., CVPR 2023) trains a model to predict representations of hidden image regions from visible context. FMM-JEPA keeps that task and changes how the encoder mixes information across patches. [I-JEPA paper](https://openaccess.thecvf.com/content/CVPR2023/html/Assran_Self-Supervised_Learning_From_Images_With_a_Joint-Embedding_Predictive_Architecture_CVPR_2023_paper.html)
+- **FMMformer** (Nguyen et al., NeurIPS 2021) is a direct architectural precedent. It combines local, banded attention with low-rank global attention and learns weights for the two contributions. In FMM-JEPA, each head mixes a learned summary of all visible patches with softmax attention over its neighbors on the original image grid. [FMMformer paper, §3.3](https://proceedings.neurips.cc/paper/2021/file/f621585df244e9596dc70a39b579efb1-Paper.pdf#page=6)
+- **TransNeXt** (Shi, CVPR 2024) combines attention to nearby patches with attention to spatially pooled image tokens. FMM-JEPA builds its global summary from learned key features at every visible patch and reads it using each patch’s query features. [TransNeXt paper, Figure 3](https://openaccess.thecvf.com/content/CVPR2024/papers/Shi_TransNeXt_Robust_Foveal_Visual_Perception_for_Vision_Transformers_CVPR_2024_paper.pdf#page=4)
+
+The **+2.49 percentage-point** Food-101 result is a comparison with the widened ViT trained in this study. Standard ViT was the other control. A head-to-head comparison with FMMformer or TransNeXt remains open. [Study protocol and dataset source](docs/STUDY.md)
 
 ## Use the model
 
