@@ -1,5 +1,27 @@
 # How I’m speeding up FMM-JEPA
 
+## Speed fix in progress
+
+**2 December 2026.** Training for the faster version has finished across all 24 seeds. The six-seed timing preview below shows an average of **2.456 seconds per update**, down from **2.813 seconds** for the original FMM-JEPA and close to both ViT controls. I’m targeting a public release by the end of the week of 30 November.
+
+Cells show seconds per optimizer update followed by elapsed training time. The mean row is from the preliminary timing summary.
+
+| Seed | Faster FMM-JEPA | Original FMM-JEPA | Standard ViT | Wide ViT |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 2.459 s · 6h 06m | 2.817 s · 6h 53m | 2.496 s · 6h 10m | 2.466 s · 6h 10m |
+| 2 | 2.438 s · 6h 03m | 2.812 s · 6h 57m | 2.432 s · 6h 01m | 2.487 s · 6h 09m |
+| 3 | 2.479 s · 6h 09m | 2.816 s · 6h 54m | 2.451 s · 6h 04m | 2.455 s · 6h 04m |
+| 4 | 2.459 s · 6h 05m | 2.798 s · 6h 51m | 2.435 s · 6h 01m | 2.443 s · 6h 02m |
+| 5 | 2.433 s · 6h 02m | 2.819 s · 6h 53m | 2.443 s · 6h 02m | 2.469 s · 6h 06m |
+| 6 | 2.470 s · 6h 06m | 2.815 s · 6h 53m | 2.432 s · 6h 00m | 2.434 s · 6h 01m |
+| **Six-seed mean** | **2.456 s · 6h 05m** | **2.813 s · 6h 54m** | **2.448 s · 6h 03m** | **2.459 s · 6h 06m** |
+
+That’s about **357 ms less per update (12.7%)** and **49 minutes less elapsed training time** than the original FMM-JEPA in this preview. The faster version was within **3 ms per update of Wide ViT** and **8 ms of Standard ViT** on the reported means.
+
+The goal is to keep the Food-101 accuracy gain at about the same training speed as the ViT controls. The original model gained **2.49 percentage points** over Wide ViT. For the faster version, the full 24-seed frozen-probe results will show how much of that gain carries over. [Original study protocol](STUDY.md)
+
+## What the original study measured
+
 The 24-seed study used the original FMM-JEPA mixer. It improved frozen-probe accuracy at 8,000 updates and took **48.1 minutes longer on average** than wide ViT, including checkpoint writes and diagnostics. The step timer excluded the first two updates of each run. Over the remaining 7,998, FMM-JEPA spent 361 ms more on compute and 2 ms less on input preparation per update, on average. [Paired training times](../results/tables/accuracy_and_extra_training_time.csv) · [Paired step components](../results/tables/step_component_paired_differences.csv)
 
 ## Profile a complete training update
@@ -41,9 +63,9 @@ Tiling saved **93 ms per update (3.8% of the original time)** and reduced median
 
 ![Matched A100 timing for each of the six blocks. Tiling improves on the original FMM-JEPA in every block, and wide ViT is faster throughout.](../results/figures/tiled_attention_replay.png)
 
-The 93 ms mean saving fell short of the **180 ms target** set from the earlier fixed-update study. The nominal 95% paired Student *t* interval was 45–142 ms, calculated from the six within-block mean differences with five degrees of freedom. It describes timing variation in this one sequence on one A100. The six-block training replay predates the backward-pass correction. Its timings apply to the benchmarked revision. The released weights use the original untiled implementation. Accuracy after a full tiled training run remains open. [Replay summary and validation checks](../results/tiled_attention_replay.json)
+The 93 ms mean saving fell short of the **180 ms target** set from the earlier fixed-update study. The nominal 95% paired Student *t* interval was 45–142 ms, calculated from the six within-block mean differences with five degrees of freedom. It describes timing variation in this one sequence on one A100. The six-block training replay predates the backward-pass correction. Its timings apply to the benchmarked revision. The released weights use the original untiled implementation. [Replay summary and validation checks](../results/tiled_attention_replay.json)
 
-## Target the global backward pass next
+## Further optimization and accuracy checks
 
 The student’s global backward pass accounted for **149 ms** in the original profile. My next experiment is to profile it again with the tiled local path enabled and time feature projection and normalization, summary construction, and summary readout separately. The measurements will guide where to try fusing operations to reduce intermediate tensor reads and writes, or where to improve the matrix products.
 

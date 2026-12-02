@@ -87,7 +87,9 @@ python -m jupyterlab notebooks/02_image_embeddings.ipynb
 
 ## Speed is the next question
 
-At 8,000 updates, FMM-JEPA took **48 minutes longer on average** than wide ViT. Median throughput was **45.5 vs. 52.1 images/s**. The timing breakdown places nearly all the overhead in model compute. The key follow-up is whether a faster implementation preserves the accuracy gain at **equal GPU time**.
+**Speed fix in progress (2 December 2026).** All 24 seeds have finished running. The six-seed timing preview puts faster FMM-JEPA at **2.456 s per update**, compared with **2.813 s** for the original and **2.459 s** for Wide ViT. I’m targeting a release by the end of the week of 30 November. The full frozen-probe results will show whether the faster version keeps the accuracy gain at roughly ViT training speed. [Six-seed timing table and release update](docs/SPEED.md#speed-fix-in-progress)
+
+In the original study at 8,000 updates, FMM-JEPA took **48 minutes longer on average** than wide ViT. Median throughput was **45.5 vs. 52.1 images/s**. The timing breakdown places nearly all the overhead in model compute.
 
 [![Matched accuracy gain and extra training minutes for each seed. FMM-JEPA typically gains accuracy and uses about 48 extra minutes.](results/figures/12_time-and-accuracy.png)](results/figures/11_training_step_components.png)
 
@@ -103,8 +105,8 @@ For the larger speed-up, I’m targeting **global attention’s backward pass**.
 
 | Stage | What I want to learn |
 | --- | --- |
-| **Measured** | Tiled local attention reduced step time in a matched same-GPU replay. The CUDA notebook checks the optimized path against the reference on full and masked patch grids. |
-| **Next** | Profile the global backward pass with tiling enabled, then test kernel fusion and larger microbatches at the same effective batch size. Compare full-step time, memory, and numerical agreement with the reference. |
+| **Measured** | The faster version is close to both ViT controls in the six-seed timing preview. The earlier tiled local attention replay also showed a reduction in step time. |
+| **Next** | Check the faster model’s accuracy across all 24 seeds and publish the speed fix. Use profiling to guide further work on the global backward pass. |
 | **Then** | Measure frozen-probe accuracy against wide ViT at equal GPU time. A full Food101 comparison requires both models trained on the same full split. |
 
 ### Longer-term research direction
