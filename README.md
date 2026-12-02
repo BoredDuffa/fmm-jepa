@@ -87,7 +87,7 @@ python -m jupyterlab notebooks/02_image_embeddings.ipynb
 
 ## Speed is the next question
 
-**Speed fix in progress (2 December 2026).** Faster FMM-JEPA matched the original’s reported Food-101 accuracy on all six seeds shown (**18.97%** on average), while cutting step time from **2.813 s to 2.456 s**, close to Wide ViT’s **2.459 s**. Training has finished across all 24 seeds. I’m targeting a release by the end of the week of 30 November. [Six-seed accuracy and timing preview](docs/SPEED.md#speed-fix-in-progress)
+**Speed fix in progress (2 December 2026).** Faster FMM-JEPA matched the original’s reported Food-101 accuracy on all six seeds shown (**18.97%** on average), while cutting step time from **2.813 s to 2.456 s**, close to Wide ViT’s **2.459 s**. Training has finished across all 24 seeds. I’m targeting a release by 06/12/26 (DD/MM). [Six-seed accuracy and timing preview](docs/SPEED.md#speed-fix-in-progress)
 
 In the original study at 8,000 updates, FMM-JEPA took **48 minutes longer on average** than wide ViT. Median throughput was **45.5 vs. 52.1 images/s**. The timing breakdown places nearly all the overhead in model compute.
 
