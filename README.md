@@ -87,7 +87,7 @@ python -m jupyterlab notebooks/02_image_embeddings.ipynb
 
 ## Speed is the next question
 
-**Speed fix in progress (2 December 2026).** All 24 seeds have finished running. The six-seed timing preview puts faster FMM-JEPA at **2.456 s per update**, compared with **2.813 s** for the original and **2.459 s** for Wide ViT. I’m targeting a release by the end of the week of 30 November. The full frozen-probe results will show whether the faster version keeps the accuracy gain at roughly ViT training speed. [Six-seed timing table and release update](docs/SPEED.md#speed-fix-in-progress)
+**Speed fix in progress (2 December 2026).** Faster FMM-JEPA matched the original’s reported Food-101 accuracy on all six seeds shown (**18.97%** on average), while cutting step time from **2.813 s to 2.456 s**, close to Wide ViT’s **2.459 s**. Training has finished across all 24 seeds. I’m targeting a release by the end of the week of 30 November. [Six-seed accuracy and timing preview](docs/SPEED.md#speed-fix-in-progress)
 
 In the original study at 8,000 updates, FMM-JEPA took **48 minutes longer on average** than wide ViT. Median throughput was **45.5 vs. 52.1 images/s**. The timing breakdown places nearly all the overhead in model compute.
 
@@ -105,7 +105,7 @@ For the larger speed-up, I’m targeting **global attention’s backward pass**.
 
 | Stage | What I want to learn |
 | --- | --- |
-| **Measured** | The faster version is close to both ViT controls in the six-seed timing preview. The earlier tiled local attention replay also showed a reduction in step time. |
+| **Measured** | The faster version matched the original’s reported accuracy and was close to both ViT controls in step time in the six-seed preview. |
 | **Next** | Check the faster model’s accuracy across all 24 seeds and publish the speed fix. Use profiling to guide further work on the global backward pass. |
 | **Then** | Measure frozen-probe accuracy against wide ViT at equal GPU time. A full Food101 comparison requires both models trained on the same full split. |
 
