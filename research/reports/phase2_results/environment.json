@@ -1,0 +1,21 @@
+{
+  "cuda": "12.9",
+  "freeze_sha256": "4042da5873368efdcf101a4835dcd183c19e9684d4907d47cdda03e09427e0ca",
+  "nvidia_smi": {
+    "clocks.max.sm": "1410",
+    "driver_version": "580.178.04",
+    "memory.total": "40960",
+    "name": "NVIDIA A100-SXM4-40GB",
+    "power.limit": "400.00",
+    "uuid": "sha256:abf3ff8e5f1e1954a1751c66dd3a72a41bf0aaafdb7ffc0b7b4ec3ff8b040fda"
+  },
+  "phase1_gate_sha256": "84da64aeffdc1562d9a552f4e7eb66e80a536d56ee3e798db4239ff85647d800",
+  "physical_gpu": 1,
+  "python": "3.10.12",
+  "research_protocol_git_revision": "f6b5864",
+  "timing_conditions": "Other efforts may occupy other devices on this shared host; each measured child has a single visible physical A100.",
+  "torch": "2.9.1+cu129",
+  "torch_source_commit": "5811a8d7da873dd699ff6687092c225caffcf1bb",
+  "triton": "3.5.1",
+  "worker_file_sha256": "197e0d811ff1216d6e833ad116dac2bf1b20911a67ed325c55ba239729ab6c25"
+}

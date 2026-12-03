@@ -65,7 +65,20 @@
         "group": "P2",
         "max_seconds": 3600
       },
-      "evidence": "research/exploratory/phase2_scaling.ipynb"
+      "evidence": "research/exploratory/phase2_scaling.ipynb",
+      "latest_status": "completed",
+      "raw_arm_ids": {
+        "archived_fmm": "archived_fmm",
+        "corrected_reference": "reference_fmm",
+        "tiled_default": "tiled_fmm",
+        "vit": "vit",
+        "vit_wide": "vit_wide",
+        "forced_optimized_sdpa": "vit_fused"
+      },
+      "completed_blocks": 72,
+      "stage_in_archive": "screen",
+      "observed_results": "research/reports/phase2_results/reproduction.json",
+      "independent_review": "research/verification/phase2_adversarial_review.md"
     },
     {
       "id": "P2-EXTEND",
@@ -85,7 +98,20 @@
         "group": "P2",
         "max_seconds": 10800
       },
-      "evidence": "research/exploratory/phase2_scaling.ipynb"
+      "evidence": "research/exploratory/phase2_scaling.ipynb",
+      "latest_status": "completed",
+      "raw_arm_ids": {
+        "archived_fmm": "archived_fmm",
+        "corrected_reference": "reference_fmm",
+        "tiled_default": "tiled_fmm",
+        "vit": "vit",
+        "vit_wide": "vit_wide",
+        "forced_optimized_sdpa": "vit_fused"
+      },
+      "completed_blocks": 90,
+      "stage_in_archive": "extend",
+      "observed_results": "research/reports/phase2_results/reproduction.json",
+      "independent_review": "research/verification/phase2_adversarial_review.md"
     },
     {
       "id": "IN100-PILOT",
@@ -99,7 +125,9 @@
       ],
       "matching": "development pilots with disjoint seed set, dev labels only",
       "allocation": null,
-      "evidence": null
+      "evidence": null,
+      "latest_status": "pixel_access_deferred_by_project_owner",
+      "metadata_receipt": "research/analysis/dataset_audit/report.json"
     },
     {
       "id": "IN100-UPDATE",
@@ -141,7 +169,9 @@
       ],
       "matching": "development pilots with disjoint seed set, dev labels only",
       "allocation": null,
-      "evidence": null
+      "evidence": null,
+      "latest_status": "engineering_fixture_passed_pilot_pending_prior_phase_and_allocation",
+      "engineering_receipt": "research/reports/cross_dataset_acceptance.json"
     },
     {
       "id": "RESISC-UPDATE",

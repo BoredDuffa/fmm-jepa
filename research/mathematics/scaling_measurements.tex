@@ -1,0 +1,23 @@
+\section{Measured crossover on one A100}
+We ran the complete frozen JEPA update on one A100-SXM4-40GB in FP32, with TF32 disabled. The primary sweep used three matched synthetic image/mask fixtures at each size, two images per microbatch and one accumulation. Each fixture was reused across six implementations in randomised order. Timers cover synchronised, warmed, device-resident work. The separate 256-pixel production-shaped check used 16 images and eight accumulation passes per update. All 162 scheduled blocks completed, including all 18 production-shaped blocks. Total charged experiment time was 0.664 active A100-hours.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Pixels and batch & Tiled FMM & Gathered FMM & Standard ViT & Wide ViT\\\midrule
+$256$, $2\times1$  & 0.134 & 0.152 & 0.108 & 0.108\\
+$384$, $2\times1$  & 0.189 & 0.193 & 0.172 & 0.177\\
+$512$, $2\times1$  & 0.371 & 0.383 & 0.416 & 0.416\\
+$768$, $2\times1$  & 1.450 & 1.474 & 1.806 & 1.801\\
+$1024$, $2\times1$ & 4.413 & 4.432 & 5.657 & 5.659\\
+$256$, $16\times8$ & 1.623 & 1.710 & 1.426 & 1.389\\\bottomrule
+\end{tabular}
+\end{center}
+Entries are median seconds per update. Both FMM columns use the corrected derivative. On this sweep the full-update ordering against both ViTs changed between 2,304 and 4,096 image patches. At 16,384 patches the tiled update saved a median 21.98\% against standard ViT in matched comparisons, yet peak allocated memory was 3.277 GiB for tiled FMM and 2.613 GiB for standard ViT. At the production-shaped 256-pixel setting both ViTs retained a time advantage. Throughput on real training data also includes preprocessing, transfers, checkpoints and probe work.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{../reports/phase2_results/overview.pdf}
+\caption{Primary synthetic sweep. The first panel shows full updates. The middle panel compares isolated attention with the fastest observed eligible dense control within each block; ratios above one favour FMM. The last compares tiling with corrected gathered FMM. Shading spans the three observations.}\label{fig:scale}
+\end{figure}
+
+Isolated attention backward crossed earlier, between 1,024 and 2,304 patches. Forward crossed later, between 9,216 and 16,384. At the largest grid the forward ratio ranged from 0.93 to 1.46, so dense attention still won on one fixture. The tiled predictor-forward/full-update ratio fell from 14.82\% to 2.48\%, contrary to the proposed increasing trend. Forward timing excludes predictor backward and cannot attribute its full cost. The bounded numerical output/gradient oracle passed in 129 blocks; it skipped 33 dense checks above its registered size ceiling. These repeated timings can locate changes in ordering on the sampled workload. They establish neither a population confidence interval nor an asymptotic exponent.

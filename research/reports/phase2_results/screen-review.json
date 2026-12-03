@@ -1,0 +1,21 @@
+{
+  "decision": "EXTEND",
+  "measured_screen_blocks": 72,
+  "observations": [
+    "72/72 reported COMPLETE across 6 arms, 4 grids and 3 matched blocks; 72/72 bounded output and gradient checks PASS.",
+    "At 1024 original-grid positions median complete update: tiled 0.13382 s, corrected gathered 0.15162 s, ViT 0.10806 s. Isolated attention forward tiled 3.28 ms vs forced efficient dense 0.46 ms.",
+    "The paired local incremental allocation reduction rose from 0.79 MiB at 64 original-grid positions to 13.32 MiB at 1024; the matched local-forward time saved at 1024 was 64.8 percent but the update time saved was only 3.4 percent.",
+    "The forced dense policy dispatched efficient attention. All four profiled tiled full updates dispatched the tiled backend. The observed small-grid trend cannot determine whether a later crossover exists, or how the four dense predictors scale. Larger grids and the production-batch anchor answer those remaining registered questions."
+  ],
+  "observed_screen_spend_seconds": 740.1154485712177,
+  "original_screen_digest": "e192586e8d5ea4a1c61252ac2edfa71dcff180b08daa593e3c95932ea290d0e2",
+  "output_sha256": {
+    "coverage.json": "b57a38f7fb6a4cdc417c8e3d6887dc90e76baf563819dc354692c757dd5fbdb4",
+    "prediction-summary.csv": "f0e03e8b0f65ca8602681575decd6ed5c175a98e93061db0f0a32c4a56eed27b",
+    "report.md": "340440d996cefcef0fb405e09ff015b6f21c9e9fdcb1dd07fa4067cf761a0c66"
+  },
+  "output_sha256_scope": "Original screening analysis at review time before the extension launch.",
+  "reviewed_at_utc": "2026-12-03T17:07:18Z",
+  "reviewer": "Experimental research coordinator; block-level dispatch, numerical, profiling and paired data reviewed before extension",
+  "screen_digest": "d9b0cbbee36a01160ff0d3f33e3ba1a9ac0c129726b072055ba5d21597f3e4e0"
+}

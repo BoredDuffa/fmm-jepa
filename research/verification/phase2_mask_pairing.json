@@ -1,0 +1,471 @@
+{
+  "all_scheduled_jobs_have_receipt": true,
+  "direct_runtime_mask_hashes_available": false,
+  "geometry_verified_receipts": 162,
+  "mask_groups": [
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 0,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "83a60c61c7efb909433f5ca7b1fd9743a85b037c193db5b23b40b89ce5d0cd01",
+      "side": 64
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 1,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "9ccda23de3cea8afb11d7d5f356d12d221f86771db7541324b035174efcdc476",
+      "side": 64
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 2,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "8fe80f9a62d55b21237ce12d18351f22f010e60b1ef87efe348bc7183a5ee798",
+      "side": 64
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 0,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "af34c7e8157fe8eaa3bd0060a45cc34b87329d19ba711bee1be4b82812054d01",
+      "side": 128
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 1,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "27726bc0c76adcf92afc36b8fc16852d3e417fbf4731ff20b98a5918ba31d4cb",
+      "side": 128
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 2,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "1ee6df24037c2439ec3b8db252532cba560444a0ce7a27220c634573ae4c5c2a",
+      "side": 128
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 0,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "6dd174c3bc93c8a3000afab4dd4fcd3fd76716ae7aea2c572504e817709fb465",
+      "side": 192
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 1,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "4c971305dbfb36e84015624d88651e07171c76e2c03353dff335520c09c3e8c6",
+      "side": 192
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 2,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "e59615bd665e3eae1726f0a113bdb3d44d2082c12fc5eb611eb12b1979dd86f2",
+      "side": 192
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 0,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "5c5cd75c2dd34bf0942a13a1caea8d39cc7472124a43bf12a078d6367a37bab2",
+      "side": 256
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 1,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "174252aca485693c3ee7801fa2c1a14527756d552d10ee64989aa9225c852f27",
+      "side": 256
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 2,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "3f3f0c8bef86277be52f4d56759df9a8512d6add32f612aab4a754201ede1e07",
+      "side": 256
+    },
+    {
+      "accum": 8,
+      "arms_without_receipt": [],
+      "batch": 16,
+      "block": 0,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "6072588dd32e54d306c90fdb88e1eb4f206452f9ededcbbeeffd5ee9d2cf7de1",
+      "side": 256
+    },
+    {
+      "accum": 8,
+      "arms_without_receipt": [],
+      "batch": 16,
+      "block": 1,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "45362bede1225bd1f044004f8be2287f0bca55a7654a982c97dfe94c21f2717a",
+      "side": 256
+    },
+    {
+      "accum": 8,
+      "arms_without_receipt": [],
+      "batch": 16,
+      "block": 2,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "16de9fc97a08cfcc15936d7a955fe3b4e842d73f64df4cf7ec68ba7f3e61d3ff",
+      "side": 256
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 0,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "92f64855aee610ccde2259cae49e6842c5a04fac7f2f1b7849e41395147f6910",
+      "side": 384
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 1,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "ee920d116252fbfb61695fe554eed953070ab311eb308a226bc1899c78e8f420",
+      "side": 384
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 2,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "b98f4ca7e05d19bf771f13c48310972dca4b914cdb5e6f966e0a702d4d23f9af",
+      "side": 384
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 0,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "829df3e2d48cd13e43219d8a3c713891f11bbf81a8a205d0b3d7551d44b19256",
+      "side": 512
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 1,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "4d8411e74aa5cf8306f631c8b3600080a499bed39bbe93f576098c33f3e5d965",
+      "side": 512
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 2,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "8d7e7d165a1b4610d589e728e4d4f3ed064d56352c700125791fa1e67ac453d1",
+      "side": 512
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 0,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "c9dc546fcb4a36851c9baeeda5802f30c0cde95a24f96fba8963e694ae39d9ae",
+      "side": 768
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 1,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "cd5272e4e4c97f48a9627f26a9686377a78a20ebebde494b690686862df46162",
+      "side": 768
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 2,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "8b9408c094c2c67c85e0584e7aad6c138a1a3b7817b2945d391c4126e1d2ffd9",
+      "side": 768
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 0,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "be41aac18e3e6df10d8ff9aaf296d48f4f0675b9dc09dc25fea93ca40f8437a9",
+      "side": 1024
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 1,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "ce7e1f5ef2af7ca2246164ce08276e7062b70514a8241a5e91984dfb2db9329f",
+      "side": 1024
+    },
+    {
+      "accum": 1,
+      "arms_without_receipt": [],
+      "batch": 2,
+      "block": 2,
+      "receipt_geometry_matches": [
+        "archived_fmm",
+        "reference_fmm",
+        "tiled_fmm",
+        "vit",
+        "vit_fused",
+        "vit_wide"
+      ],
+      "receipts_without_geometry": [],
+      "reconstructed_mask_sha256": "3893a69051602d1ec5e2fabf688694bf83e30532e4b7c5b805bb4ef98f0801f2",
+      "side": 1024
+    }
+  ],
+  "missing_geometry_receipts": 0,
+  "notebook_sha256": "dcea683e99d371bc8f7ddb3151b930a783f16d24efffb12b853f370b682db993",
+  "sampler_sha256": "4ad859e38e40635a1def587483c60da10b1def6ea181fc4318ebe135dea23f52",
+  "source_sha256": "197e0d811ff1216d6e833ad116dac2bf1b20911a67ed325c55ba239729ab6c25",
+  "status": "PASS"
+}

@@ -104,6 +104,38 @@
       "path": "research/verification/public_a100_operator_equivalence.json",
       "sha256": "3bc48719ee61051390bce8e6c8eda3221f3765bcb8b94f8c4d44bca00d6b6d75",
       "experiment": null
+    },
+    {
+      "id": "P2-SCREEN-REVIEW",
+      "classification": "numerically validated",
+      "scope": "Published derivative of the screening decision, including reference to the original immutable gate digest.",
+      "path": "research/reports/phase2_results/screen-review.json",
+      "sha256": "0ef840a6b0a0839b52975aad86c0051fc08130a7ca33211837b8f8989d0cb44c",
+      "experiment": "P2-SCREEN"
+    },
+    {
+      "id": "P2-ARCHIVE",
+      "classification": "empirically supported",
+      "scope": "Completed synthetic A100 block receipts, stage manifests and ledger. Hardware serial replaced with a consistent fingerprint for publication.",
+      "path": "research/reports/phase2_results/raw-receipts.tar.gz",
+      "sha256": "60d59c8dae55e6ff6c5d3db468085104e866906804fa3991d9eb9d5bf9e47cb0",
+      "experiment": "P2-EXTEND"
+    },
+    {
+      "id": "P2-REPRODUCTION",
+      "classification": "numerically validated",
+      "scope": "Aggregate checksums of the reproducible analysis of 162 blocks and both study stages.",
+      "path": "research/reports/phase2_results/reproduction.json",
+      "sha256": "1c010a69a009445c620eb630fb7d979465611f4ada0a46c1df8246ee2fc2e1e7",
+      "experiment": "P2-EXTEND"
+    },
+    {
+      "id": "P2-MASK-PAIRING",
+      "classification": "numerically validated",
+      "scope": "Deterministic CPU reconstruction of the mask samples and reconciliation with all stored per-arm geometries.",
+      "path": "research/verification/phase2_mask_pairing.json",
+      "sha256": "13f685b7622621ab587424893b90b31811bb74cf72b5282f1387ecf32cf74060",
+      "experiment": "P2-EXTEND"
     }
   ]
 }

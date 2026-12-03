@@ -24,3 +24,9 @@ The initial mathematical baseline has passed its formal audit. [50 theorem recor
 [Dataset access, splits and duplicate handling](protocols/dataset_provenance.md) · [Materialised public membership audit](analysis/dataset_audit/README.md) · [Original and historical tiled Food101 contrasts](reports/food101_contrasts.csv)
 
 [Validated three-arm training and blinded probe notebooks](experiments/README.md) · [Conditional paired-seed precision and power](reports/paired_power.csv) · [Corrected end-to-end A100 acceptance](../results/public_tiled_training_validation.json)
+
+## Status after the A100 scaling experiment
+
+The 162-block preliminary study completed on GPU 1. At microbatch two, the full-update ordering changed between 384 and 512 pixels on the sampled grids. At 256 pixels with 16 examples and eight accumulation passes, both ViT controls were faster. The two work regimes answer different deployment questions. The 24-seed Food101 experiment and its historical tiled replay supply the frozen-probe comparisons on the existing benchmark. [Scaling findings and tables](reports/phase2_scaling_findings.md) · [Independent audit](verification/phase2_adversarial_review.md) · [All historical Food101 arms](reports/food101_runs.csv)
+
+ImageNet-100 has verified class identities and provisional split memberships. Pixel access was deferred by the project owner. Consequently its leakage audit, development pilot, sample-size registration and confirmation remain pending. The RESISC45 split audit and three-arm CPU runner acceptance are complete. Its powered representation experiment follows ImageNet-100 in the agreed sequence. Neither transfer experiment has a GPU allocation or a held-out score. Phase 6 synthesis awaits these comparisons.

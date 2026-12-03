@@ -1,0 +1,1327 @@
+{
+  "active": null,
+  "gpu": {
+    "physical_index": "1",
+    "uuid": "sha256:abf3ff8e5f1e1954a1751c66dd3a72a41bf0aaafdb7ffc0b7b4ec3ff8b040fda"
+  },
+  "history": [
+    {
+      "charged_seconds": 14.958391005988233,
+      "job": "302df6e9e34342e1dad0",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316797.3629708
+    },
+    {
+      "charged_seconds": 15.199072302959394,
+      "job": "e0ba307d435a7792e949",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316812.377568
+    },
+    {
+      "charged_seconds": 16.064153635001276,
+      "job": "b851ccfc64bb58455f5b",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316827.6301534
+    },
+    {
+      "charged_seconds": 10.72208244400099,
+      "job": "ff7a4f9d71a49d9dd06b",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316843.7478137
+    },
+    {
+      "charged_seconds": 10.691619395976886,
+      "job": "d4bd68f0f8bf261da080",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316854.5229242
+    },
+    {
+      "charged_seconds": 10.751808378030546,
+      "job": "3f126668a6ed6180e60c",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316865.2682219
+    },
+    {
+      "charged_seconds": 11.204348670959007,
+      "job": "e875b638272876c5cb91",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316876.073512
+    },
+    {
+      "charged_seconds": 7.811887321993709,
+      "job": "2d6567f83ab9da76dce5",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316887.331393
+    },
+    {
+      "charged_seconds": 9.784726229030639,
+      "job": "08ec5947b2ffd8c7e7e0",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316895.196388
+    },
+    {
+      "charged_seconds": 8.085431443003472,
+      "job": "ae04f3355a7ff2ed65b6",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316905.0342941
+    },
+    {
+      "charged_seconds": 9.862508860998787,
+      "job": "88d7f185995ddc129505",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316913.1731675
+    },
+    {
+      "charged_seconds": 7.751816325995605,
+      "job": "d506ed6018813069a40d",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316923.0899022
+    },
+    {
+      "charged_seconds": 7.497457409044728,
+      "job": "77816cd78074ae23d93f",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316930.895259
+    },
+    {
+      "charged_seconds": 7.552585644007195,
+      "job": "cf25e5f67aaf15ae4a6b",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316938.4454637
+    },
+    {
+      "charged_seconds": 9.737372254021466,
+      "job": "b07f7d5aab1017c79263",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316946.0516162
+    },
+    {
+      "charged_seconds": 7.683342739008367,
+      "job": "a3d07088b039586d12e0",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316955.8419175
+    },
+    {
+      "charged_seconds": 9.78029757301556,
+      "job": "673835f6e26bc8e15f8e",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316963.5779452
+    },
+    {
+      "charged_seconds": 11.085283121967223,
+      "job": "4f83c73f32bdfdcaa69d",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316973.4112103
+    },
+    {
+      "charged_seconds": 15.338199454999994,
+      "job": "0514494d14a81ca9fdde",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316984.5501337
+    },
+    {
+      "charged_seconds": 11.044859367015306,
+      "job": "e2eb6f3ee44f7e69b2ce",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796316999.9427295
+    },
+    {
+      "charged_seconds": 16.489567623008043,
+      "job": "852ba7403f40e4370ffb",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317011.0420647
+    },
+    {
+      "charged_seconds": 15.57354040897917,
+      "job": "8d46022465e0a9418cb9",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317027.585423
+    },
+    {
+      "charged_seconds": 11.382403760042507,
+      "job": "8d8f2d69ef45d068e88e",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317043.213591
+    },
+    {
+      "charged_seconds": 11.33324312896002,
+      "job": "4a4f7bfb5d5d76055d22",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317054.650172
+    },
+    {
+      "charged_seconds": 10.185726368974429,
+      "job": "a82b2a58b9fd5393157b",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317066.0388331
+    },
+    {
+      "charged_seconds": 8.200991752033588,
+      "job": "356413be2b076533b33f",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317076.279753
+    },
+    {
+      "charged_seconds": 8.279271577950567,
+      "job": "ebbbb4ecf3eda6567760",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317084.5351312
+    },
+    {
+      "charged_seconds": 11.56771990301786,
+      "job": "a8c39076f2650b6351d9",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317092.868846
+    },
+    {
+      "charged_seconds": 10.355836858972907,
+      "job": "6926b708170b72064e0d",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317104.4917715
+    },
+    {
+      "charged_seconds": 7.847812949039508,
+      "job": "8b83cd01ceb36abebfd7",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317114.9022162
+    },
+    {
+      "charged_seconds": 7.677711469994392,
+      "job": "1031013b82321a331fe0",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317122.8045206
+    },
+    {
+      "charged_seconds": 10.66668096196372,
+      "job": "60e866f726da6d837f45",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317130.5384197
+    },
+    {
+      "charged_seconds": 7.522345706005581,
+      "job": "efcc3e38d629ba8d01b5",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317141.260215
+    },
+    {
+      "charged_seconds": 7.575204244989436,
+      "job": "7763fdebcbac1b217a57",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317148.8375869
+    },
+    {
+      "charged_seconds": 10.085092031979002,
+      "job": "7d0f68cf19546770ce7c",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317156.4676082
+    },
+    {
+      "charged_seconds": 10.011626534047537,
+      "job": "a3bd39a54e9e95f695f5",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317166.6101508
+    },
+    {
+      "charged_seconds": 11.267725415003952,
+      "job": "9b5527b5f5aba7481a83",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317176.6774178
+    },
+    {
+      "charged_seconds": 11.284809551027138,
+      "job": "f99a97550cedf05dd8f2",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317188.0004714
+    },
+    {
+      "charged_seconds": 16.54862169903936,
+      "job": "eb61cfe37f039a0596c0",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317199.3449712
+    },
+    {
+      "charged_seconds": 11.166235696000513,
+      "job": "15b4947bc8e8188e9f42",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317215.9492183
+    },
+    {
+      "charged_seconds": 15.083782201982103,
+      "job": "8e32bed0c0708969613d",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317227.171626
+    },
+    {
+      "charged_seconds": 15.016369294025935,
+      "job": "1bed6bf50ebd3d6f1fb9",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317242.3140414
+    },
+    {
+      "charged_seconds": 7.637814819987398,
+      "job": "bc1a925d694942605ae7",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317257.3860493
+    },
+    {
+      "charged_seconds": 9.477627108979505,
+      "job": "8593d13d0168f430fe5b",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317265.079013
+    },
+    {
+      "charged_seconds": 9.437934420944657,
+      "job": "a38c80617c0b477c816c",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317274.6113284
+    },
+    {
+      "charged_seconds": 7.8348130459780805,
+      "job": "41679435b1a8aacd3da1",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317284.104779
+    },
+    {
+      "charged_seconds": 10.185616274015047,
+      "job": "e7c78e9f281323ab5820",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317291.9961944
+    },
+    {
+      "charged_seconds": 7.502576378989033,
+      "job": "7690f1f0fad3a5c741a4",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317302.2378278
+    },
+    {
+      "charged_seconds": 7.510417326993775,
+      "job": "56646a60a403c191ae56",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317309.7960107
+    },
+    {
+      "charged_seconds": 7.603635213978123,
+      "job": "87c4c807283dba129e91",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317317.3617527
+    },
+    {
+      "charged_seconds": 10.47652292001294,
+      "job": "49f1b100fc470451741e",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317325.0218859
+    },
+    {
+      "charged_seconds": 7.471778127015568,
+      "job": "a2888ef889e39be631d5",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317335.554045
+    },
+    {
+      "charged_seconds": 9.324159732961562,
+      "job": "f7aaa2c46904da2999dd",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317343.0817173
+    },
+    {
+      "charged_seconds": 9.301920046971645,
+      "job": "11902d8121623aa7145b",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317352.4617043
+    },
+    {
+      "charged_seconds": 10.613920525007416,
+      "job": "7d054cdbf08468820962",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317361.8204684
+    },
+    {
+      "charged_seconds": 10.623334054020233,
+      "job": "d76c88f88ac272bcfb98",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317372.4924169
+    },
+    {
+      "charged_seconds": 14.45513610704802,
+      "job": "40cc4576c756bf83389e",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317383.171345
+    },
+    {
+      "charged_seconds": 14.606669089000206,
+      "job": "d6ef8baa3fc802b06037",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317397.6822307
+    },
+    {
+      "charged_seconds": 10.659583178989124,
+      "job": "f0790952df08dda6f596",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317412.3441422
+    },
+    {
+      "charged_seconds": 15.546950042014942,
+      "job": "463b8ed487325b64f043",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317423.0591636
+    },
+    {
+      "charged_seconds": 10.451521972019691,
+      "job": "7159099bfe80eba6fde4",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317438.6620731
+    },
+    {
+      "charged_seconds": 9.18327965005301,
+      "job": "1a13a1693a5bcb47900b",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317449.170207
+    },
+    {
+      "charged_seconds": 7.442382506036665,
+      "job": "a632706b38fb07b44317",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317458.4098563
+    },
+    {
+      "charged_seconds": 7.456855960015673,
+      "job": "f4287225ec25c4f39585",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317465.9099023
+    },
+    {
+      "charged_seconds": 9.287946660013404,
+      "job": "e1ee13cfb2820c3affb0",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317473.4235635
+    },
+    {
+      "charged_seconds": 7.436193917004857,
+      "job": "0a570d0343e7466a4e74",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317482.7682042
+    },
+    {
+      "charged_seconds": 10.480674000049476,
+      "job": "bb28849a6e817cf71fd1",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317490.2610822
+    },
+    {
+      "charged_seconds": 9.319976372993551,
+      "job": "52b7046cfc06679a098a",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317500.7983177
+    },
+    {
+      "charged_seconds": 7.599331088014878,
+      "job": "78acb78cacefdbbd81af",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317510.1748908
+    },
+    {
+      "charged_seconds": 8.884809372015297,
+      "job": "803d17ffe0fad41e5f51",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317517.8311005
+    },
+    {
+      "charged_seconds": 7.411781328031793,
+      "job": "5e9f8f2f4d6f00f25267",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317526.7726758
+    },
+    {
+      "charged_seconds": 7.160724618006498,
+      "job": "5cb0ac3fd2c52bf3e12d",
+      "reason": "measured",
+      "reservation_seconds": 182,
+      "stage": "screen",
+      "started_unix": 1796317534.2414281
+    },
+    {
+      "charged_seconds": 14.70700734097045,
+      "job": "334138f88aa1f15736c3",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317642.2604747
+    },
+    {
+      "charged_seconds": 10.856548940995708,
+      "job": "f03b9ce014103a3a57e1",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317657.0255275
+    },
+    {
+      "charged_seconds": 15.43308010196779,
+      "job": "084214580a4ad3cbdaed",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317667.9381223
+    },
+    {
+      "charged_seconds": 10.738921063020825,
+      "job": "0736ea94ded132248a3b",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317683.4294739
+    },
+    {
+      "charged_seconds": 10.909964916005265,
+      "job": "83f4f9d8c39ac4e2c944",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317694.2259088
+    },
+    {
+      "charged_seconds": 14.625629012996797,
+      "job": "f4f7063bc323966d2e9d",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317705.1926417
+    },
+    {
+      "charged_seconds": 9.290392126014922,
+      "job": "8d4466751defaa48d769",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317719.8745563
+    },
+    {
+      "charged_seconds": 9.330247659003362,
+      "job": "5c2ee3728aad9b69d3b1",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317729.2204819
+    },
+    {
+      "charged_seconds": 7.8678830419667065,
+      "job": "086f915cae606e6a11c2",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317738.6069703
+    },
+    {
+      "charged_seconds": 10.592249765002634,
+      "job": "76bc91463197ea1a75c5",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317746.5310607
+    },
+    {
+      "charged_seconds": 7.492352414003108,
+      "job": "7a4ab1807e8a314afbf0",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317757.1796749
+    },
+    {
+      "charged_seconds": 7.791249885049183,
+      "job": "6d1e3ea56e1f895563c8",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317764.7282567
+    },
+    {
+      "charged_seconds": 10.6334298250149,
+      "job": "e37dec45ad75d09f0c8f",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317772.5762472
+    },
+    {
+      "charged_seconds": 7.8489758020150475,
+      "job": "02b3b33a77a59c01992a",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317783.2667277
+    },
+    {
+      "charged_seconds": 7.8593549319775775,
+      "job": "2820a8caed5051ead2a7",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317791.1736555
+    },
+    {
+      "charged_seconds": 9.310755337006412,
+      "job": "5a49976dc04d4240d128",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317799.0890589
+    },
+    {
+      "charged_seconds": 7.81281549698906,
+      "job": "569b2ab01e34f6692916",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317808.4566736
+    },
+    {
+      "charged_seconds": 9.352618728997186,
+      "job": "d349b57574382a7f6ed1",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317816.326482
+    },
+    {
+      "charged_seconds": 13.04949021001812,
+      "job": "a50a5adad42dfacd8716",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317825.7351253
+    },
+    {
+      "charged_seconds": 13.177343472954817,
+      "job": "ef3063a686503813886d",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317838.8418689
+    },
+    {
+      "charged_seconds": 16.070036032004282,
+      "job": "80083c3abab23f9f2f7e",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317852.0760903
+    },
+    {
+      "charged_seconds": 13.343800458998885,
+      "job": "df6130b8f3ee249386ea",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317868.202998
+    },
+    {
+      "charged_seconds": 15.561362637963612,
+      "job": "865184bfbd5c4050b8ae",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317881.6039817
+    },
+    {
+      "charged_seconds": 16.54764350800542,
+      "job": "9fc0e967289b828a84b9",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317897.2217977
+    },
+    {
+      "charged_seconds": 9.923914499988314,
+      "job": "d58f00694b5f186f838d",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317913.8270972
+    },
+    {
+      "charged_seconds": 9.801092946028803,
+      "job": "083053e6821d964021e6",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317923.8077211
+    },
+    {
+      "charged_seconds": 8.925748111039866,
+      "job": "010b07a4f731bcb09589",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317933.6650395
+    },
+    {
+      "charged_seconds": 10.980937329004519,
+      "job": "15ccbaf0d6a368b1e1b3",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317942.645998
+    },
+    {
+      "charged_seconds": 8.790584119968116,
+      "job": "4fbec881a4c609d57b47",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317953.6826122
+    },
+    {
+      "charged_seconds": 8.817054628045298,
+      "job": "6386ca727997c4a5e4db",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317962.5293093
+    },
+    {
+      "charged_seconds": 8.538014180026948,
+      "job": "687f377d97037714b0cc",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317971.402443
+    },
+    {
+      "charged_seconds": 8.338896727014799,
+      "job": "00208bd8620da93992de",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317979.9966764
+    },
+    {
+      "charged_seconds": 10.864105638000183,
+      "job": "90bfdece2de0e23c1bad",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317988.3911245
+    },
+    {
+      "charged_seconds": 9.402844562020618,
+      "job": "5cdb12a104c506ae6f40",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796317999.3118918
+    },
+    {
+      "charged_seconds": 9.735068770998623,
+      "job": "2f188610d85407e340a1",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318008.771828
+    },
+    {
+      "charged_seconds": 8.698997655999847,
+      "job": "525cb5908f0b7fc18b53",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318018.5634115
+    },
+    {
+      "charged_seconds": 19.295779303007293,
+      "job": "888b37f73fbf9d7caebf",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318027.319489
+    },
+    {
+      "charged_seconds": 22.424450653023086,
+      "job": "54724db83b16568ace26",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318046.671938
+    },
+    {
+      "charged_seconds": 22.578593014972284,
+      "job": "743993b50cd289d710a7",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318069.1535866
+    },
+    {
+      "charged_seconds": 22.30342704197392,
+      "job": "513799b0a93241c05d76",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318091.7921672
+    },
+    {
+      "charged_seconds": 19.627384096034802,
+      "job": "5f9eb2c135da3a0fa0cd",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318114.1568692
+    },
+    {
+      "charged_seconds": 19.00150899903383,
+      "job": "fd1e4de7ad923f9b6a7d",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318133.842336
+    },
+    {
+      "charged_seconds": 12.574202958960086,
+      "job": "98a47a90aba2901c8430",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318152.9010587
+    },
+    {
+      "charged_seconds": 12.67282769898884,
+      "job": "79af6f6aa6eab4422934",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318165.5320368
+    },
+    {
+      "charged_seconds": 13.789754796016496,
+      "job": "901309e8e6f53a1ca1c8",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318178.2617667
+    },
+    {
+      "charged_seconds": 15.908302545954939,
+      "job": "b48857b2f4750f8e604d",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318192.109059
+    },
+    {
+      "charged_seconds": 16.36075841099955,
+      "job": "2ddaff33e65d1359676e",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318208.078741
+    },
+    {
+      "charged_seconds": 16.42212510900572,
+      "job": "9c6c9cea60fb847cfab3",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318224.4965117
+    },
+    {
+      "charged_seconds": 14.732924798037857,
+      "job": "4ef6f7699f91ef8df7f4",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318240.9747667
+    },
+    {
+      "charged_seconds": 13.628291512024589,
+      "job": "bc072c2dad9edce2331d",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318255.7650242
+    },
+    {
+      "charged_seconds": 12.32573127298383,
+      "job": "0d7c58510e42791d66e5",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318269.450345
+    },
+    {
+      "charged_seconds": 14.555703896970954,
+      "job": "acd046607b22b08646ca",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318281.8336248
+    },
+    {
+      "charged_seconds": 14.39496823202353,
+      "job": "9a374de0204532f3a411",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318296.4469888
+    },
+    {
+      "charged_seconds": 11.770032840024214,
+      "job": "d29312490621dd39828b",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318310.8996406
+    },
+    {
+      "charged_seconds": 32.66849021194503,
+      "job": "05facdd5473eb767596b",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318322.728012
+    },
+    {
+      "charged_seconds": 33.359596727997996,
+      "job": "3100346c3c18f1f30790",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318355.4556875
+    },
+    {
+      "charged_seconds": 54.23484815796837,
+      "job": "e45e50ed55e9fd394dd7",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318388.8764186
+    },
+    {
+      "charged_seconds": 54.62757802399574,
+      "job": "3cfb0d62bbde4b386e31",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318443.17092
+    },
+    {
+      "charged_seconds": 32.53876865498023,
+      "job": "fc9ee0281a36081ee3e4",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318497.8574784
+    },
+    {
+      "charged_seconds": 54.24451270699501,
+      "job": "94d4d1784b3a735159fc",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318530.455353
+    },
+    {
+      "charged_seconds": 27.33872398798121,
+      "job": "a36b1c183823365f56d7",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318584.7578063
+    },
+    {
+      "charged_seconds": 15.908463052008301,
+      "job": "cf99d5d48f25349c0d67",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318612.1538894
+    },
+    {
+      "charged_seconds": 27.163040122948587,
+      "job": "784e2af96dfdcfec7972",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318628.1203003
+    },
+    {
+      "charged_seconds": 15.789192316005938,
+      "job": "51c9f34dac16fa5f7e16",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318655.3404064
+    },
+    {
+      "charged_seconds": 17.14453081402462,
+      "job": "ac33ae3dd680aa3366f6",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318671.1878145
+    },
+    {
+      "charged_seconds": 27.20426311402116,
+      "job": "b50659317ab0acbdd53d",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318688.3903658
+    },
+    {
+      "charged_seconds": 32.47929968504468,
+      "job": "ccd5e9fde88ab815be46",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318715.6513338
+    },
+    {
+      "charged_seconds": 32.3882866629865,
+      "job": "00b6c95657f21f673be2",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318748.1887734
+    },
+    {
+      "charged_seconds": 18.664350636012387,
+      "job": "a21fa09f5e1e6ff1b39b",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318780.6349967
+    },
+    {
+      "charged_seconds": 18.65387305401964,
+      "job": "e84e0a7df64a09433a0b",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318799.3573346
+    },
+    {
+      "charged_seconds": 19.687686361023225,
+      "job": "263db101ce9d5901bb3c",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318818.0686395
+    },
+    {
+      "charged_seconds": 32.30887235305272,
+      "job": "8177816baee708126eb9",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318837.814424
+    },
+    {
+      "charged_seconds": 42.993080994987395,
+      "job": "d4d3eb196653a35f8461",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318870.2908294
+    },
+    {
+      "charged_seconds": 44.018261522985995,
+      "job": "373f6ee6649c9264b295",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318913.342341
+    },
+    {
+      "charged_seconds": 52.724766533006914,
+      "job": "2b5d68931ad66111503a",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796318957.4200802
+    },
+    {
+      "charged_seconds": 53.20370576001005,
+      "job": "50472485d492e99dbcc3",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796319010.2034934
+    },
+    {
+      "charged_seconds": 44.58219167002244,
+      "job": "9cda8f4939b2feb6b257",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796319063.4659138
+    },
+    {
+      "charged_seconds": 51.42772837803932,
+      "job": "ce22d4a41b4e91d0fe09",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796319108.1085637
+    },
+    {
+      "charged_seconds": 13.377869905962143,
+      "job": "1c78ddbdd7aec7f4b68e",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796319159.5953877
+    },
+    {
+      "charged_seconds": 12.370383528992534,
+      "job": "c2735140e5c90852316a",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796319173.031244
+    },
+    {
+      "charged_seconds": 10.128563102975022,
+      "job": "5181d0fe32f18665abfb",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796319185.4591951
+    },
+    {
+      "charged_seconds": 10.047619029006455,
+      "job": "24f5b8ca3b7b3e27b0fd",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796319195.6453116
+    },
+    {
+      "charged_seconds": 12.31882379000308,
+      "job": "937a78c4e3e4af76d42c",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796319205.751063
+    },
+    {
+      "charged_seconds": 10.184214584005531,
+      "job": "8d45080d18773ad8e69c",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796319218.1276782
+    },
+    {
+      "charged_seconds": 13.23936298902845,
+      "job": "6a41341858f784bdb770",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796319228.3709457
+    },
+    {
+      "charged_seconds": 12.256839735026006,
+      "job": "07f7f91b955ebc5e0099",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796319241.6689851
+    },
+    {
+      "charged_seconds": 10.220649791997857,
+      "job": "ae3eb0b05d44d78be403",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796319253.9842844
+    },
+    {
+      "charged_seconds": 12.225578634999692,
+      "job": "ffc9e8e1866181dec94e",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796319264.2629023
+    },
+    {
+      "charged_seconds": 10.090804842999205,
+      "job": "0f4e70a397e372a43003",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796319276.546477
+    },
+    {
+      "charged_seconds": 10.167906845977996,
+      "job": "d651164d1bc090564971",
+      "reason": "measured",
+      "reservation_seconds": 302,
+      "stage": "extend",
+      "started_unix": 1796319286.6954865
+    }
+  ],
+  "identity": {
+    "architecture": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+    "arms": [
+      "archived_fmm",
+      "reference_fmm",
+      "tiled_fmm",
+      "vit",
+      "vit_wide",
+      "vit_fused"
+    ],
+    "campaign_cap_s": 14400,
+    "extension_cap_s": 10800,
+    "freeze_sha256": "4042da5873368efdcf101a4835dcd183c19e9684d4907d47cdda03e09427e0ca",
+    "notebook_sha256": "197e0d811ff1216d6e833ad116dac2bf1b20911a67ed325c55ba239729ab6c25",
+    "replicates": 3,
+    "screen_cap_s": 3600,
+    "seed": 2026111801
+  },
+  "spent": {
+    "extend": 1649.3699073401513,
+    "screen": 740.1154485712177
+  }
+}
