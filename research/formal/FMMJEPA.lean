@@ -10,3 +10,4 @@ import FMMJEPA.Gradients
 import FMMJEPA.SpaceComplexity
 import FMMJEPA.SpatialPropagation
 import FMMJEPA.DepthExpressivity
+import FMMJEPA.StudyAccounting

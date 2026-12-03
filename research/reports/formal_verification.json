@@ -1,15 +1,15 @@
 {
   "schema": "fmm-jepa/formal-verification-v1",
   "result": "pass",
-  "generated_at_utc": "2026-12-03T17:16:29.133181+00:00",
-  "checkout_head": "970ec8a9074912eb180ae1b8738496e26f9b90e0",
+  "generated_at_utc": "2026-12-03T17:29:11.724113+00:00",
+  "checkout_head": "a78277a3edc592614ecdd64697bb375fac5b58c1",
   "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
   "lean": "Lean (version 4.28.0, arm64-apple-darwin24.6.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)",
   "mathlib_revision": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
-  "base_revision": "970ec8a9074912eb180ae1b8738496e26f9b90e0",
+  "base_revision": "a78277a3edc592614ecdd64697bb375fac5b58c1",
   "base_registry_present": true,
-  "registered_theorems": 63,
-  "project_declarations_audited": 285,
+  "registered_theorems": 66,
+  "project_declarations_audited": 297,
   "allowed_axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -45,18 +45,130 @@
     "research/formal/FMMJEPA/SpaceComplexity.lean": "596374e19436a5d5b8b18ce27170e3bcda5c54a06e17287936d7304a7538aa97",
     "research/formal/FMMJEPA/SpatialPropagation.lean": "4cbe8268425995edaf7c92e9f55d79db1a00fc7691708ecbca0471b6d1b47d3b",
     "research/formal/FMMJEPA/Statistics.lean": "62312e476175dce0c247127cb3ab9579c44d4a08b634491b06fd62fe698906b3",
+    "research/formal/FMMJEPA/StudyAccounting.lean": "82ae76c074676e0d9daff080957299747aeef1e05f5f6e06a42e927a2881be51",
     "research/formal/FMMJEPA/TimeComplexity.lean": "c370091ffbb13a484081456277afc9279091567413ac18f885b3112897824565",
-    "research/formal/FMMJEPA.lean": "87eec24e46b98ef9f5d811883b01a14d6dd161932f4bf1b94c9eb242b90ed899",
+    "research/formal/FMMJEPA.lean": "26d93545b05de8cc567a2d16e8d818f66efaa305f0ddf5ced40b6a961cbee7eb",
     "research/formal/lake-manifest.json": "dc526b0edcbc338db177d5d4f1c2d28e150db32ea0be09f73bd480dc403a1052",
     "research/formal/lakefile.toml": "f9be4b54774d703f25e5e72b37e136ae4a943eec969f3e02f807d64fbbe42598",
     "research/formal/lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
     "research/registry/architecture.json": "4042da5873368efdcf101a4835dcd183c19e9684d4907d47cdda03e09427e0ca",
     "research/registry/statement_changes.json": "ce81775a3963fb8af24d256dfbadff0ffdefdab3d70130a9215f98b15b7827a1",
-    "research/registry/theorems.json": "db03065cfeb1289e999a3a5fe81ae144acd14c2e014c067e328e6881ee77fd5c",
+    "research/registry/theorems.json": "e3a421a2d9f4182a29a8227a286671e9620873d8ab041f4e821894bffd5f90b0",
     "research/verification/Audit.lean": "2d99423d2ece8ebd19c70221f88c0576e3f57c5b422ef473483c7e02d63968d9",
     "research/verification/verify_formal.ipynb": "93a7662ffa5fbc8a2f437180462a8bdb79bc3c857b455624c32fe8be3da0c016"
   },
   "statements": {
+    "ACCT-001": {
+      "declaration": "FMMJEPA.Accounting.frozen_counts",
+      "classification": "re-derived result",
+      "accepted_claim_sha256": "2fbf997d1f28363d7e81e9dafd2e9775e8093811a53ca617db46855f0df48a11",
+      "module": "FMMJEPA.StudyAccounting",
+      "statement_sha256": "ba05c8f49f6e171a92da81ffb9f906133a1a3cab98fc24e40aedff135b820c37",
+      "statement": "FMMJEPA.Accounting.predictor 192 128 2 = 446400 ∧\n  FMMJEPA.Accounting.studyOnline 768 0 = 2263296 ∧\n    FMMJEPA.Accounting.studyOnline 768 (FMMJEPA.Accounting.kernelExtra 3 64 64) = 2361624 ∧\n      FMMJEPA.Accounting.studyOnline 832 0 = 2361856 ∧\n        FMMJEPA.Accounting.studyOnline 832 0 =\n          FMMJEPA.Accounting.studyOnline 768 (FMMJEPA.Accounting.kernelExtra 3 64 64) + 232",
+      "axiom_dependencies": [
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Accounting.kernelExtra",
+        "FMMJEPA.Accounting.predictor",
+        "FMMJEPA.Accounting.studyOnline"
+      ],
+      "direct_external_theorems": [
+        "of_decide_eq_true"
+      ]
+    },
+    "ACCT-002": {
+      "declaration": "FMMJEPA.Accounting.charged_append",
+      "classification": "application of an existing theorem",
+      "accepted_claim_sha256": "46b79658d91c9e32927e1093ca5f846670cb68ba1cb091c9f7fc6055cff5473f",
+      "module": "FMMJEPA.StudyAccounting",
+      "statement_sha256": "cfe0d3428a4ee9477b1222dcf223c3c7ed0bffbb8431067b9fe58664959b7a7b",
+      "statement": "∀ (accepted tail : List NNReal),\n  FMMJEPA.Accounting.charged (accepted ++ tail) =\n      FMMJEPA.Accounting.charged accepted + FMMJEPA.Accounting.charged tail ∧\n    FMMJEPA.Accounting.charged accepted ≤ FMMJEPA.Accounting.charged (accepted ++ tail)",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Accounting.charged"
+      ],
+      "direct_external_theorems": [
+        "AddSemigroup.to_isAssociative",
+        "AddSemigroup.to_isLawfulIdentity",
+        "Eq.trans",
+        "IsOrderedAddMonoid.toAddLeftMono",
+        "List.sum_append",
+        "Real.instIsOrderedAddMonoid",
+        "Std.LawfulIdentity.toLawfulLeftIdentity",
+        "Subtype.property",
+        "congrArg",
+        "congrFun'",
+        "eq_self",
+        "le_add_of_nonneg_right",
+        "of_eq_true"
+      ]
+    },
+    "ACCT-003": {
+      "declaration": "FMMJEPA.Accounting.crossing_slack",
+      "classification": "conditional theorem",
+      "accepted_claim_sha256": "7038fb351ab3295fe70b16a184c22ae47a2c776c50c1c3a7e1c7c90fdfe8cf6d",
+      "module": "FMMJEPA.StudyAccounting",
+      "statement_sha256": "ae45d02861397d2f9ebcaeb54eb34e67ad09f6bfe9ffebdc53b6777bdda3bca2",
+      "statement": "∀ (accepted retries : List NNReal) (crossing : NNReal) (cap : ℝ),\n  FMMJEPA.Accounting.charged accepted ≤ cap →\n    cap < FMMJEPA.Accounting.charged (accepted ++ retries ++ [crossing]) →\n      0 ≤ cap - FMMJEPA.Accounting.charged accepted ∧\n        cap - FMMJEPA.Accounting.charged accepted < FMMJEPA.Accounting.charged retries + ↑crossing",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Accounting.charged",
+        "FMMJEPA.Accounting.charged_append"
+      ],
+      "direct_external_theorems": [
+        "And.left",
+        "Eq.trans",
+        "Mathlib.Meta.NormNum.IsInt.of_raw",
+        "Mathlib.Meta.NormNum.IsInt.to_isNat",
+        "Mathlib.Meta.NormNum.IsInt.to_raw_eq",
+        "Mathlib.Meta.NormNum.IsNat.of_raw",
+        "Mathlib.Meta.NormNum.IsNat.to_isInt",
+        "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+        "Mathlib.Meta.NormNum.isInt_add",
+        "Mathlib.Meta.NormNum.isInt_mul",
+        "Mathlib.Meta.NormNum.isNat_ofNat",
+        "Mathlib.Tactic.Linarith.add_lt_of_le_of_neg",
+        "Mathlib.Tactic.Linarith.add_lt_of_neg_of_le",
+        "Mathlib.Tactic.Linarith.lt_irrefl",
+        "Mathlib.Tactic.Linarith.sub_neg_of_lt",
+        "Mathlib.Tactic.Linarith.sub_nonpos_of_le",
+        "Mathlib.Tactic.Ring.add_congr",
+        "Mathlib.Tactic.Ring.add_overlap_pf_zero",
+        "Mathlib.Tactic.Ring.add_pf_add_gt",
+        "Mathlib.Tactic.Ring.add_pf_add_lt",
+        "Mathlib.Tactic.Ring.add_pf_add_overlap_zero",
+        "Mathlib.Tactic.Ring.add_pf_add_zero",
+        "Mathlib.Tactic.Ring.add_pf_zero_add",
+        "Mathlib.Tactic.Ring.atom_pf",
+        "Mathlib.Tactic.Ring.cast_zero",
+        "Mathlib.Tactic.Ring.neg_add",
+        "Mathlib.Tactic.Ring.neg_mul",
+        "Mathlib.Tactic.Ring.neg_one_mul",
+        "Mathlib.Tactic.Ring.neg_zero",
+        "Mathlib.Tactic.Ring.of_eq",
+        "Mathlib.Tactic.Ring.sub_congr",
+        "Mathlib.Tactic.Ring.sub_pf",
+        "Nat.cast_zero",
+        "Real.instIsOrderedRing",
+        "Real.instIsStrictOrderedRing",
+        "add_zero",
+        "congrArg",
+        "congrFun'",
+        "eq_self",
+        "le_of_not_gt",
+        "lt_of_not_ge",
+        "of_eq_true"
+      ]
+    },
     "ATT-001": {
       "declaration": "FMMJEPA.feature_pos",
       "classification": "established literature result",

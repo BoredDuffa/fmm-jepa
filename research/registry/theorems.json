@@ -5,6 +5,114 @@
   "review_scope": "Internal independent-agent statement and counterexample review; source references provide mathematical or implementation context, without asserting novelty.",
   "theorems": [
     {
+      "id": "ACCT-001",
+      "declaration": "FMMJEPA.Accounting.frozen_counts",
+      "formal_module": "FMMJEPA.StudyAccounting",
+      "informal_statement": "The shared predictor has 446,400 trainable scalars. Standard ViT, FMM and wide ViT have 2,263,296, 2,361,624 and 2,361,856 online trainable scalars; wide ViT exceeds FMM by 232.",
+      "assumptions": [
+        "The released biased RGB patch and linear projections, two affine LayerNorms per block, shared predictor mask token and fixed constructor dimensions are counted. Teacher weights, fixed geometry parameters and generated positions are excluded."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "notebooks/00_encoder_definitions.ipynb",
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "results/study_protocol.json",
+        "research/reports/cross_dataset_acceptance.json"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Accounting.kernelExtra",
+        "FMMJEPA.Accounting.predictor",
+        "FMMJEPA.Accounting.studyOnline"
+      ],
+      "axiom_dependencies": [
+        "propext"
+      ],
+      "implementation_relevance": "Checks the three matched architectures for trainable parameter comparability.",
+      "implementation_paths": [
+        "notebooks/00_encoder_definitions.ipynb",
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "results/study_protocol.json"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "The independent reviewer checked every layer against the constructors. Including the teacher, treating the four predictor passes as independent predictors or counting the three disabled geometry quantities per head changes the answer.",
+      "empirical_implications": "The separately measured CPU census of all three instantiated models agrees with the exact totals.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "ba05c8f49f6e171a92da81ffb9f906133a1a3cab98fc24e40aedff135b820c37"
+    },
+    {
+      "id": "ACCT-002",
+      "declaration": "FMMJEPA.Accounting.charged_append",
+      "formal_module": "FMMJEPA.StudyAccounting",
+      "informal_statement": "Appending a finite tail of nonnegative attempt durations adds exactly the tail charge and cannot decrease the elapsed active-time total.",
+      "assumptions": [
+        "Durations are observed nonnegative real numbers in chronological lists; the statement concerns the sum of those observations."
+      ],
+      "classification": "application of an existing theorem",
+      "sources": [
+        "results/study_protocol.json",
+        "research/experiments/01_matched_training.ipynb",
+        "research/protocols/confirmation_design.md"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Accounting.charged"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Checks monotonicity of the trial clock used to select equal-time endpoints.",
+      "implementation_paths": [
+        "results/study_protocol.json"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "Negative refunds break monotonicity. Idle reservation, unobserved interruption duration and work outside the training clock have different accounting rules.",
+      "empirical_implications": "The active-time ledger must retain measured failed and crossing attempts. The formula supplies no bound on a provider bill.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "cfe0d3428a4ee9477b1222dcf223c3c7ed0bffbb8431067b9fe58664959b7a7b"
+    },
+    {
+      "id": "ACCT-003",
+      "declaration": "FMMJEPA.Accounting.crossing_slack",
+      "formal_module": "FMMJEPA.StudyAccounting",
+      "informal_statement": "If the latest eligible checkpoint is within the cap and the next completed crossing attempt takes accumulated charged time beyond it, the unused allowance is nonnegative and strictly smaller than the sum of intervening charged retries and the crossing duration.",
+      "assumptions": [
+        "Complete nonnegative duration ledger; the saved prefix is at or below the cap; the cap is strictly exceeded after the listed retries and crossing attempt."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "results/study_protocol.json",
+        "research/experiments/01_matched_training.ipynb",
+        "research/protocols/confirmation_design.md"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Accounting.charged",
+        "FMMJEPA.Accounting.charged_append"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Interprets the unused allowance reported for the last eligible checkpoint and the measured crossing attempt.",
+      "implementation_paths": [
+        "results/study_protocol.json"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "With cap 10, saved prefix 7, failed attempt 2 and crossing attempt 2, slack 3 exceeds the crossing alone. Equality at the cap is permitted at the saved prefix; a crossing must be strict. Unknown charges invalidate the premise.",
+      "empirical_implications": "The stop-tolerance check uses actual slack. No tolerance, wall-time ceiling or provider billing ceiling follows without further premises.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "ae45d02861397d2f9ebcaeb54eb34e67ad09f6bfe9ffebdc53b6777bdda3bca2"
+    },
+    {
       "id": "ATT-001",
       "declaration": "FMMJEPA.feature_pos",
       "formal_module": "FMMJEPA.FeatureMaps",
