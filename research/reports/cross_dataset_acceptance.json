@@ -5,7 +5,7 @@
   "family": {
     "altered_prediction_digest_rejected": true,
     "development_endpoints": 6,
-    "family_sha256": "2b7911b2cdd05eb6e708949caf12ef3736ef86bf11c9c5bae2610dc454520cd9",
+    "family_sha256": "1301d19818b25c224fa58a88889228234266e0b650edef5c9e91cd90f96da063",
     "incomplete_family_rejected": true,
     "rows_per_endpoint": 10,
     "status": "PASS",
@@ -66,7 +66,7 @@
           "top1_percent": 50.0,
           "top5_percent": 100.0
         },
-        "endpoint_worker_wall_seconds": 3.0906252459972166,
+        "endpoint_worker_wall_seconds": 3.075584920006804,
         "linear_probe": {
           "converged": true,
           "gradient": 6.669895805573549e-07,
@@ -124,7 +124,7 @@
           "top1_percent": 50.0,
           "top5_percent": 100.0
         },
-        "endpoint_worker_wall_seconds": 2.383096134988591,
+        "endpoint_worker_wall_seconds": 2.3758378559723496,
         "linear_probe": {
           "converged": true,
           "gradient": 3.4738507953221794e-07,
@@ -182,7 +182,7 @@
           "top1_percent": 60.0,
           "top5_percent": 100.0
         },
-        "endpoint_worker_wall_seconds": 3.4122656349791214,
+        "endpoint_worker_wall_seconds": 3.4159987089806236,
         "linear_probe": {
           "converged": true,
           "gradient": 1.8730908114708992e-07,
@@ -240,11 +240,11 @@
           "top1_percent": 40.0,
           "top5_percent": 100.0
         },
-        "endpoint_worker_wall_seconds": 15.830311908968724,
+        "endpoint_worker_wall_seconds": 15.442655907012522,
         "linear_probe": {
           "converged": true,
-          "gradient": 3.0631820252133067e-07,
-          "objective": 0.00402552064258116,
+          "gradient": 1.6297339004234593e-07,
+          "objective": 0.004025260566351014,
           "steps": 107
         },
         "predictions_sha256": "c2751821d30fd6c1ee7cf814e59e17c07d6b258f832b38390515a9d516bbc45b",
@@ -298,11 +298,11 @@
           "top1_percent": 40.0,
           "top5_percent": 100.0
         },
-        "endpoint_worker_wall_seconds": 15.940198554017115,
+        "endpoint_worker_wall_seconds": 15.88351471099304,
         "linear_probe": {
           "converged": true,
-          "gradient": 2.8944637576633646e-07,
-          "objective": 0.004024329557406616,
+          "gradient": 2.5820134703892226e-07,
+          "objective": 0.004025089852802661,
           "steps": 94
         },
         "predictions_sha256": "66aecb5769d5bbfbf6b070e1b83e004b16229ce6d5007b2178eb777931921f79",
@@ -349,21 +349,21 @@
               "class": 4,
               "knn20": 0,
               "n": 2,
-              "top1": 2,
+              "top1": 1,
               "top5": 2
             }
           ],
-          "top1_percent": 60.0,
+          "top1_percent": 50.0,
           "top5_percent": 100.0
         },
-        "endpoint_worker_wall_seconds": 13.234089943987783,
+        "endpoint_worker_wall_seconds": 13.394082316022832,
         "linear_probe": {
           "converged": true,
-          "gradient": 1.2134939861619429e-07,
-          "objective": 0.0038971124484643124,
-          "steps": 123
+          "gradient": 6.198472415817779e-07,
+          "objective": 0.003905057186032422,
+          "steps": 116
         },
-        "predictions_sha256": "f64883c509c053f02d04aac0d9b1ba21e9e209a80136187c2ad25ed72eface33",
+        "predictions_sha256": "0e4e17ee24a5bea6a9426fa9d33ba155a8f357fa4a8be7dfc166dfbefa127457",
         "probe_resume_verified_sha256": null,
         "query_rows": 10
       }
@@ -376,16 +376,53 @@
       "dev"
     ]
   },
-  "run_id": "resisc45-cpu-acceptance-75d8f172c3b0",
+  "run_id": "resisc45-cpu-acceptance-ce0f3d4b9472",
   "schema": "cross-dataset-engineering-acceptance/v1",
   "scope": "Bounded real RESISC45 train/dev CPU engineering acceptance",
   "seed": 2026120301,
   "source_sha256": {
-    "01_matched_training.ipynb": "f804d08954d719ca74283b61f06d189032da96d62b98879bd156ea475d09c4cf",
+    "01_matched_training.ipynb": "55c0159736a9a426d03bf887b41828489e1c28568e5c916776f107a105b50216",
     "02_frozen_probe.ipynb": "edc41c8aa619c2ff68b39f156717831a6cca7865bd47e30eb03cc28c8a90ab92",
-    "03_score_locked_family.ipynb": "77af7260484dd2d828b4de8689c0b6c734e4727667876bbe09914f44d339dcae"
+    "03_score_locked_family.ipynb": "5617e5692f5db1298285c46125abc787124554314ed2db55d6f2c654d5afedc4",
+    "paired_power.ipynb": "e6ef979e8e14fc70a19c831471460b201bc988379571e5497a800cec67006fed"
   },
   "status": "PASS",
+  "synthetic_registered_development_gateway": {
+    "final-metrics.json_changed_content": true,
+    "imagenet100_changed_membership": true,
+    "imagenet100_changed_predictions_on_confirmation": true,
+    "imagenet100_changed_rule": true,
+    "imagenet100_dev_id_reuse_changed_rule": true,
+    "imagenet100_exact_confirm_registration_resumes": true,
+    "imagenet100_forged_decision_rehashed": true,
+    "imagenet100_missing_nonprimary_arm": true,
+    "imagenet100_registered_development_to_confirmation": true,
+    "imagenet100_reissued_pilot_approval_id": true,
+    "imagenet100_replacement_same_size_seeds": true,
+    "imagenet100_reused_pilot_approval": true,
+    "imagenet100_reveal_on_development": true,
+    "imagenet100_second_family_run_id": true,
+    "imagenet100_underpowered_confirmation_rejected": true,
+    "imagenet100_wrong_count": true,
+    "imagenet100_wrong_decision_digest": true,
+    "resisc45_changed_membership": true,
+    "resisc45_changed_predictions_on_confirmation": true,
+    "resisc45_changed_rule": true,
+    "resisc45_dev_id_reuse_changed_rule": true,
+    "resisc45_exact_confirm_registration_resumes": true,
+    "resisc45_forged_decision_rehashed": true,
+    "resisc45_missing_nonprimary_arm": true,
+    "resisc45_registered_development_to_confirmation": true,
+    "resisc45_reissued_pilot_approval_id": true,
+    "resisc45_replacement_same_size_seeds": true,
+    "resisc45_reused_pilot_approval": true,
+    "resisc45_reveal_on_development": true,
+    "resisc45_second_family_run_id": true,
+    "resisc45_underpowered_confirmation_rejected": true,
+    "resisc45_wrong_count": true,
+    "resisc45_wrong_decision_digest": true,
+    "score-shard.json_changed_content": true
+  },
   "torch": "2.9.1+cu129",
   "training": {
     "all_update_endpoints": [
@@ -505,10 +542,11 @@
       1
     ],
     "stage_registration_fixtures": {
-      "confirmation_with_disjoint_seeds": true,
+      "confirmation_without_decision_rejected": true,
       "confirmation_without_seeds_rejected": true,
       "development_with_unselected_confirmation_seeds": true,
-      "overlapping_pilot_and_confirmation_rejected": true
+      "overlapping_pilot_and_confirmation_rejected": true,
+      "small_pilot_rejected": true
     },
     "status": "PASS",
     "timed": [
@@ -517,16 +555,16 @@
         "charges": {
           "completed": {
             "count": 45,
-            "seconds": 2.995484193903394
+            "seconds": 2.976388515031431
           },
           "crossing_update_excluded": {
             "count": 1,
-            "seconds": 0.0653073750436306
+            "seconds": 0.06372504902537912
           }
         },
-        "eligible_active_seconds": 2.995484193903394,
+        "eligible_active_seconds": 2.976388515031431,
         "status": "complete",
-        "unused_allowance_seconds": 0.0045158060966059566,
+        "unused_allowance_seconds": 0.02361148496856913,
         "updates": 45
       },
       {
@@ -534,34 +572,34 @@
         "charges": {
           "completed": {
             "count": 44,
-            "seconds": 2.962328466004692
+            "seconds": 2.995679419953376
           },
           "crossing_update_excluded": {
             "count": 1,
-            "seconds": 0.06552552001085132
+            "seconds": 0.06553425098536536
           }
         },
-        "eligible_active_seconds": 2.962328466004692,
+        "eligible_active_seconds": 2.995679419953376,
         "status": "complete",
-        "unused_allowance_seconds": 0.03767153399530798,
+        "unused_allowance_seconds": 0.004320580046623945,
         "updates": 44
       },
       {
         "arm": "kernel",
         "charges": {
           "completed": {
-            "count": 30,
-            "seconds": 2.915177493880037
+            "count": 31,
+            "seconds": 2.9815003919648007
           },
           "crossing_update_excluded": {
             "count": 1,
-            "seconds": 0.09609407495008782
+            "seconds": 0.09457324800314382
           }
         },
-        "eligible_active_seconds": 2.915177493880037,
+        "eligible_active_seconds": 2.9815003919648007,
         "status": "complete",
-        "unused_allowance_seconds": 0.08482250611996278,
-        "updates": 30
+        "unused_allowance_seconds": 0.018499608035199344,
+        "updates": 31
       }
     ],
     "views": [

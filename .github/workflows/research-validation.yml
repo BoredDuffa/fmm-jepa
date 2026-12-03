@@ -26,6 +26,8 @@ jobs:
       - name: Verify the historical replay and scientific evidence
         run: |
           jupyter nbconvert --execute --to notebook --stdout notebooks/94_audit_and_export_tiled_food101.ipynb > /dev/null
+          jupyter nbconvert --execute --to notebook --stdout research/analysis/paired_power.ipynb > /dev/null
+          jupyter nbconvert --execute --to notebook --stdout research/analysis/paired_confirmation.ipynb > /dev/null
           jupyter nbconvert --execute --to notebook --stdout research/analysis/aggregate_evidence.ipynb > /dev/null
       - name: Retain the audited tables
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

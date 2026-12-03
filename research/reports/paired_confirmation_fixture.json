@@ -1,0 +1,31 @@
+{
+  "analysis_sha256": "3f2b5944bea0e169454955ee2b2cc6caba13dd8fdc6cbc0e47dad56a933f7121",
+  "constant_zero_and_positive_differences_checked": true,
+  "contrasts": 4,
+  "exact_rerun_verified": true,
+  "fixture_endpoints": 18,
+  "fixture_seeds": 3,
+  "leave_one_pair_out_rows": 12,
+  "mode": "synthetic",
+  "negative_checks": [
+    "wrong_registration_digest",
+    "wrong_external_metrics_digest",
+    "missing_external_metrics_digest",
+    "pilot_stage",
+    "pilot_seed_overlap",
+    "incomplete",
+    "duplicate",
+    "changed_endpoint",
+    "inconsistent_score",
+    "class_counts",
+    "changed_lock_bytes",
+    "scorer_mismatch"
+  ],
+  "raw_labels_opened": false,
+  "real_studies_scored": 0,
+  "reference_t_df2_and_margin_checked": true,
+  "schema": "paired-confirmation-engineering/v1",
+  "scipy": "1.15.3",
+  "scorer_sha256": "5617e5692f5db1298285c46125abc787124554314ed2db55d6f2c654d5afedc4",
+  "status": "PASS"
+}

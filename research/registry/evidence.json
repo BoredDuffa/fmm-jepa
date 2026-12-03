@@ -84,9 +84,25 @@
     {
       "id": "RESISC-CPU-ACCEPTANCE",
       "classification": "numerically validated",
-      "scope": "End-to-end train/dev CPU exercise of all three arms, both budget regimes and the blind prediction lock.",
+      "scope": "End-to-end train/dev CPU exercise of all three arms and both budget regimes on a bounded RESISC45 fixture, plus isolated authorization, pilot decision and cached scoring checks.",
       "path": "research/reports/cross_dataset_acceptance.json",
-      "sha256": "14f43d00765569f9000c56e0a0766312c1f34d19ea67bfd2704e1ceafd5b3988",
+      "sha256": "c845dac78c3172f792531dc2ef9b48ed17775d21fbbdec4a719b91683d1e4e66",
+      "experiment": null
+    },
+    {
+      "id": "PAIRED-PLANNING-CPU",
+      "classification": "numerically validated",
+      "scope": "CPU synthetic count fixture for the two-design confirmation decision, checked against independent base R quantiles and noncentral-t probabilities.",
+      "path": "research/reports/paired_planning_validation.json",
+      "sha256": "ef5c0806510c8f21ed2a33f798c2214b2e1a2ade4c1271169a6c6582d1432a00",
+      "experiment": null
+    },
+    {
+      "id": "PAIRED-CONFIRMATION-CPU",
+      "classification": "numerically validated",
+      "scope": "Synthetic 18-endpoint audit of two primary paired intervals, descriptive contrasts, leave-one-pair-out sensitivity and checks that reject incomplete or altered families.",
+      "path": "research/reports/paired_confirmation_fixture.json",
+      "sha256": "cdfcd153199e9c26c1a4694c64de572a36d0385ba63bee4cc278148d9b5f72a2",
       "experiment": null
     },
     {
