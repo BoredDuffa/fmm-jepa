@@ -1,0 +1,89 @@
+{
+  "schema": "fmm-jepa/public-quickstart-a100-v1",
+  "status": "PASS",
+  "scope": "Fresh-kernel Run All for the public single-image, three-arm demo probe, and tiled operator notebooks. The four demo test images are synthetic software checks.",
+  "architecture_revision": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+  "environment": {
+    "device": "NVIDIA A100-SXM4-40GB",
+    "driver": "580.178.04",
+    "torch": "2.9.1+cu129",
+    "triton": "3.5.1",
+    "cuda_runtime": "12.9",
+    "visible_gpu_count": 1,
+    "jupyter_kernel": "fmm-jepa-a100"
+  },
+  "settings": {
+    "02_and_04": "Notebook defaults (auto device)",
+    "05": "FMM_TILED_DEVICE=cuda:0"
+  },
+  "encoder_definitions_sha256": "133c89f04dc48f7d8bafe7584cc52c69cb3186f9ad5c3dd59d1c949879ae71c8",
+  "weight_manifest_sha256": "b4fb7a77130094edff94983003d88d56920e8ddcad1dea1c51d10559831cad98",
+  "weights_sha256": {
+    "kernel": "84d5cc021e448c411d6ca5fc1f0e848e577962aa17c4c29b57ddee04dbf57f2a",
+    "vit": "61f9c1b2ddc8212d79a25b1ee3d984d1f693bd3bebec682d3de68708d2f078e2",
+    "vit_wide": "93c077cc2dccc15747f21004b1399dbf5149a0b3850a0d2c54c0c90f45d71699"
+  },
+  "notebooks": [
+    {
+      "notebook": "notebooks/02_image_embeddings.ipynb",
+      "input_sha256": "c563ba27c0b88a96731c3f1cffd539ba185dd7aba0b9c4966d2d2bb27120c6db",
+      "executed_notebook_sha256": "659af3825a51a61a23ca09f0ffd14b4123ca9996b1551c01e8690667ee1ec07d",
+      "code_cells_executed": 3,
+      "errors": 0,
+      "utc_started": "2026-12-03T16:51:27.044967Z",
+      "utc_finished": "2026-12-03T16:51:31.228336Z",
+      "stdout": [
+        "Arm: kernel | encoder device: cuda:0",
+        "Patch tokens: (1, 1024, 192)",
+        "Image embeddings: (1, 192)",
+        "First six embedding values: [0.5548269152641296, -1.0441778898239136, -0.22852545976638794, 0.47278720140457153, 1.30173921585083, 0.5472105145454407]"
+      ]
+    },
+    {
+      "notebook": "notebooks/04_compare_on_your_images.ipynb",
+      "input_sha256": "48943e1f25f3fa4e51ee81a76e9ffbb8de06a419f8aa449dd953762bac90f09f",
+      "executed_notebook_sha256": "b56f9d8862a1e0a8b9e4dbb0886673032ec2579caae68876d464c45076e8b1de",
+      "code_cells_executed": 3,
+      "errors": 0,
+      "utc_started": "2026-12-03T16:51:32.798657Z",
+      "utc_finished": "2026-12-03T16:51:37.305483Z",
+      "stdout": [
+        "Synthetic demo. Scores are software checks.",
+        "6 train and 4 test images. Classes: ['circle', 'square']",
+        "  kernel  2/4 correct  (50.0%)  encoder device: cuda:0",
+        "vit_wide  4/4 correct  (100.0%)  encoder device: cuda:0",
+        "     vit  4/4 correct  (100.0%)  encoder device: cuda:0"
+      ]
+    },
+    {
+      "notebook": "notebooks/05_tiled_local_attention.ipynb",
+      "input_sha256": "3ea53863f4539ddcd672d386849a193dd755eaa90f290f074ac21ae30757ea75",
+      "executed_notebook_sha256": "407cb8601a9aec0d4684379c879f969103b8d7b99ff15e35fe36168525d2b5ec",
+      "code_cells_executed": 6,
+      "errors": 0,
+      "utc_started": "2026-12-03T16:51:39.419554Z",
+      "utc_finished": "2026-12-03T16:51:47.814954Z",
+      "stdout": [
+        "FP64 public API falls back to the original operator exactly.",
+        "small: forward and backward checks passed, B=2, N=7.",
+        "single: forward and backward checks passed, B=2, N=3.",
+        "zero: forward and backward checks passed, B=1, N=4.",
+        "student: forward and backward checks passed, B=16, N=640.",
+        "teacher: forward and backward checks passed, B=16, N=1024.",
+        "large_tied_logits (torch.float32): output and q, k, v gradients match their closed forms exactly.",
+        "shared_value_coordinate (torch.float32): output and q, k, v gradients match their closed forms exactly.",
+        "The public CPU encoder preserved the published state, patch tokens and pooled embeddings.",
+        "teacher_forward reference median ms 1.136 peak MiB 240.0",
+        "teacher_forward tiled median ms 0.457 peak MiB 48.38",
+        "forward_and_backward reference median ms 5.328 peak MiB 697.13",
+        "forward_and_backward tiled median ms 1.409 peak MiB 96.38",
+        "Verified 88 CUDA numerical comparisons. Receipt: artifacts/tiled_local_attention/equivalence.json"
+      ]
+    }
+  ],
+  "operator_receipt": {
+    "path": "research/verification/public_a100_operator_equivalence.json",
+    "sha256": "3bc48719ee61051390bce8e6c8eda3221f3765bcb8b94f8c4d44bca00d6b6d75",
+    "passed_numerical_comparisons": 88
+  }
+}

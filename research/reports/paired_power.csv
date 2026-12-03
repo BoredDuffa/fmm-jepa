@@ -1,0 +1,10 @@
+scenario,paired_sd_pp,true_gain_pp,null_margin_pp,two_sided_alpha_per_interval,power_criterion,power_at_24,projected_halfwidth_at_24_pp,n_for_80pct_power,n_for_expected_SE_halfwidth_0.5pp
+historical Food101 paired SD,1.675606997929945,0.5,0.0,0.025,lower CI exceeds null,0.19535064886575962,0.8201496353146036,110,60
+historical Food101 paired SD,1.675606997929945,1.0,0.5,0.025,lower CI exceeds null,0.19535064886575962,0.8201496353146036,110,60
+historical Food101 paired SD,1.675606997929945,1.0,0.0,0.025,lower CI exceeds null,0.6988798496337792,0.8201496353146036,30,60
+sensitivity SD=1 pp,1.0,0.5,0.0,0.025,lower CI exceeds null,0.5295176164329485,0.48946419794607054,41,24
+sensitivity SD=1 pp,1.0,1.0,0.5,0.025,lower CI exceeds null,0.5295176164329485,0.48946419794607054,41,24
+sensitivity SD=1 pp,1.0,1.0,0.0,0.025,lower CI exceeds null,0.991336285022843,0.48946419794607054,13,24
+sensitivity SD=2.5 pp,2.5,0.5,0.0,0.025,lower CI exceeds null,0.0944183721359379,1.2236604948651764,241,129
+sensitivity SD=2.5 pp,2.5,1.0,0.5,0.025,lower CI exceeds null,0.0944183721359379,1.2236604948651764,241,129
+sensitivity SD=2.5 pp,2.5,1.0,0.0,0.025,lower CI exceeds null,0.34891847471187376,1.2236604948651764,62,129

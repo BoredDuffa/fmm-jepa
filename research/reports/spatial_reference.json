@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "device": "cpu",
+  "grid": [
+    2,
+    3
+  ],
+  "radii": [
+    0,
+    1,
+    2
+  ],
+  "maximum_tested_depth": 3,
+  "counts": {
+    "masks": 64,
+    "masked_graphs": 192,
+    "translations": 1728,
+    "nonclipping_translations": 384,
+    "surviving_pair_checks": 19584,
+    "path_endpoint_checks": 4992
+  },
+  "masked_gap_singleton_closed": true,
+  "clipping_loses_edge": true,
+  "lean_module_sha256": "4cbe8268425995edaf7c92e9f55d79db1a00fc7691708ecbca0471b6d1b47d3b",
+  "notebook_sha256": "27446050775375a160d7ec86ee893f27afd8719e48306758e4cdd7e68e64666b"
+}

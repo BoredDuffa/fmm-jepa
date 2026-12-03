@@ -1,2 +1,3 @@
 results/figures/*.svg whitespace=-blank-at-eol
 results/tables/*.csv whitespace=cr-at-eol
+research/reports/*.csv whitespace=cr-at-eol

@@ -21,3 +21,7 @@ Reserve ImageNet-100's published validation membership for the final test and de
 ## Analysis across datasets
 
 Report each dataset's paired contrasts and intervals, the numeric difference of contrasts and its uncertainty under the documented seed coupling, and absolute costs. The number of datasets limits any population-level interpretation. A gain in one domain and a loss in another remains a mixed result. Preserve unfavourable, OOM, fallback and incompletely scored runs in the registry.
+
+### What 24 paired seeds can resolve
+
+The historical Food101 standard deviation of the FMM-minus-wide paired difference was 1.676 percentage points. As a sensitivity calculation, assume independent normally distributed transfer-seed differences with that same standard deviation. Using two-sided 97.5% intervals for each of the two primary budget comparisons, 24 pairs give a projected half-width of 0.820 points. With a true advantage of 0.5 points, the probability of a lower endpoint above zero is 19.5%. The same calculation gives 19.5% for distinguishing a true gain of 1 point from a practical null of 0.5 points. Detecting either gap with 80% power requires 110 pairs under these assumptions. For a true gain of 1 point against zero, power is 69.9% at 24 and reaches 80% at 30 pairs. The pilot on the new dataset must supply its own variance estimate and budget feasibility decision before fixing its confirmation count. [Power notebook](../analysis/paired_power.ipynb) · [Scenario table](../reports/paired_power.csv)
