@@ -21,16 +21,17 @@
     "campaign_cap_s": 14400,
     "extension_cap_s": 10800,
     "freeze_sha256": "4042da5873368efdcf101a4835dcd183c19e9684d4907d47cdda03e09427e0ca",
-    "notebook_sha256": "a728cf694ff7de945b20f163af14c7181bf5478c85d5d5fb2d329e9d76f79c81",
+    "notebook_sha256": "197e0d811ff1216d6e833ad116dac2bf1b20911a67ed325c55ba239729ab6c25",
     "replicates": 3,
     "screen_cap_s": 3600,
     "seed": 2026111801
   },
-  "receipt_manifest_sha256": "73108a1745a72b93e48a03b45fbb8aacf72febe5e32e28b64cc9b3d9f364b9d9",
-  "ledger_sha256": "d092fe1b82b87904212c352c3cb0046f2b6b99df2dce3cf8cdb1cdad2d37e42b",
+  "receipt_manifest_sha256": "1b03779dbb477109ea297f9dbb71867bad641275463bffce24ee80ec7ef91038",
+  "ledger_sha256": "719fa524474e8be8a360da27f48b24b02d74180fbb40c52dec0d6cd32f0d6b72",
   "completed_run_count": 2,
   "charged_blocks_after_both_runs": 6,
   "actual_cpu_smoke": "PASS",
+  "injected_profiler_oom_fixture": "PASS: all eight successful timings persisted despite deliberately failed optional profiling",
   "jobs": [
     {
       "arm": "archived_fmm",
@@ -58,7 +59,7 @@
         "aten::_scaled_dot_product_flash_attention_for_cpu",
         "aten::_scaled_dot_product_flash_attention_for_cpu_backward"
       ],
-      "receipt_sha256": "182b04e5d0f8164fe43f5390ef50478c3932042dcdd45789b6cab28a30e3d0a6",
+      "receipt_sha256": "1cf7d86ab897b9036cba2a84812954f702001ada268b98f27fccdb38a852cfeb",
       "parameters": {
         "total_including_teacher": 4276920,
         "trainable": 2361624
@@ -90,7 +91,7 @@
         "aten::_scaled_dot_product_flash_attention_for_cpu",
         "aten::_scaled_dot_product_flash_attention_for_cpu_backward"
       ],
-      "receipt_sha256": "518bbbbdff9b12da8eb9c6c4535cef70a029051d89e8b398c87d55d92889f184",
+      "receipt_sha256": "d5adb4f75879b46b80a5ec6782ade0e7665c4803514e3962c33ca5247c2ed44e",
       "parameters": {
         "total_including_teacher": 4276920,
         "trainable": 2361624
@@ -129,7 +130,7 @@
         "aten::_scaled_dot_product_flash_attention_for_cpu",
         "aten::_scaled_dot_product_flash_attention_for_cpu_backward"
       ],
-      "receipt_sha256": "79ae7415bdc06e170f9018bc2d5d3cd335a82584958df103d3929c3df9dfb283",
+      "receipt_sha256": "27b10696bff1bcff07213c4572943e478cbe4a3aba73fa46468d507fbb045900",
       "parameters": {
         "total_including_teacher": 4080192,
         "trainable": 2263296
@@ -168,7 +169,7 @@
         "aten::_scaled_dot_product_flash_attention_for_cpu",
         "aten::_scaled_dot_product_flash_attention_for_cpu_backward"
       ],
-      "receipt_sha256": "f8692e2046cd390fb846a39f9ae9bacc35fe5b07b6cafe3ccff966ff05e55ade",
+      "receipt_sha256": "00cb2d95b72480d432791a7451211da983917b81d44c6553d7240ba716cedf13",
       "parameters": {
         "total_including_teacher": 4277312,
         "trainable": 2361856

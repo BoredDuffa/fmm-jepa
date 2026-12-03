@@ -1,0 +1,13 @@
+# Exploratory scaling predictions
+
+These predictions were written before the first Phase 2 GPU measurement. The synthetic primary sweep holds FP32, microbatch 2, one accumulation, head width, feature rank and local radius fixed on one A100. Report differences in seconds, peak allocated bytes, the full observed range over three blocks, failures and the actual dispatched backend. Each prediction is conditional on the observed token range; none is a theorem about the complete architecture.
+
+| ID | Prediction | How it can fail or remain untested |
+|---|---|---|
+| P2-H1 | At the larger grids where both finish, corrected tiling uses less incremental CUDA allocation for isolated local attention than the corrected gathered implementation. | Compute paired incremental peaks as peak minus starting allocation. A tie or reversal on most common upper-half grids argues against the prediction. OOM in the gathered control is a feasibility difference, not a measured peak difference. |
+| P2-H2 | The isolated corrected FMM attention eventually becomes faster than the fastest observed eligible dense SDPA control on this hardware. | Locate a paired sign reversal or a consistently favorable upper-range difference. If the sampled range ends before a reversal, report that no crossover was observed. Missing fused-backend evidence or incomparable precisions leaves the claim untested. |
+| P2-H3 | The four dense target-predictor passes account for an increasing fraction of the full measured JEPA-update time as the grid grows, despite the optimized encoder. | Separately report predictor-forward / full-update at shared grids and its variation. This is a timing proxy with distinct backward scopes, not a component decomposition. Flat or falling ratios run against the prediction. |
+| P2-H4 | Tiling reduces full-update runtime relative to gathered FMM less than it reduces the matching local-attention runtime. | Compare paired fractional savings in the two measured stages at each common size. The prediction fails where full-update savings consistently exceed the isolated local savings. |
+| P2-H5 | Large-input feasibility or scaling differences can depend on actual dense SDPA backend and masking. | Compare the explicit eligible fused control with standard ViT at equal weights and masks, and inspect profiler dispatch. Identical backends provide a replication check but cannot establish a backend effect. |
+
+For every comparison, retain the original-grid count along with actual visible context, padded slots and the four target sequence lengths. No synthetic timing result establishes representation quality or a universal asymptotic exponent.

@@ -28,13 +28,13 @@ For a proposed training membership of size $N$, effective batch 128, and $E$ com
 
 | Dataset scenario | Examples in proposed training membership | Equal-update budget | Updates per arm | Training GPU-hours for 24 triplets | Ideal wall days on 3 equally loaded A100s |
 |---|---:|---:|---:|---:|---:|
-| ImageNet-100 | 126,689 | 50 exposure-equivalent epochs | 49,488 | 2,691.0 | 37.37 |
-| ImageNet-100 | 126,689 | 100 exposure-equivalent epochs | 98,976 | 5,381.9 | 74.75 |
-| RESISC45 | 18,900 | 50 exposure-equivalent epochs | 7,383 | 401.5 | 5.58 |
-| RESISC45 | 18,900 | 100 exposure-equivalent epochs | 14,766 | 802.9 | 11.15 |
+| ImageNet-100 | 114,027 | 50 exposure-equivalent epochs | 44,542 | 2,422.0 | 33.64 |
+| ImageNet-100 | 114,027 | 100 exposure-equivalent epochs | 89,084 | 4,844.1 | 67.28 |
+| RESISC45 | 18,892 | 50 exposure-equivalent epochs | 7,380 | 401.3 | 5.57 |
+| RESISC45 | 18,892 | 100 exposure-equivalent epochs | 14,760 | 802.6 | 11.15 |
 | Either dataset | depends on frozen split | Same 8,000 updates as Food101 | 8,000 | 435.0 | 6.04 |
 
-The exposure counts are scenarios, not claims about a licensed, integrity-checked or frozen dataset. The 8,000-update option would expose approximately 8.08 ImageNet-100 or 54.18 RESISC45 epochs at these membership sizes. It answers a different budget question from training both datasets for a fixed number of epochs.
+The current candidate ImageNet-100 split has **114,027 train, 12,662 development and 5,000 final examples**. The previously quoted 126,689 included the development examples. Its pixel audit is pending. RESISC45 preparation retained **18,892 train, 6,299 development and 6,300 test examples**; the earlier 18,900 was the pre-audit training assumption. Only training membership enters the update calculations above. At 8,000 updates the candidate memberships receive approximately **8.98 ImageNet-100 or 54.20 RESISC45 exposure-equivalent epochs**. The earlier full-source assumptions would have implied 49,488/98,976 ImageNet updates or 7,383/14,766 RESISC updates at 50/100 epochs. The GPU-hour rates are historical Food101 measurements. Neither dataset has a measured training rate under this plan. See the [dataset provenance and split protocol](../protocols/dataset_provenance.md).
 
 At an independent equal-compute cap of 6 training GPU-hours per arm, add **432 training GPU-hours per dataset** for 24 triplets. For the 8,000-update design plus the separate 6-hour design this is about **867 training GPU-hours per dataset**, before evaluation. Applying the Food101 probe duration unchanged would add about 1.68 GPU-hours per 24-triplet experiment, but probe time depends on membership and class count. Three development triplets at 8,000 updates cost about 54.4 training GPU-hours per dataset; those seeds must stay out of confirmation. Twelve confirmation triplets cost half of the 24-triplet totals. These future benchmark workloads have no spend authorization under the Phase 2 cap.
 
@@ -42,6 +42,6 @@ At 8,000 updates, 12 triplets mean 36 training runs. Finishing those within 40 h
 
 ## Cost risks and next measurement
 
-Larger images change the full teacher grid and the predictor's dense attention sequences. CPU decode, augmentation, storage throughput, checkpoint hashing and resume overhead can change end-to-end speed even at a fixed grid. The historical trainer appended per-update traces and rewrote cumulative traces and checkpoint state at regular boundaries. One Food101 job produced approximately 207 MB of trace JSON at 8,000 updates. Until the longer runner is measured, extrapolation to nearly 99,000 updates may materially understate I/O cost. Keep the primary representation architecture frozen while addressing any separately justified data/runner engineering.
+Larger images change the full teacher grid and the predictor's dense attention sequences. CPU decode, augmentation, storage throughput, checkpoint hashing and resume overhead can change end-to-end speed even at a fixed grid. The historical trainer appended per-update traces and rewrote cumulative traces and checkpoint state at regular boundaries. One Food101 job produced approximately 207 MB of trace JSON at 8,000 updates. Until the longer runner is measured, extrapolation to about 89,000 updates may materially understate I/O cost. Keep the primary representation architecture frozen while addressing any separately justified data/runner engineering.
 
 Record the actual rate per billed instance-hour and the number of billed GPUs before converting GPU-hours into money. An equal-update pilot at registered input shapes on each licensed dataset supplies the missing throughput, trace-growth and evaluation measurements. It also supplies variance for choosing the number of confirmation seeds.
