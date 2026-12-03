@@ -1,0 +1,58 @@
+{
+  "cohort_design_sha256": null,
+  "dataset_contrasts": [],
+  "dataset_registry_status": {
+    "imagenet100": {
+      "IN100-TIME": "design_pending_registration",
+      "IN100-UPDATE": "design_pending_registration"
+    },
+    "resisc45": {
+      "RESISC-TIME": "design_pending_registration",
+      "RESISC-UPDATE": "design_pending_registration"
+    }
+  },
+  "datasets": {},
+  "endpoints": [],
+  "interactions": [
+    {
+      "ci_pp": null,
+      "control": "vit_wide",
+      "design": "updates",
+      "imagenet_minus_resisc_pp": null,
+      "interval_status": "missing_dataset"
+    },
+    {
+      "ci_pp": null,
+      "control": "vit",
+      "design": "updates",
+      "imagenet_minus_resisc_pp": null,
+      "interval_status": "missing_dataset"
+    },
+    {
+      "ci_pp": null,
+      "control": "vit_wide",
+      "design": "time",
+      "imagenet_minus_resisc_pp": null,
+      "interval_status": "missing_dataset"
+    },
+    {
+      "ci_pp": null,
+      "control": "vit",
+      "design": "time",
+      "imagenet_minus_resisc_pp": null,
+      "interval_status": "missing_dataset"
+    }
+  ],
+  "manifest_sha256": null,
+  "notebook_sha256": "1f6ec02634c3317da62d18ef94feb5ba6f61dcd463ed0a994f8f3947e0682b14",
+  "paired_notebook_sha256": "3f2b5944bea0e169454955ee2b2cc6caba13dd8fdc6cbc0e47dad56a933f7121",
+  "real_coverage": {
+    "required_datasets": 2,
+    "scored_datasets": 0
+  },
+  "registry_sha256": "5882b2979c6d2f6da98663d180a11bd43de87aecb1a5104673710aaa092bb08c",
+  "schema": "transfer-synthesis/v1",
+  "scorer_sha256": "5617e5692f5db1298285c46125abc787124554314ed2db55d6f2c654d5afedc4",
+  "seed_effects": [],
+  "status": "UNRESOLVED"
+}

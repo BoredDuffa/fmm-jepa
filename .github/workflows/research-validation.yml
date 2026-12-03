@@ -29,6 +29,10 @@ jobs:
           jupyter nbconvert --execute --to notebook --stdout research/analysis/paired_power.ipynb > /dev/null
           jupyter nbconvert --execute --to notebook --stdout research/analysis/paired_confirmation.ipynb > /dev/null
           jupyter nbconvert --execute --to notebook --stdout research/analysis/aggregate_evidence.ipynb > /dev/null
+          jupyter nbconvert --execute --to notebook --stdout research/analysis/transfer_synthesis.ipynb > /dev/null
+          cmp artifacts/research-transfer-synthesis/transfer_synthesis.json research/reports/transfer_synthesis.json
+          jupyter nbconvert --execute --to notebook --stdout research/analysis/build_unified_evidence.ipynb > /dev/null
+          cmp artifacts/research-baseline/unified_evidence.json research/reports/unified_evidence.json
       - name: Retain the audited tables
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
