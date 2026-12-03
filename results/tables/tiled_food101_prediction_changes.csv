@@ -1,0 +1,15 @@
+seed,sample_id,original_top1,tiled_top1
+2026111803,food101:test:lasagna/3710892,35,30
+2026111804,food101:test:samosa/3312541,59,98
+2026111807,food101:test:cannoli/739803,15,9
+2026111808,food101:test:filet_mignon/3769925,1,27
+2026111809,food101:test:chocolate_mousse/778875,98,12
+2026111812,food101:test:fish_and_chips/1435827,23,42
+2026111812,food101:test:paella/1689030,32,35
+2026111814,food101:test:macaroni_and_cheese/107322,60,62
+2026111815,food101:test:pork_chop/2069332,89,85
+2026111815,food101:test:tuna_tartare/1264676,52,2
+2026111816,food101:test:bread_pudding/3002839,98,22
+2026111816,food101:test:churros/2059542,58,80
+2026111817,food101:test:ice_cream/25026,76,81
+2026111819,food101:test:huevos_rancheros/597497,62,67

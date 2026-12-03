@@ -1,0 +1,127 @@
+{
+  "schema": "tiled-food101-replay/v1",
+  "run_id": "tiled-subset-confirmation-v1-24",
+  "baseline_run_id": "two-gpu-confirmation-20261117-001",
+  "phase": "INTERIM_DESCRIPTIVE",
+  "planned_seeds": 24,
+  "complete_seeds": 21,
+  "seeds": [
+    2026111801,
+    2026111802,
+    2026111803,
+    2026111804,
+    2026111805,
+    2026111806,
+    2026111807,
+    2026111808,
+    2026111809,
+    2026111810,
+    2026111811,
+    2026111812,
+    2026111813,
+    2026111814,
+    2026111815,
+    2026111816,
+    2026111817,
+    2026111818,
+    2026111819,
+    2026111820,
+    2026111821
+  ],
+  "pending_seeds": [
+    2026111822,
+    2026111823,
+    2026111824
+  ],
+  "last_scored_at_utc": "2026-12-03T11:21:16.089586+00:00",
+  "measured_kernel_sha256": "d6f57afe9e2409c14a7d7d7757f64096383049dd7c4a498893f90129c4a78553",
+  "kernel_scope": "Historical first tiled FP32 radius-one kernel, head dimension 64, NVIDIA A100 40 GB.",
+  "kernel_source_commit": "7f45d120270fe8840d71d1485828ee3f08704c19",
+  "qualification": "No prespecified equivalence margin; small observed differences do not establish equivalence.",
+  "train_images": 10100,
+  "probe_images": 5050,
+  "updates": 8000,
+  "test_membership_sha256": "18ea1369c55c73fe5547a8bf8e19525986af739a937829527d0267f319f88538",
+  "probe_train_membership_sha256": "7ecca331ab8178e380dba09badb8170814077765b375bca81122d57c9755687e",
+  "plan_sha256": "08f822b352be7f0cef8791b9e691a617234db6f2c147352f47b35bbf6a83ec9b",
+  "registration_sha256": "4cd5915ab7163862df016b2ee1696adce798aea6377c5240185a388ee6f9c6a5",
+  "mean_per_seed": {
+    "tiled": {
+      "linear_top1_pct": 18.982555398396983,
+      "knn20_pct": 8.323432343234323,
+      "median_update_seconds": 2.451613623403944,
+      "active_gpu_hours": 6.067440447905352
+    },
+    "kernel": {
+      "linear_top1_pct": 18.98161244695898,
+      "knn20_pct": 8.324375294672324,
+      "median_update_seconds": 2.8103879238809273,
+      "active_gpu_hours": 6.866910887745441
+    },
+    "vit": {
+      "linear_top1_pct": 16.64780763790665,
+      "knn20_pct": 7.670909948137671,
+      "median_update_seconds": 2.4475529493182324,
+      "active_gpu_hours": 6.049563903637484
+    },
+    "vit_wide": {
+      "linear_top1_pct": 16.556341348420556,
+      "knn20_pct": 7.594530881659594,
+      "median_update_seconds": 2.455417248899683,
+      "active_gpu_hours": 6.0782128402113145
+    }
+  },
+  "tiled_minus_control": {
+    "kernel": {
+      "mean_linear_gain_pp": 0.0009429514380010284,
+      "paired_t_ci95_pp": [
+        -0.0010240107942158746,
+        0.002909913670217931
+      ],
+      "wins": 1,
+      "ties": 20,
+      "losses": 0,
+      "update_time_reduction_pct": 12.766006337713831,
+      "mean_active_gpu_minutes_saved": 47.96822639040529,
+      "active_gpu_time_reduction_pct": 11.642359321522699
+    },
+    "vit": {
+      "mean_linear_gain_pp": 2.334747760490335,
+      "paired_t_ci95_pp": [
+        1.5683830767023568,
+        3.101112444278313
+      ],
+      "wins": 20,
+      "ties": 0,
+      "losses": 1,
+      "update_time_reduction_pct": -0.1659075072039995,
+      "mean_active_gpu_minutes_saved": -1.0725926560721,
+      "active_gpu_time_reduction_pct": -0.29550137088592
+    },
+    "vit_wide": {
+      "mean_linear_gain_pp": 2.426214049976426,
+      "paired_t_ci95_pp": [
+        1.6644339299683364,
+        3.1879941699845156
+      ],
+      "wins": 19,
+      "ties": 0,
+      "losses": 2,
+      "update_time_reduction_pct": 0.15490750085115357,
+      "mean_active_gpu_minutes_saved": 0.6463435383577298,
+      "active_gpu_time_reduction_pct": 0.17722960003466737
+    }
+  },
+  "top1_prediction_changes_vs_original": 14,
+  "fields": {
+    "median_update_seconds": "Seconds per update including data and JEPA compute over updates 3 to 8000; excludes checkpoint and diagnostic I/O. Cross-seed means weight each seed equally.",
+    "active_gpu_hours": "Sum of training and final-probe reservation charges. Conservatively charged interruptions are counted per row. Parallel worker idle time is excluded.",
+    "knn20_pct": "Secondary top-1 accuracy for 20-nearest-neighbor classification from the archived probe.",
+    "prediction_sha256": "SHA-256 of each original archived predictions.csv; the sparse changes reconstruct tiled top-1 predictions from the released control matrix.",
+    "paired_t_ci95_pp": "Nominal two-sided paired Student 95% interval across training seeds on the same evaluation images, in percentage points."
+  },
+  "file_sha256": {
+    "results/tables/tiled_food101_replay.csv": "61670622278c5d64f20b2c29a8987abe366bd3c6a971461c451458d948201012",
+    "results/tables/tiled_food101_prediction_changes.csv": "a7f2f0d52ae4ba0ba57dedb1c7a13ea765162a9e15fa5dc22571b34b81bd7a15"
+  }
+}
