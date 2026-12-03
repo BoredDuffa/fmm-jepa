@@ -113,6 +113,8 @@ For the larger speed-up, I’m targeting **global attention’s backward pass**.
 | **Next** | Finish the remaining Food101 seeds and publish the corrected kernel’s matched A100 training-step measurement. |
 | **Then** | Measure frozen-probe accuracy against wide ViT at equal GPU time. A full Food101 comparison requires both models trained on the same full split. |
 
+The formal research programme tracks the frozen encoder, machine-checked claims, token-scaling experiments and the planned ImageNet-100 and RESISC45 comparisons. [Research roadmap](research/ROADMAP.md) · [Mathematical manuscript](research/reports/manuscript.pdf)
+
 ### Longer-term research direction
 
 My goal is to develop methods and tools for joint-embedding models that learn latent spaces for reasoning, prediction, and other tasks. An application I’m particularly interested in is detecting structural breaks in time series.

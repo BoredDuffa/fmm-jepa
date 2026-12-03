@@ -1,0 +1,33 @@
+{
+  "schema": "fmm-jepa/research-freeze-v1",
+  "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+  "repository": "https://github.com/BoredDuffa/fmm-jepa",
+  "frozen_files_sha256": {
+    "notebooks/00_encoder_definitions.ipynb": "133c89f04dc48f7d8bafe7584cc52c69cb3186f9ad5c3dd59d1c949879ae71c8",
+    "notebooks/05_tiled_local_attention.ipynb": "3ea53863f4539ddcd672d386849a193dd755eaa90f290f074ac21ae30757ea75",
+    "notebooks/07_validate_tiled_training.ipynb": "4012061f92a49fd066f66245544c08a0164bc8f562cc4a4a13e3c9ed9114c895",
+    "results/study_protocol.json": "fcddc9de43919ba106950495f98b9d61474b49403c6de17eb4e3c1231ca1cb9e",
+    "results/tiled_attention_equivalence.json": "293c56f7971c58305c50571595d1888a209a7b16839e13c416d81c6116dc42e7",
+    "weights/manifest.json": "b4fb7a77130094edff94983003d88d56920e8ddcad1dea1c51d10559831cad98",
+    "recovered_source/experiments/15_vit_geometry/encoder.ipynb": "d3036b5a8a4adf96c2e71ad68500707022246c080226ebae0be02cdce9f36612",
+    "recovered_source/experiments/18_learned_kernel/operator.ipynb": "a1a2f0e94bb56840a688ffa0d57e70fc87c2890b7350410a2df57dc32c78bb86",
+    "recovered_source/experiments/19_compute_and_gate/operator.ipynb": "d3189f2bfa001455c5913eb5b15718a54287b948329ab18a5c93a5c8e2092d6a",
+    "recovered_source/fmm_jepa/bootstrap.ipynb": "6ac58bbe29e557125548fa4f7962e0387d2480c340b50d1323b1741ff9f332f6",
+    "recovered_source/fmm_jepa/data.ipynb": "4ad859e38e40635a1def587483c60da10b1def6ea181fc4318ebe135dea23f52",
+    "recovered_source/fmm_jepa/models.ipynb": "22de54dac2162ed269b084f008cd94532c7e0dda58d529ff9e037660156cbfcf"
+  },
+  "corrected_tiled_sha256": "c9c718727bd4f9307bb7b1aa180067baf7bb92cd84fa9d43f5b7764eb9743fdd",
+  "precision": "FP32",
+  "encoder": "kernel",
+  "control_arms": [
+    "vit",
+    "vit_wide"
+  ],
+  "reference_operator": "corrected gathered local attention with the same learned global branch",
+  "historical_original": "archived_backward=True for original gathered gradient; explicit comparison label required",
+  "accelerated_operator": "public default auto on eligible A100; verify actual dispatch",
+  "original_food101_data": "results/study_protocol.json",
+  "predictor": "dense SDPA, 2 layers, 4 separate target-block predictor invocations",
+  "tiled_accuracy_receipt": "results/tiled_food101_replay.json",
+  "tiled_accuracy_measured_kernel_sha256": "d6f57afe9e2409c14a7d7d7757f64096383049dd7c4a498893f90129c4a78553"
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "fmm-jepa/evidence-v1",
+  "records": [
+    {
+      "id": "FOOD-PRED",
+      "classification": "empirically supported",
+      "scope": "Food101 predictions for the registered original arms",
+      "path": "results/tables/confirmation_predictions.csv.gz",
+      "sha256": "f2a574c86e5145c9d87e1362c0d4d4247333d5ecad0fa97df8397f0538990df1",
+      "experiment": "FOOD-ORIGINAL"
+    },
+    {
+      "id": "FOOD-PAIRS",
+      "classification": "empirically supported",
+      "scope": "Original paired inference and historical holdout scope",
+      "path": "results/tables/registered_confirmation_analysis.json",
+      "sha256": "a78591de94ee0d78a4ee94a225f123e62c102f42e4f7cd00f50bd990699a083a",
+      "experiment": "FOOD-ORIGINAL"
+    },
+    {
+      "id": "FOOD-FAST",
+      "classification": "empirically supported",
+      "scope": "Tiled historical speed and probe, on the number of completed seeds stated in the revision-specific receipt.",
+      "path": "results/tiled_food101_replay.json",
+      "sha256": "24fc7a61fc8a5bdf4ee5faf4e299a8f31780b39c7dec2c06ff2bf2723dac6067",
+      "experiment": "FOOD-TILED"
+    },
+    {
+      "id": "KERNEL-88",
+      "classification": "numerically validated",
+      "scope": "Isolated numerical fixtures for corrected tiled and gathered operators",
+      "path": "results/tiled_attention_equivalence.json",
+      "sha256": "293c56f7971c58305c50571595d1888a209a7b16839e13c416d81c6116dc42e7",
+      "experiment": null
+    },
+    {
+      "id": "CPU-ADJOINT",
+      "classification": "numerically validated",
+      "scope": "Five FP64 fixtures for the analytic adjoint, finite differences and a separated block example",
+      "path": "research/reports/numerical_reference.json",
+      "sha256": "ad01e128d450f458708a3a4792fc6c8ab0e379edee0ad228af4ba265e20297b6",
+      "experiment": null
+    }
+  ]
+}

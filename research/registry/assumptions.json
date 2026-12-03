@@ -1,0 +1,12 @@
+{
+  "schema": "fmm-jepa/assumptions-v1",
+  "assumptions": [
+    {"id":"VALID-GRID","statement":"Positive rectangular grid dimensions, valid original IDs are unique per image and in range. Invalid slots are padding.","source":"recovered_source/fmm_jepa/models.ipynb","boundary":"A completely empty example is rejected by the encoder. A padded row inside a valid batch is zero."},
+    {"id":"REAL-SIMPLEX","statement":"R >= 1; valid features are softmaxes of finite real logits, with clamped unit directions and bounded positive scale.","source":"recovered_source/experiments/18_learned_kernel/operator.ipynb","boundary":"Finite precision can round or underflow tiny contributions."},
+    {"id":"SPATIAL-SUPPORT","statement":"A local edge connects only valid original grid cells within the registered radius. Every valid query is its own neighbour.","source":"recovered_source/experiments/18_learned_kernel/operator.ipynb","boundary":"Symmetric support does not imply symmetric weights."},
+    {"id":"FAR-BLOCK","statement":"Every local entry between the specified ordered row and column groups vanishes. The logit, gate, feature directions and inputs are held fixed within the head.","source":"docs/ATTENTION.md","boundary":"Residuals, multiple heads, stacked layers and task quality require separate analysis."},
+    {"id":"COST-UNIT","statement":"Count a scalar product once per pair of input coordinates; keep arithmetic, memory transfers and timing distinct.","source":"research/formal/FMMJEPA/TimeComplexity.lean","boundary":"Framework checks, memory bandwidth, synchronisation, batch padding, and predicate suppression affect actual elapsed time."},
+    {"id":"PAIRED-SEEDS","statement":"Pair identical registered training seeds and evaluation memberships, weight each pair equally and condition on the fixed set of test images.","source":"docs/STUDY.md","boundary":"Coverage of the paired t interval also requires a credible sampling model for independent seed pairs and adequate difference-distribution behaviour."},
+    {"id":"MATCHED-TIME","statement":"All arms face the same prespecified active training time and comparable exclusive hardware; count every synchronised training, input and in-run diagnostic interval with the shared policy.","source":"research/protocols/confirmation_design.md","boundary":"Probe extraction and fitting must be reported separately and included in a distinct whole-run cost."}
+  ]
+}

@@ -1,0 +1,35 @@
+name: Audit research data and experimental records
+on:
+  push:
+    branches: [main]
+    paths: ['research/**', 'results/**', 'recovered_source/**', 'notebooks/**', '.github/workflows/research-validation.yml']
+  pull_request:
+    paths: ['research/**', 'results/**', 'recovered_source/**', 'notebooks/**', '.github/workflows/research-validation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  records:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.11'
+      - name: Install audit environment
+        run: python -m pip install -r requirements-audit.txt
+      - name: Verify the historical replay and scientific evidence
+        run: |
+          jupyter nbconvert --execute --to notebook --stdout notebooks/94_audit_and_export_tiled_food101.ipynb > /dev/null
+          jupyter nbconvert --execute --to notebook --stdout research/analysis/aggregate_evidence.ipynb > /dev/null
+      - name: Retain the audited tables
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: research-baseline-${{ github.run_id }}
+          path: artifacts/research-baseline/*.csv
+          if-no-files-found: error

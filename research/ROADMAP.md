@@ -1,0 +1,22 @@
+# FMM-JEPA research programme
+
+The frozen model is the public FP32 global–local encoder and its dense JEPA predictor. The baseline commit, notebook hashes, study configuration and kernel revisions are recorded in [the architecture manifest](registry/architecture.json). The original 24-triplet Food101 study measured the gathered encoder. The tiled Food101 training replay and the corrected public implementation have different kernel hashes. A seed readout or timing measurement belongs to the revision that produced it.
+
+| Order | Scientific question | Gate and evidence |
+|---|---|---|
+| Infrastructure | Can another researcher rebuild and inspect each proof? | Pinned Lean and Mathlib, kernel build, transitive axiom audit, immutable statement checks, numerical checks and independent statement review. |
+| Phase 2 | At which token counts do the operator, encoder and full update change computational regime? | Controlled measurements across all registered arms, real backend identification, uncertainties, OOM records, model residuals and bottleneck report. |
+| Phase 3 | Does the representation advantage generalise to ImageNet-100? | Development-only pilot, prospectively sealed sample size, both equal-update and equal-time matched arms and audited final predictions. |
+| Phase 4 | Does the advantage transfer to remote sensing? | Same two comparisons with fixed RESISC45 memberships and a spatial leakage audit. |
+| Phase 5, concurrent | What follows from finite-grid attention algebra, and under which cost and precision assumptions? | Registered statements, compiled proofs where designated, counterexamples, independent reviews and source mapping. |
+| Phase 6 | Which conclusions survive across methods, datasets and budget regimes? | Audit every conclusion against its evidence; preserve failed runs, estimates and unresolved questions. |
+
+## Roles and review
+
+The mathematical researcher writes informal derivations and boundary cases. The formaliser builds the Lean declarations. A second reviewer tries to disprove each claim and checks quantifiers, masks, boundary cases and links to the intended statement. Implementation verification separately compares PyTorch/Triton with numerical oracles. Experimental work controls randomisation, provenance, resource charges and registration. Synthesis ties results to specific data, revisions and mathematical assumptions. Record the author and reviewer separately before accepting a mathematical result. CPU verification is sufficient to check an exact theorem; a real GPU receipt is needed for measured accelerator claims.
+
+## Reproduction and status
+
+Reuse [the original mathematical description](../docs/ATTENTION.md), [the Food101 protocol](../docs/STUDY.md), [CPU and GPU operator tests](../notebooks/05_tiled_local_attention.ipynb), [matched full-update checks](../notebooks/07_validate_tiled_training.ipynb) and [the prediction and timing audit](../notebooks/94_audit_and_export_tiled_food101.ipynb). The [research log](RESEARCH_LOG.md) records new evidence. Draft plans do not count as data, and an empirical scaling exponent does not certify asymptotic complexity.
+
+The initial mathematical baseline has passed its formal audit. [50 theorem records](registry/theorems.json) · [Proof and numerical traceability](verification/traceability.md) · [Mathematical manuscript](reports/manuscript.pdf) · [Phase 2 compute budget](reports/phase2_compute_budget.md)

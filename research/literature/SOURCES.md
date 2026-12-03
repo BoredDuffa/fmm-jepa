@@ -1,0 +1,14 @@
+# Sources and study dependencies
+
+| Source | Use in this project |
+|---|---|
+| [Katharopoulos et al., ICML 2020](https://proceedings.mlr.press/v119/katharopoulos20a.html) | Prior normalized feature-map attention and associative summary. |
+| [Nguyen et al., NeurIPS 2021](https://proceedings.neurips.cc/paper/2021/file/f621585df244e9596dc70a39b579efb1-Paper.pdf) | Prior local and low-rank learned-attention combination. |
+| [Milakov and Gimelshein, 2018](https://arxiv.org/abs/1805.02867) and [Dao et al., NeurIPS 2022](https://proceedings.neurips.cc/paper_files/paper/2022/hash/67d57c32e20fd0a7a302cb81d36e40d5-Abstract.html) | Online softmax recurrence, attention tiling, recomputation and the distinction between work and memory traffic. |
+| [Assran et al., CVPR 2023](https://openaccess.thecvf.com/content/CVPR2023/html/Assran_Self-Supervised_Learning_From_Images_With_a_Joint-Embedding_Predictive_Architecture_CVPR_2023_paper.html) | Masked latent-target prediction with a moving-average teacher. The controls in this research are the repository's trained study arms. |
+| [Bhojanapalli et al., ICML 2020](https://proceedings.mlr.press/v119/bhojanapalli20a.html) and [Dao and Gu, ICML 2024](https://proceedings.mlr.press/v235/dao24a.html) | Related limitations of finite-dimensional attention and structured low-rank sequence operators. Our criterion concerns the rank of the normalised far interaction block of one spatial head. |
+| [Mathlib matrix rank](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/LinearAlgebra/Matrix/Rank.lean) and [Gershgorin](https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/LinearAlgebra/Matrix/Gershgorin.lean) | Matrix-product rank bounds, invertible left factors and strict diagonal dominance. Off-neighbourhood applications use these established results. |
+| [ImageNet-100 mirror](https://huggingface.co/datasets/clane9/imagenet-100/tree/0519dc2f402a3a18c6e57f7913db059215eee25b) and [ImageNet terms](https://www.image-net.org/download) | Pin the 100-class subset lineage and split counts. The mirror supplies no general image licence. Before accessing pixels confirm the researcher's authorised non-commercial research access. Publish lawful derivatives only. |
+| [RESISC45 mirror](https://huggingface.co/datasets/timm/resisc45/tree/fe12fc5f1b7606543b0355eda392f1ddc54625c6) and [Cheng et al., 2017](https://arxiv.org/abs/1703.00121) | 45 classes, 700 images per class, 256-square scenes. The mirror lists its licence as unknown; record the original usage basis. A random split and semantic image IDs do not establish geographic independence. |
+
+The proofs apply prior algebra to a specific masked operator. Priority or originality requires a dedicated search for the specific statement and scope.

@@ -1,0 +1,14 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+\newcommand{\R}{\mathbb R}\newcommand{\diag}{\operatorname{diag}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\soft}{\operatorname{softmax}}
+\title{The global--local encoder in FMM-JEPA\\\large Representation, rank limits and the cost of a training update}
+\author{Internal research manuscript}\date{3 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We analyse the released FMM-JEPA encoder at revision \texttt{92df0c8}. A single head combines a learned positive-feature summary with softmax over a masked patch grid. For two sets of patches with no local edges between them, the interaction block has rank at most the number of global features. We derive a quantitative error floor for target interaction blocks with strict diagonal dominance. Counting actual contractions gives linear mixing work at fixed feature rank, head width and local radius. The dense predictor changes the scaling of the training system when context and target lengths grow with resolution. These statements concern a fixed head or a specified arithmetic model. Food101 frozen-probe evidence is empirical and transfer to the two proposed datasets remains open. The registry records the formal and independent review status of each result.
+\end{abstract}
+\input{definitions}\input{expressivity}\input{complexity}\input{numerical_analysis}\input{statistical_methodology}
+\section*{Source trail}The repository's architecture manifest pins the loader, recovered operator, corrected tiled implementation and historical measurements. See \texttt{research/registry/architecture.json}, \texttt{docs/ATTENTION.md} and \texttt{docs/STUDY.md}. The normalised summary uses the associative attention formulation of \href{https://proceedings.mlr.press/v119/katharopoulos20a.html}{Katharopoulos et al.}; \href{https://proceedings.neurips.cc/paper/2021/file/f621585df244e9596dc70a39b579efb1-Paper.pdf}{FMMformer} is prior work combining global and local branches. \href{https://arxiv.org/abs/1805.02867}{Milakov and Gimelshein} and \href{https://proceedings.neurips.cc/paper_files/paper/2022/hash/67d57c32e20fd0a7a302cb81d36e40d5-Abstract.html}{Dao et al.} give the online-normalisation and IO-aware attention precedents. The off-neighbourhood results apply standard product-rank and diagonal-dominance theorems; no priority claim is implied.
+\end{document}

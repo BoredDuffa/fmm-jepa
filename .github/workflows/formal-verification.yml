@@ -1,0 +1,46 @@
+name: Formal mathematical verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  theorem-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      FMM_FORMAL_BASE: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install pinned Elan bootstrap
+        run: |
+          curl --retry 3 --fail --location --silent --show-error https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          echo "f81c2e48c1588d4612cd2c8851947898a45ac8d72748a07dff3a5694f1cf589b  $RUNNER_TEMP/elan.tar.gz" | sha256sum --check -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore objects for the pinned Mathlib dependency graph
+        working-directory: research/formal
+        run: |
+          mapfile -t roots < <(awk '$1 == "import" && $2 ~ /^Mathlib[.]/ {print $2}' FMMJEPA/*.lean | sort -u)
+          test "${#roots[@]}" -gt 0
+          lake exe cache get "${roots[@]}"
+      - name: Check claims, source links, axiom dependencies and reference cases
+        run: |
+          python -m pip install nbclient==0.10.2 ipykernel==6.29.5
+          jupyter execute --timeout=1500 research/verification/verify_formal.ipynb
+      - name: Retain the report for the tested revision
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: formal-verification
+          path: research/reports/formal_verification.json
+          if-no-files-found: error

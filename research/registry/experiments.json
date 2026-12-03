@@ -1,0 +1,172 @@
+{
+  "schema": "fmm-jepa/experiments-v1",
+  "baseline_commit": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+  "allocations": {
+    "P2": {
+      "authorised_active_gpu_seconds": 14400,
+      "physical_gpu_ids": [
+        1,
+        2,
+        3
+      ],
+      "concurrent_gpus": 1,
+      "first_stage_seconds": 3600,
+      "extended_stage_seconds": 10800
+    }
+  },
+  "experiments": [
+    {
+      "id": "FOOD-ORIGINAL",
+      "phase": 1,
+      "dataset": "Food101",
+      "status_at_registration": "completed",
+      "arms": [
+        "kernel",
+        "vit",
+        "vit_wide"
+      ],
+      "matching": "same seeds and 8000 successful updates on fixed 10100-image subset",
+      "allocation": null,
+      "evidence": "results/tables/registered_confirmation_analysis.json"
+    },
+    {
+      "id": "FOOD-TILED",
+      "phase": 1,
+      "dataset": "Food101",
+      "status_at_registration": "historical_snapshot",
+      "arms": [
+        "tiled_historical",
+        "kernel",
+        "vit",
+        "vit_wide"
+      ],
+      "matching": "same seeds, masks, training subset, probe and 8000 updates; exact trained revision in receipt",
+      "allocation": null,
+      "evidence": "results/tiled_food101_replay.json"
+    },
+    {
+      "id": "P2-SCREEN",
+      "phase": 2,
+      "dataset": "synthetic",
+      "status_at_registration": "authorised",
+      "arms": [
+        "archived_fmm",
+        "corrected_reference",
+        "tiled_default",
+        "vit",
+        "vit_wide",
+        "forced_optimized_sdpa"
+      ],
+      "matching": "paired shape, precision, seeds, microbatch and physical device; inspect actual backend",
+      "allocation": {
+        "group": "P2",
+        "max_seconds": 3600
+      },
+      "evidence": "research/exploratory/phase2_scaling.ipynb"
+    },
+    {
+      "id": "P2-EXTEND",
+      "phase": 2,
+      "dataset": "synthetic",
+      "status_at_registration": "conditional_on_screen_review",
+      "arms": [
+        "archived_fmm",
+        "corrected_reference",
+        "tiled_default",
+        "vit",
+        "vit_wide",
+        "forced_optimized_sdpa"
+      ],
+      "matching": "larger grids plus production-shape anchor; same physical GPU",
+      "allocation": {
+        "group": "P2",
+        "max_seconds": 10800
+      },
+      "evidence": "research/exploratory/phase2_scaling.ipynb"
+    },
+    {
+      "id": "IN100-PILOT",
+      "phase": 3,
+      "dataset": "ImageNet-100",
+      "status_at_registration": "design_pending_registration",
+      "arms": [
+        "tiled_default",
+        "vit",
+        "vit_wide"
+      ],
+      "matching": "development pilots with disjoint seed set, dev labels only",
+      "allocation": null,
+      "evidence": null
+    },
+    {
+      "id": "IN100-UPDATE",
+      "phase": 3,
+      "dataset": "ImageNet-100",
+      "status_at_registration": "design_pending_registration",
+      "arms": [
+        "tiled_default",
+        "vit",
+        "vit_wide"
+      ],
+      "matching": "same successful update count; same image, augmentation and mask schedule",
+      "allocation": null,
+      "evidence": null
+    },
+    {
+      "id": "IN100-TIME",
+      "phase": 3,
+      "dataset": "ImageNet-100",
+      "status_at_registration": "design_pending_registration",
+      "arms": [
+        "tiled_default",
+        "vit",
+        "vit_wide"
+      ],
+      "matching": "same active training time, comparable hardware; count actual exposure",
+      "allocation": null,
+      "evidence": null
+    },
+    {
+      "id": "RESISC-PILOT",
+      "phase": 4,
+      "dataset": "RESISC45",
+      "status_at_registration": "design_pending_registration",
+      "arms": [
+        "tiled_default",
+        "vit",
+        "vit_wide"
+      ],
+      "matching": "development pilots with disjoint seed set, dev labels only",
+      "allocation": null,
+      "evidence": null
+    },
+    {
+      "id": "RESISC-UPDATE",
+      "phase": 4,
+      "dataset": "RESISC45",
+      "status_at_registration": "design_pending_registration",
+      "arms": [
+        "tiled_default",
+        "vit",
+        "vit_wide"
+      ],
+      "matching": "same successful update count; same image, augmentation and mask schedule",
+      "allocation": null,
+      "evidence": null
+    },
+    {
+      "id": "RESISC-TIME",
+      "phase": 4,
+      "dataset": "RESISC45",
+      "status_at_registration": "design_pending_registration",
+      "arms": [
+        "tiled_default",
+        "vit",
+        "vit_wide"
+      ],
+      "matching": "same active training time, comparable hardware; count actual exposure",
+      "allocation": null,
+      "evidence": null
+    }
+  ]
+}

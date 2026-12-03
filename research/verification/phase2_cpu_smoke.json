@@ -1,0 +1,178 @@
+{
+  "status": "PASS",
+  "device": "CPU only",
+  "schema": "phase2-cpu-preflight/v1",
+  "configuration": {
+    "side": 64,
+    "microbatch": 2,
+    "accumulation": 1,
+    "repetitions": 1
+  },
+  "freeze": {
+    "architecture": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+    "arms": [
+      "archived_fmm",
+      "reference_fmm",
+      "tiled_fmm",
+      "vit",
+      "vit_wide",
+      "vit_fused"
+    ],
+    "campaign_cap_s": 14400,
+    "extension_cap_s": 10800,
+    "freeze_sha256": "4042da5873368efdcf101a4835dcd183c19e9684d4907d47cdda03e09427e0ca",
+    "notebook_sha256": "a728cf694ff7de945b20f163af14c7181bf5478c85d5d5fb2d329e9d76f79c81",
+    "replicates": 3,
+    "screen_cap_s": 3600,
+    "seed": 2026111801
+  },
+  "receipt_manifest_sha256": "73108a1745a72b93e48a03b45fbb8aacf72febe5e32e28b64cc9b3d9f364b9d9",
+  "ledger_sha256": "d092fe1b82b87904212c352c3cb0046f2b6b99df2dce3cf8cdb1cdad2d37e42b",
+  "completed_run_count": 2,
+  "charged_blocks_after_both_runs": 6,
+  "actual_cpu_smoke": "PASS",
+  "jobs": [
+    {
+      "arm": "archived_fmm",
+      "status": "COMPLETE",
+      "numerical_status": "PASS",
+      "measured_stages": [
+        "attention_backward",
+        "attention_forward",
+        "complete_encoder",
+        "complete_update",
+        "ema_teacher_forward",
+        "encoder_mlp",
+        "encoder_output_projection",
+        "encoder_qkv_projection",
+        "global_features",
+        "global_readout",
+        "global_summary",
+        "local_attention",
+        "neighborhood",
+        "predictor_forward",
+        "student_backward",
+        "student_forward"
+      ],
+      "actual_complete_update_sdpa": [
+        "aten::_scaled_dot_product_flash_attention_for_cpu",
+        "aten::_scaled_dot_product_flash_attention_for_cpu_backward"
+      ],
+      "receipt_sha256": "182b04e5d0f8164fe43f5390ef50478c3932042dcdd45789b6cab28a30e3d0a6",
+      "parameters": {
+        "total_including_teacher": 4276920,
+        "trainable": 2361624
+      }
+    },
+    {
+      "arm": "reference_fmm",
+      "status": "COMPLETE",
+      "numerical_status": "PASS",
+      "measured_stages": [
+        "attention_backward",
+        "attention_forward",
+        "complete_encoder",
+        "complete_update",
+        "ema_teacher_forward",
+        "encoder_mlp",
+        "encoder_output_projection",
+        "encoder_qkv_projection",
+        "global_features",
+        "global_readout",
+        "global_summary",
+        "local_attention",
+        "neighborhood",
+        "predictor_forward",
+        "student_backward",
+        "student_forward"
+      ],
+      "actual_complete_update_sdpa": [
+        "aten::_scaled_dot_product_flash_attention_for_cpu",
+        "aten::_scaled_dot_product_flash_attention_for_cpu_backward"
+      ],
+      "receipt_sha256": "518bbbbdff9b12da8eb9c6c4535cef70a029051d89e8b398c87d55d92889f184",
+      "parameters": {
+        "total_including_teacher": 4276920,
+        "trainable": 2361624
+      }
+    },
+    {
+      "arm": "tiled_fmm",
+      "status": "UNSUPPORTED",
+      "numerical_status": null,
+      "measured_stages": [],
+      "actual_complete_update_sdpa": [],
+      "receipt_sha256": "d57c06cc9066511942a6becd8b9d2211e7ee6aebb546e0f0790ab5c33b412f7a",
+      "parameters": {
+        "total_including_teacher": 4276920,
+        "trainable": 2361624
+      }
+    },
+    {
+      "arm": "vit",
+      "status": "COMPLETE",
+      "numerical_status": "PASS",
+      "measured_stages": [
+        "attention_backward",
+        "attention_forward",
+        "complete_encoder",
+        "complete_update",
+        "ema_teacher_forward",
+        "encoder_mlp",
+        "encoder_output_projection",
+        "encoder_qkv_projection",
+        "predictor_forward",
+        "student_backward",
+        "student_forward"
+      ],
+      "actual_complete_update_sdpa": [
+        "aten::_scaled_dot_product_flash_attention_for_cpu",
+        "aten::_scaled_dot_product_flash_attention_for_cpu_backward"
+      ],
+      "receipt_sha256": "79ae7415bdc06e170f9018bc2d5d3cd335a82584958df103d3929c3df9dfb283",
+      "parameters": {
+        "total_including_teacher": 4080192,
+        "trainable": 2263296
+      }
+    },
+    {
+      "arm": "vit_fused",
+      "status": "UNSUPPORTED",
+      "numerical_status": null,
+      "measured_stages": [],
+      "actual_complete_update_sdpa": [],
+      "receipt_sha256": "eede5f1ac6f2b9a4cbfef834fb3d6ab660e1b646d8d72ec13afc2c34c9472909",
+      "parameters": {
+        "total_including_teacher": 4080192,
+        "trainable": 2263296
+      }
+    },
+    {
+      "arm": "vit_wide",
+      "status": "COMPLETE",
+      "numerical_status": "PASS",
+      "measured_stages": [
+        "attention_backward",
+        "attention_forward",
+        "complete_encoder",
+        "complete_update",
+        "ema_teacher_forward",
+        "encoder_mlp",
+        "encoder_output_projection",
+        "encoder_qkv_projection",
+        "predictor_forward",
+        "student_backward",
+        "student_forward"
+      ],
+      "actual_complete_update_sdpa": [
+        "aten::_scaled_dot_product_flash_attention_for_cpu",
+        "aten::_scaled_dot_product_flash_attention_for_cpu_backward"
+      ],
+      "receipt_sha256": "f8692e2046cd390fb846a39f9ae9bacc35fe5b07b6cafe3ccff966ff05e55ade",
+      "parameters": {
+        "total_including_teacher": 4277312,
+        "trainable": 2361856
+      }
+    }
+  ]
+}
