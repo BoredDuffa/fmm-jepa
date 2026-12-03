@@ -8,3 +8,5 @@ import FMMJEPA.SlotGeometry
 import FMMJEPA.Statistics
 import FMMJEPA.Gradients
 import FMMJEPA.SpaceComplexity
+import FMMJEPA.SpatialPropagation
+import FMMJEPA.DepthExpressivity

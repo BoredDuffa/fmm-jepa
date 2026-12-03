@@ -1,15 +1,15 @@
 {
   "schema": "fmm-jepa/formal-verification-v1",
   "result": "pass",
-  "generated_at_utc": "2026-12-03T16:15:02.282264+00:00",
-  "checkout_head": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+  "generated_at_utc": "2026-12-03T17:16:29.133181+00:00",
+  "checkout_head": "970ec8a9074912eb180ae1b8738496e26f9b90e0",
   "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
   "lean": "Lean (version 4.28.0, arm64-apple-darwin24.6.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)",
   "mathlib_revision": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
-  "base_revision": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
-  "base_registry_present": false,
-  "registered_theorems": 50,
-  "project_declarations_audited": 225,
+  "base_revision": "970ec8a9074912eb180ae1b8738496e26f9b90e0",
+  "base_registry_present": true,
+  "registered_theorems": 63,
+  "project_declarations_audited": 285,
   "allowed_axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -23,11 +23,14 @@
     "unapproved_edit_and_deletion_rejected": true,
     "referenced_definition_mutation_detected": true,
     "two_revision_git_history_gate": true,
-    "kernel_definition_weakening_rejected": true
+    "kernel_definition_weakening_rejected": true,
+    "compiler_and_authored_brecOn_distinguished": true,
+    "compiler_and_authored_equations_distinguished": true
   },
   "implementation_files_checked": 12,
   "archived_a100_equivalence_checks": 88,
   "source_sha256": {
+    "research/formal/FMMJEPA/DepthExpressivity.lean": "d621f8525b836cace8bbc93e929ecfe6de89b7b0d434fd0070d45fe8545681cc",
     "research/formal/FMMJEPA/Expressivity.lean": "1264f982ac8be065ff85e50af27ac88b967b0ff8a656db19d346b5edc9dc4c2d",
     "research/formal/FMMJEPA/FeatureMaps.lean": "e6e702505163b7e52f20db6371c0dd2479ebadf02ce2287c40118177462cd6fd",
     "research/formal/FMMJEPA/Foundations.lean": "0818bd5ac8df524d4c8ffb1a7915853f0a3dac01d80aef7d47f9f670b1d47eb9",
@@ -40,17 +43,18 @@
     "research/formal/FMMJEPA/OperatorEquivalence.lean": "d93bcfc9f63119654da7cfbe5047870229d4b6709b17614c00267fe242fcf5bc",
     "research/formal/FMMJEPA/SlotGeometry.lean": "a56070a68b93ae06d7cb6c237e3d4131d65f593a6eb1a7aeff1dcff82025a248",
     "research/formal/FMMJEPA/SpaceComplexity.lean": "596374e19436a5d5b8b18ce27170e3bcda5c54a06e17287936d7304a7538aa97",
+    "research/formal/FMMJEPA/SpatialPropagation.lean": "4cbe8268425995edaf7c92e9f55d79db1a00fc7691708ecbca0471b6d1b47d3b",
     "research/formal/FMMJEPA/Statistics.lean": "62312e476175dce0c247127cb3ab9579c44d4a08b634491b06fd62fe698906b3",
     "research/formal/FMMJEPA/TimeComplexity.lean": "c370091ffbb13a484081456277afc9279091567413ac18f885b3112897824565",
-    "research/formal/FMMJEPA.lean": "8c62762539e4435afb6c38cdf1c713b501c32007f9e8de925382d65f68e5ab85",
+    "research/formal/FMMJEPA.lean": "87eec24e46b98ef9f5d811883b01a14d6dd161932f4bf1b94c9eb242b90ed899",
     "research/formal/lake-manifest.json": "dc526b0edcbc338db177d5d4f1c2d28e150db32ea0be09f73bd480dc403a1052",
     "research/formal/lakefile.toml": "f9be4b54774d703f25e5e72b37e136ae4a943eec969f3e02f807d64fbbe42598",
     "research/formal/lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
     "research/registry/architecture.json": "4042da5873368efdcf101a4835dcd183c19e9684d4907d47cdda03e09427e0ca",
     "research/registry/statement_changes.json": "ce81775a3963fb8af24d256dfbadff0ffdefdab3d70130a9215f98b15b7827a1",
-    "research/registry/theorems.json": "a592ee2a0934f6290bcc2cfe0d026c74030080a2f21f4a452be7aec930f16747",
-    "research/verification/Audit.lean": "6890be41e743ab977c4c482b9c99f962779b8a5e0e716d347598d9e86f323703",
-    "research/verification/verify_formal.ipynb": "1a267baf526b77bfa0f4001814fa3aed518ebbd52cbb3ea0ea1145666b2aba18"
+    "research/registry/theorems.json": "db03065cfeb1289e999a3a5fe81ae144acd14c2e014c067e328e6881ee77fd5c",
+    "research/verification/Audit.lean": "2d99423d2ece8ebd19c70221f88c0576e3f57c5b422ef473483c7e02d63968d9",
+    "research/verification/verify_formal.ipynb": "93a7662ffa5fbc8a2f437180462a8bdb79bc3c857b455624c32fe8be3da0c016"
   },
   "statements": {
     "ATT-001": {
@@ -1152,6 +1156,336 @@
         "congrArg"
       ]
     },
+    "GEO-009": {
+      "declaration": "FMMJEPA.Spatial.translation_preimage_unique",
+      "classification": "re-derived result",
+      "accepted_claim_sha256": "def178657c3365675bbf34b442ba854b1a18dd1e020ef311ea28c82efad78b54",
+      "module": "FMMJEPA.SpatialPropagation",
+      "statement_sha256": "9c742486cc7c4593a3d85a653960e722b96a12bae915294254c2011175eaf876",
+      "statement": "∀ {h w : ℕ} (δ : ℤ × ℤ) {a b q : FMMJEPA.Grid h w}, FMMJEPA.Spatial.Moves δ a q → FMMJEPA.Spatial.Moves δ b q → a = b",
+      "axiom_dependencies": [
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.Moves",
+        "FMMJEPA.Spatial.translation_preimage_unique._proof_1_1",
+        "FMMJEPA.Spatial.translation_preimage_unique._proof_1_2"
+      ],
+      "direct_external_theorems": [
+        "Decidable.byContradiction",
+        "Fin.ext",
+        "Prod.ext"
+      ]
+    },
+    "GEO-010": {
+      "declaration": "FMMJEPA.Spatial.translated_mem_iff",
+      "classification": "re-derived result",
+      "accepted_claim_sha256": "899f872945f5f0591b25a7381d3d02b89e9bd5b248d23211ab204bdb03883f1d",
+      "module": "FMMJEPA.SpatialPropagation",
+      "statement_sha256": "5c15c659639c49274c5e0be265c938bd0f72343ee342ff470966f98edb59b258",
+      "statement": "∀ {h w : ℕ} (δ : ℤ × ℤ) (v : Finset (FMMJEPA.Grid h w)) {p p' : FMMJEPA.Grid h w},\n  FMMJEPA.Spatial.Moves δ p p' → (p' ∈ FMMJEPA.Spatial.translated δ v ↔ p ∈ v)",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.Moves",
+        "FMMJEPA.Spatial.translated",
+        "FMMJEPA.Spatial.translated_mem_iff._simp_1_2",
+        "FMMJEPA.Spatial.translated_mem_iff._simp_1_3",
+        "FMMJEPA.Spatial.translation_preimage_unique"
+      ],
+      "direct_external_theorems": [
+        "Eq.trans",
+        "congrArg",
+        "congrFun'",
+        "true_and"
+      ]
+    },
+    "GEO-011": {
+      "declaration": "FMMJEPA.Spatial.translation_neighbors",
+      "classification": "conditional theorem",
+      "accepted_claim_sha256": "ae406b9e9e1eba6d1c7eb6e542dd3958c41deb06218eac00e73c4ea05b618eba",
+      "module": "FMMJEPA.SpatialPropagation",
+      "statement_sha256": "54003ec30f37b42fe6016da6e9907ddcaad28cf02c16bd64e5c1f04fc3b9b2d7",
+      "statement": "∀ {h w : ℕ} (δ : ℤ × ℤ) (v : Finset (FMMJEPA.Grid h w)) (r : ℕ) {p q p' q' : FMMJEPA.Grid h w},\n  FMMJEPA.Spatial.Moves δ p p' →\n    FMMJEPA.Spatial.Moves δ q q' →\n      (q' ∈ FMMJEPA.neighbors (FMMJEPA.Spatial.translated δ v) r p' ↔ q ∈ FMMJEPA.neighbors v r p)",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.Moves",
+        "FMMJEPA.Spatial.translated",
+        "FMMJEPA.Spatial.translated_mem_iff",
+        "FMMJEPA.Spatial.translation_neighbors._proof_1_1",
+        "FMMJEPA.Spatial.translation_neighbors._proof_1_2",
+        "FMMJEPA.neighbor_iff",
+        "FMMJEPA.neighbors",
+        "FMMJEPA.offset",
+        "FMMJEPA.window"
+      ],
+      "direct_external_theorems": [
+        "Decidable.byContradiction",
+        "Iff.rfl",
+        "Prod.ext",
+        "congrArg"
+      ]
+    },
+    "GEO-012": {
+      "declaration": "FMMJEPA.Spatial.translation_graph_iso",
+      "classification": "conditional theorem",
+      "accepted_claim_sha256": "cc6199f6f993c194f2bd232166ad26004ddcd9fd54274648ed6ccda389765c13",
+      "module": "FMMJEPA.SpatialPropagation",
+      "statement_sha256": "209ff9d0ca80687cc21fbdda3bac0c016d7bd69775773909d764544111fd9cfc",
+      "statement": "∀ {h w : ℕ} (δ : ℤ × ℤ) (v : Finset (FMMJEPA.Grid h w)) (r : ℕ),\n  (∀ p ∈ v, ∃ q, FMMJEPA.Spatial.Moves δ p q) →\n    ∃ e,\n      (∀ (p : ↥v), FMMJEPA.Spatial.Moves δ ↑p ↑(e p)) ∧\n        ∀ (p q : ↥v),\n          ↑(e q) ∈ FMMJEPA.neighbors (FMMJEPA.Spatial.translated δ v) r ↑(e p) ↔ ↑q ∈ FMMJEPA.neighbors v r ↑p",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.Moves",
+        "FMMJEPA.Spatial.translated",
+        "FMMJEPA.Spatial.translated_mem_iff",
+        "FMMJEPA.Spatial.translation_graph_iso._simp_1_2",
+        "FMMJEPA.Spatial.translation_graph_iso._simp_1_3",
+        "FMMJEPA.Spatial.translation_neighbors",
+        "FMMJEPA.Spatial.translation_preimage_unique",
+        "FMMJEPA.neighbors"
+      ],
+      "direct_external_theorems": [
+        "And.left",
+        "And.right",
+        "Eq.symm",
+        "Eq.trans",
+        "Exists.choose_spec",
+        "Fin.ext",
+        "Iff.mp",
+        "Iff.mpr",
+        "Int.ofNat_inj",
+        "Prod.ext",
+        "Subtype.ext",
+        "Subtype.property",
+        "congrArg",
+        "congrFun'",
+        "true_and"
+      ]
+    },
+    "GEO-013": {
+      "declaration": "FMMJEPA.Spatial.boundary_loses_edge",
+      "classification": "re-derived result",
+      "accepted_claim_sha256": "e0ffc8488c68d96b92b9475e9612e9baf5b09c6c46a78c03dcba05b949b6829b",
+      "module": "FMMJEPA.SpatialPropagation",
+      "statement_sha256": "6a58f875d21240905b499f7172e15510fd76ae52043e042ecc2213e259a87d54",
+      "statement": "(0, 1) ∈ FMMJEPA.neighbors Finset.univ 1 (0, 0) ∧\n  FMMJEPA.Spatial.Moves (0, 1) (0, 0) (0, 1) ∧ ¬∃ q, FMMJEPA.Spatial.Moves (0, 1) (0, 1) q",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.Moves",
+        "FMMJEPA.Spatial.boundary_loses_edge._proof_1_1",
+        "FMMJEPA.neighbors"
+      ],
+      "direct_external_theorems": [
+        "Fin.isLt",
+        "Nat.instNeZeroSucc",
+        "of_decide_eq_true"
+      ]
+    },
+    "GEO-014": {
+      "declaration": "FMMJEPA.Spatial.local_step_distance",
+      "classification": "re-derived result",
+      "accepted_claim_sha256": "7c0acc2bda3f7aa844c233d6a20144fe1bfc72583eb2d78e93515eda222441e4",
+      "module": "FMMJEPA.SpatialPropagation",
+      "statement_sha256": "8c874e7328f641bcc785ff37f9ea534f8c7c36e401af52bcba2a7f6737b2a179",
+      "statement": "∀ {h w : ℕ} (v : Finset (FMMJEPA.Grid h w)) (r : ℕ) {p q : FMMJEPA.Grid h w},\n  q ∈ FMMJEPA.neighbors v r p → FMMJEPA.Spatial.distance p q ≤ ↑r",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.distance",
+        "FMMJEPA.Spatial.local_step_distance._simp_1_1",
+        "FMMJEPA.Spatial.local_step_distance._simp_1_2",
+        "FMMJEPA.neighbor_iff",
+        "FMMJEPA.neighbors",
+        "FMMJEPA.offset",
+        "FMMJEPA.window"
+      ],
+      "direct_external_theorems": [
+        "And.left",
+        "And.right",
+        "Eq.trans",
+        "Iff.mp",
+        "Iff.mpr",
+        "Int.instIsOrderedAddMonoid",
+        "abs_le",
+        "congr",
+        "congrArg",
+        "max_le"
+      ]
+    },
+    "GEO-015": {
+      "declaration": "FMMJEPA.Spatial.distance_triangle",
+      "classification": "established literature result",
+      "accepted_claim_sha256": "3f8d000fdc77bfae4f8cf6cb49e5449ecb19e5e796d9cfae332e87b4b2de16a5",
+      "module": "FMMJEPA.SpatialPropagation",
+      "statement_sha256": "de27eb241f1cf2682ffb87f8095c2fd33463413337bba4632b9a8c046fac3c2b",
+      "statement": "∀ {h w : ℕ} (p q t : FMMJEPA.Grid h w),\n  FMMJEPA.Spatial.distance p t ≤ FMMJEPA.Spatial.distance p q + FMMJEPA.Spatial.distance q t",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.distance",
+        "FMMJEPA.offset"
+      ],
+      "direct_external_theorems": [
+        "Eq.trans",
+        "Int.instAddLeftMono",
+        "LE.le.trans",
+        "abs_add_le",
+        "add_le_add",
+        "congrArg",
+        "covariant_swap_add_of_covariant_add",
+        "eq_self",
+        "le_max_left",
+        "le_max_right",
+        "max_le",
+        "of_eq_true",
+        "sub_add_sub_cancel'"
+      ]
+    },
+    "GEO-016": {
+      "declaration": "FMMJEPA.Spatial.local_hop_distance",
+      "classification": "conditional theorem",
+      "accepted_claim_sha256": "3acc396cf0ef38545e338d3e9c81340e45c3f8c1a4a18a5bc1ab4713e570f080",
+      "module": "FMMJEPA.SpatialPropagation",
+      "statement_sha256": "c35f94adf15929dadd822358dc1dda411a1fde298c385cd9aa5e5ce26cde3343",
+      "statement": "∀ {h w : ℕ} {v : Finset (FMMJEPA.Grid h w)} {r k : ℕ} {p q : FMMJEPA.Grid h w},\n  FMMJEPA.Spatial.LocalPath v r k p q → FMMJEPA.Spatial.distance p q ≤ ↑k * ↑r",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.LocalPath",
+        "FMMJEPA.Spatial.LocalPath.rec",
+        "FMMJEPA.Spatial.distance",
+        "FMMJEPA.Spatial.distance_triangle",
+        "FMMJEPA.Spatial.local_step_distance",
+        "FMMJEPA.neighbors",
+        "FMMJEPA.offset"
+      ],
+      "direct_external_theorems": [
+        "Eq.trans",
+        "Int.instAddLeftMono",
+        "Mathlib.Meta.NormNum.isNat_ofNat",
+        "Mathlib.Tactic.Ring.add_congr",
+        "Mathlib.Tactic.Ring.add_mul",
+        "Mathlib.Tactic.Ring.add_pf_add_gt",
+        "Mathlib.Tactic.Ring.add_pf_add_lt",
+        "Mathlib.Tactic.Ring.add_pf_add_zero",
+        "Mathlib.Tactic.Ring.add_pf_zero_add",
+        "Mathlib.Tactic.Ring.atom_pf",
+        "Mathlib.Tactic.Ring.cast_pos",
+        "Mathlib.Tactic.Ring.mul_add",
+        "Mathlib.Tactic.Ring.mul_congr",
+        "Mathlib.Tactic.Ring.mul_pf_left",
+        "Mathlib.Tactic.Ring.mul_pf_right",
+        "Mathlib.Tactic.Ring.mul_zero",
+        "Mathlib.Tactic.Ring.of_eq",
+        "Mathlib.Tactic.Ring.one_mul",
+        "Mathlib.Tactic.Ring.zero_mul",
+        "MulZeroClass.zero_mul",
+        "Nat.cast_add",
+        "Nat.cast_one",
+        "Nat.cast_zero",
+        "abs_zero",
+        "add_le_add",
+        "congr",
+        "congrArg",
+        "congrFun'",
+        "covariant_swap_add_of_covariant_add",
+        "le_refl._simp_1",
+        "max_self",
+        "of_eq_true",
+        "sub_self"
+      ]
+    },
+    "GEO-017": {
+      "declaration": "FMMJEPA.Spatial.closed_under_local_paths",
+      "classification": "conditional theorem",
+      "accepted_claim_sha256": "f58e5497f11db6493decea12d901511e35e887e4d64013a4a37fb103c3d9ac4d",
+      "module": "FMMJEPA.SpatialPropagation",
+      "statement_sha256": "9b6a5cb259ba0c6b40821865cae5eebd7d487e719b0495e2a1f546ab425680ed",
+      "statement": "∀ {h w : ℕ} {v c : Finset (FMMJEPA.Grid h w)} {r k : ℕ} {a b : FMMJEPA.Grid h w},\n  (∀ p ∈ c, ∀ q ∈ FMMJEPA.neighbors v r p, q ∈ c) → FMMJEPA.Spatial.LocalPath v r k a b → a ∈ c → b ∈ c",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.LocalPath",
+        "FMMJEPA.Spatial.LocalPath.rec",
+        "FMMJEPA.neighbors"
+      ],
+      "direct_external_theorems": []
+    },
+    "GEO-018": {
+      "declaration": "FMMJEPA.Spatial.masked_gap_all_depths",
+      "classification": "re-derived result",
+      "accepted_claim_sha256": "ed09ee474139724dce90878439a44a1c9f164d9f98e5ffc9395ad55a57ced3dd",
+      "module": "FMMJEPA.SpatialPropagation",
+      "statement_sha256": "fc221d0639f2182ac391bc2ca591096308dfa4590e75320d8e10267c344d6579",
+      "statement": "∀ (k : ℕ), ¬FMMJEPA.Spatial.LocalPath {(0, 0), (0, 2)} 1 k (0, 0) (0, 2)",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.LocalPath",
+        "FMMJEPA.Spatial.closed_under_local_paths",
+        "FMMJEPA.Spatial.masked_gap_all_depths._simp_1_1",
+        "FMMJEPA.Spatial.masked_gap_all_depths._simp_1_2",
+        "FMMJEPA.neighbor_iff",
+        "FMMJEPA.neighbors",
+        "FMMJEPA.offset",
+        "FMMJEPA.window"
+      ],
+      "direct_external_theorems": [
+        "And.left",
+        "And.right",
+        "Eq.symm",
+        "Eq.trans",
+        "Finset.mem_singleton_self",
+        "Iff.mp",
+        "Nat.instNeZeroSucc",
+        "congr",
+        "congrArg",
+        "congrFun'",
+        "eq_self",
+        "of_decide_eq_true"
+      ]
+    },
     "GRAD-001": {
       "declaration": "FMMJEPA.Gradients.local_score_derivative",
       "classification": "application of an existing theorem",
@@ -1884,6 +2218,130 @@
         "Nat.not_le_of_lt",
         "forall_congr",
         "not_le._simp_1"
+      ]
+    },
+    "RK-007": {
+      "declaration": "FMMJEPA.Depth.rank_sum_bound",
+      "classification": "established literature result",
+      "accepted_claim_sha256": "c64abcb2a7a09c171863fe703ef4676c8be75edcb064b99e366b526ebf635398",
+      "module": "FMMJEPA.DepthExpressivity",
+      "statement_sha256": "d06c601b1dff9019f73b0a33b2ecbefcc6b77c14bb67805811d165e8aa044e7b",
+      "statement": "∀ {n : ℕ} (a b : FMMJEPA.Depth.TokenMat n), Matrix.rank (a + b) ≤ Matrix.rank a + Matrix.rank b",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Depth.TokenMat"
+      ],
+      "direct_external_theorems": [
+        "Cardinal.add_lt_aleph0",
+        "Cardinal.toNat_add",
+        "Cardinal.toNat_le_toNat",
+        "Finite.of_fintype",
+        "FiniteDimensional.finiteDimensional_pi'",
+        "FiniteDimensional.finiteDimensional_self",
+        "LinearMap.finiteDimensional_range",
+        "LinearMap.rank._proof_1",
+        "LinearMap.rank_add_le",
+        "Matrix.mulVecLin_add",
+        "Module.Free.self",
+        "Module.Projective.of_free",
+        "Module.instFiniteDimensionalOfIsReflexive",
+        "Module.instIsReflexiveOfFiniteOfProjective",
+        "Module.rank_lt_aleph0",
+        "Real.instNontrivial",
+        "commRing_strongRankCondition",
+        "congrArg"
+      ]
+    },
+    "RK-008": {
+      "declaration": "FMMJEPA.Depth.chain_rank_budget",
+      "classification": "application of an existing theorem",
+      "accepted_claim_sha256": "46e2c7e5628e759f9190bff7df09a11996e6422efbd244d95b2bf1df03daadc5",
+      "module": "FMMJEPA.DepthExpressivity",
+      "statement_sha256": "56aeef966312619aaae62868fa2b9682807996de338147aaab6bc56ff10cacaf",
+      "statement": "∀ {n : ℕ} (xs : List (FMMJEPA.Depth.TokenMat n × FMMJEPA.Depth.TokenMat n)),\n  Matrix.rank (FMMJEPA.Depth.chain xs - FMMJEPA.Depth.localChain xs) ≤ (List.map (fun p => Matrix.rank p.1) xs).sum",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Depth.TokenMat",
+        "FMMJEPA.Depth.chain",
+        "FMMJEPA.Depth.localChain",
+        "FMMJEPA.Depth.rank_sum_bound"
+      ],
+      "direct_external_theorems": [
+        "Distrib.leftDistribClass",
+        "Distrib.rightDistribClass",
+        "Eq.symm",
+        "Eq.trans",
+        "LE.le.trans",
+        "Mathlib.Tactic.Abel.subst_into_addg",
+        "Mathlib.Tactic.Abel.subst_into_negg",
+        "Mathlib.Tactic.Abel.term_add_constg",
+        "Mathlib.Tactic.Abel.term_atomg",
+        "Mathlib.Tactic.Abel.term_neg",
+        "Matrix.rank_mul_le_left",
+        "Matrix.rank_mul_le_right",
+        "Matrix.rank_zero",
+        "Nat.add_le_add",
+        "Real.instNontrivial",
+        "add_mul",
+        "congr",
+        "congrArg",
+        "congrFun'",
+        "le_refl._simp_1",
+        "mul_add",
+        "mul_neg",
+        "neg_zero",
+        "of_eq_true",
+        "sub_eq_add_neg",
+        "sub_self",
+        "zero_add"
+      ]
+    },
+    "RK-009": {
+      "declaration": "FMMJEPA.Depth.unreachable_block_rank",
+      "classification": "conditional theorem",
+      "accepted_claim_sha256": "c9156bbaeeb32c0135329fce01d748f20ca64057829895cb74878bbb088d2509",
+      "module": "FMMJEPA.DepthExpressivity",
+      "statement_sha256": "ec98a05e3cc1d74eb086f17f004ee7afc68850262d84703ef2685a79f6f1e6d7",
+      "statement": "∀ {n s t : ℕ} (xs : List (FMMJEPA.Depth.TokenMat n × FMMJEPA.Depth.TokenMat n)) (rows : Fin s → Fin n)\n  (cols : Fin t → Fin n),\n  (∀ (i : Fin s) (j : Fin t), FMMJEPA.Depth.localChain xs (rows i) (cols j) = 0) →\n    (Matrix.submatrix (FMMJEPA.Depth.chain xs) rows cols).rank ≤ (List.map (fun p => Matrix.rank p.1) xs).sum",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Depth.TokenMat",
+        "FMMJEPA.Depth.chain",
+        "FMMJEPA.Depth.chain_rank_budget",
+        "FMMJEPA.Depth.localChain"
+      ],
+      "direct_external_theorems": [
+        "Cardinal.natCast_lt_aleph0._simp_1",
+        "Cardinal.toNat_le_toNat",
+        "Eq.le",
+        "Eq.symm",
+        "Eq.trans",
+        "Fintype.card_fin",
+        "LE.le.trans",
+        "LE.le.trans_lt",
+        "Matrix.cRank_le_card_width",
+        "Matrix.cRank_submatrix_le",
+        "Matrix.cRank_toNat_eq_rank",
+        "Matrix.ext",
+        "Real.instNontrivial",
+        "commRing_strongRankCondition",
+        "congrArg",
+        "congrFun'",
+        "eq_self",
+        "of_eq_true",
+        "sub_zero"
       ]
     },
     "SPACE-001": {

@@ -51,9 +51,20 @@ run_cmd do
       | .defnInfo v => expressionTree v.value | .opaqueInfo v => expressionTree v.value
       | _ => Json.null
     let pp ← liftTermElabM <| Meta.ppExpr c.type
+    -- Lean 4.28's IndPredBelow emits a theorem (without the auxiliary-recursor
+    -- tag) for recursive predicates. The source-declaration pass still requires
+    -- every explicitly authored theorem, regardless of this inventory flag.
+    let predicateRecursor := n == mkBRecOnName n.getPrefix &&
+      (env.checked.get.find? n.getPrefix).any (fun
+        | .inductInfo i => i.isRec && (env.checked.get.find? (mkBelowName n.getPrefix)).isSome
+        | _ => false)
+    -- Use Lean's own reserved-name test, which also checks the parent definition.
+    let compilerEquation := (declFromEqLikeName env n).any (fun (parent, suffix) =>
+      n == mkEqLikeNameFor env parent suffix)
     let row := Json.mkObj [
       ("name", n.toString), ("module", mod.toString), ("kind", kind), ("unsafe", toJson c.isUnsafe),
-      ("generated", toJson n.isInternalDetail), ("structure_helper", toJson (n.toString.endsWith ".inj" || n.toString.endsWith ".injEq" || n.toString.endsWith ".eta" || n.toString.endsWith ".ext" || n.toString.endsWith ".ext_iff" || n.toString.endsWith ".sizeOf_spec")),
+      ("generated", toJson (n.isInternalDetail || isAuxRecursor env n || predicateRecursor || compilerEquation)),
+      ("structure_helper", toJson (n.toString.endsWith ".inj" || n.toString.endsWith ".injEq" || n.toString.endsWith ".eta" || n.toString.endsWith ".ext" || n.toString.endsWith ".ext_iff" || n.toString.endsWith ".sizeOf_spec")),
       ("universe_parameters", toJson (c.levelParams.map Name.toString)),
       ("axioms", toJson (ax.map Name.toString)), ("type", expressionTree c.type), ("body", value),
       ("statement", toString pp), ("type_dependencies", toJson (deps c.type.getUsedConstants)),

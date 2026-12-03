@@ -1159,6 +1159,430 @@
       "statement_sha256": "46ee6312d43f4d772fbd0f74c5f1e215c27f8552dd1379c2180e74f186682df0"
     },
     {
+      "id": "GEO-009",
+      "declaration": "FMMJEPA.Spatial.translation_preimage_unique",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "A lattice shift maps at most one original grid point to a specified translated point.",
+      "assumptions": [
+        "One integer displacement acts on both coordinate pairs.",
+        "Both source points have the same valid target inside the rectangle."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.Moves",
+        "FMMJEPA.Spatial.translation_preimage_unique._proof_1_1",
+        "FMMJEPA.Spatial.translation_preimage_unique._proof_1_2"
+      ],
+      "axiom_dependencies": [
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Valid shifted token IDs have a unique original position.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "Different displacements can send distinct sources to a common target. No target is asserted for a clipped source.",
+      "empirical_implications": "Check unique reverse lookup when translating visible token IDs.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "9c742486cc7c4593a3d85a653960e722b96a12bae915294254c2011175eaf876"
+    },
+    {
+      "id": "GEO-010",
+      "declaration": "FMMJEPA.Spatial.translated_mem_iff",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "If a grid point has an in-bounds translate, its translated point is visible exactly when the original point is visible.",
+      "assumptions": [
+        "The source and target coordinates satisfy the same integer shift.",
+        "The translated mask is the clipped image of the original visible set."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.Moves",
+        "FMMJEPA.Spatial.translated",
+        "FMMJEPA.Spatial.translated_mem_iff._simp_1_2",
+        "FMMJEPA.Spatial.translated_mem_iff._simp_1_3",
+        "FMMJEPA.Spatial.translation_preimage_unique"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "A translated mask can be queried by translating the physical token position.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "The equivalence needs an existing in-bounds target. It makes no claim that every visible point survives.",
+      "empirical_implications": "Check mask membership at matched in-bounds coordinates.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "5c15c659639c49274c5e0be265c938bd0f72343ee342ff470966f98edb59b258"
+    },
+    {
+      "id": "GEO-011",
+      "declaration": "FMMJEPA.Spatial.translation_neighbors",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "Translating two in-bounds endpoints and their visible mask preserves membership in the radius-r neighborhood in both directions.",
+      "assumptions": [
+        "Both translated endpoints lie in the same finite rectangle.",
+        "The complete visible mask is translated and clipped, and both graphs use the same Chebyshev radius."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.Moves",
+        "FMMJEPA.Spatial.translated",
+        "FMMJEPA.Spatial.translated_mem_iff",
+        "FMMJEPA.Spatial.translation_neighbors._proof_1_1",
+        "FMMJEPA.Spatial.translation_neighbors._proof_1_2",
+        "FMMJEPA.neighbor_iff",
+        "FMMJEPA.neighbors",
+        "FMMJEPA.offset",
+        "FMMJEPA.window"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "An edge between surviving endpoints agrees before and after the shift.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "Other neighbors may be clipped, changing the attention denominator at a surviving query. Absolute position features can change even on an edge that survives.",
+      "empirical_implications": "Test adjacency on matched token IDs separately from the numerical attention weights.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "54003ec30f37b42fe6016da6e9907ddcaad28cf02c16bd64e5c1f04fc3b9b2d7"
+    },
+    {
+      "id": "GEO-012",
+      "declaration": "FMMJEPA.Spatial.translation_graph_iso",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "When every visible point has an in-bounds translate, the shift induces a bijection of visible points that preserves and reflects all local edges.",
+      "assumptions": [
+        "The shift and radius are fixed.",
+        "Every original visible point has an image in the finite grid."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.Moves",
+        "FMMJEPA.Spatial.translated",
+        "FMMJEPA.Spatial.translated_mem_iff",
+        "FMMJEPA.Spatial.translation_graph_iso._simp_1_2",
+        "FMMJEPA.Spatial.translation_graph_iso._simp_1_3",
+        "FMMJEPA.Spatial.translation_neighbors",
+        "FMMJEPA.Spatial.translation_preimage_unique",
+        "FMMJEPA.neighbors"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "The local adjacency graphs are isomorphic for a shifted mask that fits.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "A one-by-two visible row shifted right loses a vertex. The graph statement does not assert numerical translation equivariance of the full encoder.",
+      "empirical_implications": "Use translated masks wholly within the grid to test edge preservation without clipping.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "209ff9d0ca80687cc21fbdda3bac0c016d7bd69775773909d764544111fd9cfc"
+    },
+    {
+      "id": "GEO-013",
+      "declaration": "FMMJEPA.Spatial.boundary_loses_edge",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "In the fully visible one-by-two grid at radius one, a right shift preserves the left point but takes its original right neighbor outside the rectangle.",
+      "assumptions": [
+        "Rows and columns are zero-based, with no wraparound or padding tokens.",
+        "The whole two-cell row is visible before a unit right shift."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.Moves",
+        "FMMJEPA.Spatial.boundary_loses_edge._proof_1_1",
+        "FMMJEPA.neighbors"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "A boundary change can remove a term from the local softmax denominator.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "Periodic boundaries would invalidate this witness. Equal scores and distinct values can change the surviving query output after clipping.",
+      "empirical_implications": "Inspect neighbor counts and local outputs next to image borders.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "6a58f875d21240905b499f7172e15510fd76ae52043e042ecc2213e259a87d54"
+    },
+    {
+      "id": "GEO-014",
+      "declaration": "FMMJEPA.Spatial.local_step_distance",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "The Chebyshev distance between the endpoints of any valid radius-r local edge is at most r.",
+      "assumptions": [
+        "Both endpoints lie on the finite integer grid.",
+        "An edge requires both endpoints visible and its signed offset inside the radius-r square."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.distance",
+        "FMMJEPA.Spatial.local_step_distance._simp_1_1",
+        "FMMJEPA.Spatial.local_step_distance._simp_1_2",
+        "FMMJEPA.neighbor_iff",
+        "FMMJEPA.neighbors",
+        "FMMJEPA.offset",
+        "FMMJEPA.window"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Uses physical patch coordinates even if the visible tokens are densely packed in memory.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "Using packed sequence indices as physical distances would not establish this bound.",
+      "empirical_implications": "Check selected local neighbors against original-grid coordinates.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "8c874e7328f641bcc785ff37f9ea534f8c7c36e401af52bcba2a7f6737b2a179"
+    },
+    {
+      "id": "GEO-015",
+      "declaration": "FMMJEPA.Spatial.distance_triangle",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "Chebyshev distance on the finite patch grid satisfies the triangle inequality.",
+      "assumptions": [
+        "Distance is the maximum absolute difference in either physical coordinate.",
+        "All three points lie in the same rectangular grid."
+      ],
+      "classification": "established literature result",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.distance",
+        "FMMJEPA.offset"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "The one-layer radius can be accumulated along a path.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "Squared Euclidean distance can violate the triangle inequality. This statement concerns the specified Chebyshev distance.",
+      "empirical_implications": "Supports a multi-layer receptive-field test in physical patch units.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "de27eb241f1cf2682ffb87f8095c2fd33463413337bba4632b9a8c046fac3c2b"
+    },
+    {
+      "id": "GEO-016",
+      "declaration": "FMMJEPA.Spatial.local_hop_distance",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "A walk of exactly k valid radius-r local hops has endpoints at Chebyshev distance at most k times r.",
+      "assumptions": [
+        "The walk follows the same mask and radius at every step.",
+        "A zero-step walk starts at a visible point."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.LocalPath",
+        "FMMJEPA.Spatial.LocalPath.rec",
+        "FMMJEPA.Spatial.distance",
+        "FMMJEPA.Spatial.distance_triangle",
+        "FMMJEPA.Spatial.local_step_distance",
+        "FMMJEPA.neighbors",
+        "FMMJEPA.offset"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Bounds the spatial support of dependencies propagated only through local edges.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "The distance bound is necessary; it need not give a path across a hole. Positive global mixing can connect distant visible tokens in one block.",
+      "empirical_implications": "Inject a local-only signal and verify its influence stays inside the depth-dependent radius.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "c35f94adf15929dadd822358dc1dda411a1fde298c385cd9aa5e5ce26cde3343"
+    },
+    {
+      "id": "GEO-017",
+      "declaration": "FMMJEPA.Spatial.closed_under_local_paths",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "Every local walk starting in a one-step-closed set ends in that set, at any finite depth.",
+      "assumptions": [
+        "The local neighbor relation is fixed along the walk.",
+        "Every local neighbor of a point in the specified set is in that set."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.LocalPath",
+        "FMMJEPA.Spatial.LocalPath.rec",
+        "FMMJEPA.neighbors"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Isolated visible components stay isolated across purely local layers.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "Changing the mask or adding a global edge can join distinct components.",
+      "empirical_implications": "Check isolation by intervening on one connected component of a local-only fixture.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "9b6a5cb259ba0c6b40821865cae5eebd7d487e719b0495e2a1f546ab425680ed"
+    },
+    {
+      "id": "GEO-018",
+      "declaration": "FMMJEPA.Spatial.masked_gap_all_depths",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "On a one-by-three row with only its endpoints visible, no finite radius-one local walk joins those endpoints.",
+      "assumptions": [
+        "Only the first and last of the three physical cells are visible.",
+        "The fixed local radius is one and no global edges are available."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.LocalPath",
+        "FMMJEPA.Spatial.closed_under_local_paths",
+        "FMMJEPA.Spatial.masked_gap_all_depths._simp_1_1",
+        "FMMJEPA.Spatial.masked_gap_all_depths._simp_1_2",
+        "FMMJEPA.neighbor_iff",
+        "FMMJEPA.neighbors",
+        "FMMJEPA.offset",
+        "FMMJEPA.window"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Demonstrates the permanent effect of a missing middle cell on the local branch.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "Increasing the radius to two or revealing the middle cell reconnects the endpoints. This witness imposes no isolation on the hybrid encoder.",
+      "empirical_implications": "Check a masked-gap fixture with the local branch alone and after re-enabling the global branch.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "fc221d0639f2182ac391bc2ca591096308dfa4590e75320d8e10267c344d6579"
+    },
+    {
       "id": "GRAD-001",
       "declaration": "FMMJEPA.Gradients.local_score_derivative",
       "formal_module": "FMMJEPA.Gradients",
@@ -1605,6 +2029,123 @@
       "empirical_implications": "Test off-neighborhood singular values or rowwise approximation error on fixed single-head matrices.",
       "verification_status": "kernel_checked_independently_reviewed",
       "statement_sha256": "50e311cc919ee78cf333a52bd5924e80657f8370fc977700f884f0f6f6bfc2f9"
+    },
+    {
+      "id": "RK-007",
+      "declaration": "FMMJEPA.Depth.rank_sum_bound",
+      "formal_module": "FMMJEPA.DepthExpressivity",
+      "informal_statement": "For any two finite real square token matrices, the rank of their sum is at most the sum of their ranks.",
+      "assumptions": [
+        "Both matrices have the same finite token index set and real entries."
+      ],
+      "classification": "established literature result",
+      "sources": [
+        "research/mathematics/expressivity.tex",
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/LinearAlgebra",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Depth.TokenMat"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "The rank cost of adding a global correction to a local propagation term is subadditive.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher /root",
+      "scientific_reviewer": "independent Lean formalisation reviewer B",
+      "counterexample_review": "For a nonzero matrix A and B=-A the left side vanishes although the right side is positive. Equality is not universal.",
+      "empirical_implications": "Bound the rank of summed realised operators; numerical rank requires an explicit threshold.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "d06c601b1dff9019f73b0a33b2ecbefcc6b77c14bb67805811d165e8aa044e7b"
+    },
+    {
+      "id": "RK-008",
+      "declaration": "FMMJEPA.Depth.chain_rank_budget",
+      "formal_module": "FMMJEPA.DepthExpressivity",
+      "informal_statement": "For a finite sequence of fixed scalar mixing layers, the rank of the full product minus the all-local product is at most the sum of the realised global matrix ranks.",
+      "assumptions": [
+        "Each layer is a pair of finite real square matrices acting on the same token axis.",
+        "The full layer matrix is the sum of its weighted global and local matrices. The all-local comparison uses the same fixed local matrices and the same multiplication order."
+      ],
+      "classification": "application of an existing theorem",
+      "sources": [
+        "research/mathematics/expressivity.tex",
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/LinearAlgebra",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Depth.TokenMat",
+        "FMMJEPA.Depth.chain",
+        "FMMJEPA.Depth.localChain",
+        "FMMJEPA.Depth.rank_sum_bound"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Constrains the realised single-head token-mixing correction across layers at fixed coefficients.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher /root",
+      "scientific_reviewer": "independent Lean formalisation reviewer B",
+      "counterexample_review": "With all global matrices zero the difference vanishes. Two local identity matrices and two global projectors onto distinct coordinates attain rank two with rank-one global terms. The all-local product can itself have full rank. Rerunning the nonlinear network with the global branch disabled can change later coefficients.",
+      "empirical_implications": "Extract realised matrices in an individual fixed-coefficient head, compute the product difference and compare with the layerwise rank sum.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "56aeef966312619aaae62868fa2b9682807996de338147aaab6bc56ff10cacaf"
+    },
+    {
+      "id": "RK-009",
+      "declaration": "FMMJEPA.Depth.unreachable_block_rank",
+      "formal_module": "FMMJEPA.DepthExpressivity",
+      "informal_statement": "On any rectangular selection where the all-local product vanishes entrywise, the full product restricted to that selection has rank at most the summed realised global ranks.",
+      "assumptions": [
+        "The same fixed finite-layer product assumptions apply.",
+        "Selected row and column index maps may have different cardinalities or repeated indices.",
+        "The all-local product vanishes at every selected row-column pair."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/mathematics/expressivity.tex",
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/LinearAlgebra",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Depth.TokenMat",
+        "FMMJEPA.Depth.chain",
+        "FMMJEPA.Depth.chain_rank_budget",
+        "FMMJEPA.Depth.localChain"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Restricts scalar transfer between sets of tokens having zero all-local transfer.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher /root",
+      "scientific_reviewer": "independent Lean formalisation reviewer B",
+      "counterexample_review": "With only the identity local layer and zero global contribution, a diagonal one-by-one selection has rank one, showing why the zero-block hypothesis is required. Repetition and empty selections cannot increase rank. Algebraic cancellation also can give a zero block without graph disconnection.",
+      "empirical_implications": "Select rows and columns with verified zero local transfer, then compare their realised transfer rank with the global rank budget.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "ec98a05e3cc1d74eb086f17f004ee7afc68850262d84703ef2685a79f6f1e6d7"
     },
     {
       "id": "SPACE-001",
