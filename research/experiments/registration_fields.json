@@ -53,5 +53,6 @@
   "power_notebook_sha256": null,
   "development_run_id": null,
   "development_protocol_sha256": null,
-  "development_decision_sha256": null
+  "development_decision_sha256": null,
+  "fixed_confirmation": false
 }

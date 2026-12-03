@@ -38,6 +38,12 @@ The full job verifies the first two updates across uninterrupted and restored tr
 
 The attempt ledger commits each synchronized update's charge before the model checkpoint is published. Each timed checkpoint records the corresponding attempt ID. On resume, the runner compares the number, step range and last ID of completed charges with the restored model. An interruption between the two commits produces a durable `budget_ineligible` receipt and stops further training on that arm. An interruption after both commits resumes at the saved boundary. The CPU acceptance injects both interruptions, verifies the observed outcomes and reopens the receipts to check that charges and checkpoints stay fixed.
 
+## Fixed RESISC45 held-out comparison
+
+The approved [RESISC45 study](../protocols/resisc45_first.md) uses three fixed matched seeds with both budgets. The dedicated authorization and registration both set `fixed_confirmation: true`, with no pilot seeds or pilot decision. The trainer binds the exact registration to the sealed test-key identity. The other registered studies use the pilot-selected workflow above.
+
+The [RESISC45 launcher](04_run_resisc45_fixed.ipynb) reads the persistent launch receipt through `FMM_RESISC_LAUNCH`. Run with `FMM_RESISC_MODE=preflight`, inspect `preflight.json` beside the receipt, then run with `FMM_RESISC_MODE=run` after a pass. Use the same receipt and deadline when resuming. The launcher rotates all three arms across the assigned GPUs, locks all 18 blind prediction endpoints, scores the single held-out family and runs the paired analysis. The status receipt and per-worker logs are beside the launch record.
+
 ## Reservation and billing limits
 
 `time_seconds` fixes the scientific active-time allowance. `approved_active_gpu_seconds_per_arm` is checked before each training attempt, so the final attempt can cross it. Preflight trains separate short trials, and loading, checkpoint writes, feature extraction, CPU probe fitting, idle intervals and recovery may all occupy a rented VM. Worker wall-time receipts describe individual jobs. Rental exposure starts and ends at the provider's recorded allocation boundaries.

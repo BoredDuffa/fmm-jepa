@@ -12,6 +12,19 @@
       "concurrent_gpus": 1,
       "first_stage_seconds": 3600,
       "extended_stage_seconds": 10800
+    },
+    "RESISC-FIXED": {
+      "run_id": "resisc45-fixed-20261203-r1",
+      "authorised_active_gpu_seconds": 518400,
+      "authorised_elapsed_seconds": 172800,
+      "physical_gpu_ids": [
+        1,
+        2,
+        3
+      ],
+      "concurrent_gpus": 3,
+      "stage": "fixed_heldout",
+      "protocol_sha256": "e0baf1f68ed5b348da43cc7df5cec824610f734cd834d620805dc140d8c8edfd"
     }
   },
   "experiments": [
@@ -170,7 +183,7 @@
       "matching": "development pilots with disjoint seed set, dev labels only",
       "allocation": null,
       "evidence": null,
-      "latest_status": "engineering_fixture_passed_pilot_pending_prior_phase_and_allocation",
+      "latest_status": "superseded_by_owner_approved_fixed_heldout_study",
       "engineering_receipt": "research/reports/cross_dataset_acceptance.json"
     },
     {
@@ -184,8 +197,13 @@
         "vit_wide"
       ],
       "matching": "same successful update count; same image, augmentation and mask schedule",
-      "allocation": null,
-      "evidence": null
+      "allocation": {
+        "group": "RESISC-FIXED"
+      },
+      "evidence": null,
+      "latest_status": "registered_family_training_and_probe_in_progress",
+      "protocol_scope": "research/protocols/resisc45_first.md",
+      "preflight_receipt": "research/reports/resisc45_fixed_preflight.json"
     },
     {
       "id": "RESISC-TIME",
@@ -198,8 +216,20 @@
         "vit_wide"
       ],
       "matching": "same active training time, comparable hardware; count actual exposure",
-      "allocation": null,
-      "evidence": null
+      "allocation": {
+        "group": "RESISC-FIXED"
+      },
+      "evidence": null,
+      "latest_status": "registered_family_training_and_probe_in_progress",
+      "protocol_scope": "research/protocols/resisc45_first.md",
+      "preflight_receipt": "research/reports/resisc45_fixed_preflight.json"
     }
-  ]
+  ],
+  "transfer_sequence": {
+    "decision_date": "2026-12-03",
+    "first_dataset": "RESISC45",
+    "replacement_dataset": null,
+    "select_replacement_after": "resisc45-fixed-20261203-r1",
+    "archived_initial_dataset": "ImageNet-100"
+  }
 }

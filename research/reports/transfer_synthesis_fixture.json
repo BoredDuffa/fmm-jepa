@@ -8,7 +8,7 @@
   },
   "notebook_sha256": "1f6ec02634c3317da62d18ef94feb5ba6f61dcd463ed0a994f8f3947e0682b14",
   "overlap_interval_suppressed": true,
-  "paired_notebook_sha256": "3f2b5944bea0e169454955ee2b2cc6caba13dd8fdc6cbc0e47dad56a933f7121",
+  "paired_notebook_sha256": "21153a8ae0b338c1b89a77021b4ee0123baf555606e280b970dd0908c8e77c37",
   "real_studies_scored": 0,
   "schema": "transfer-synthesis-fixture/v1",
   "single_dataset_status": "UNRESOLVED",

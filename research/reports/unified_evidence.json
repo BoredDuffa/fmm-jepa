@@ -2,13 +2,20 @@
   "schema": "fmm-jepa/unified-evidence-v1",
   "architecture": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
   "scientific_transfer_confirmations": 0,
+  "transfer_execution_order": {
+    "decision_date": "2026-12-03",
+    "first_dataset": "RESISC45",
+    "replacement_dataset": null,
+    "select_replacement_after": "resisc45-fixed-20261203-r1",
+    "archived_initial_dataset": "ImageNet-100"
+  },
   "architecture_manifest": {
     "path": "research/registry/architecture.json",
     "sha256": "4042da5873368efdcf101a4835dcd183c19e9684d4907d47cdda03e09427e0ca"
   },
   "experiment_registry": {
     "path": "research/registry/experiments.json",
-    "sha256": "5882b2979c6d2f6da98663d180a11bd43de87aecb1a5104673710aaa092bb08c"
+    "sha256": "73f85f659b75a1574f109e893a55055ce772b756fea6b9119552ce252b711ce2"
   },
   "scored_benchmarks": [
     {
@@ -237,12 +244,12 @@
       "dataset": "ImageNet-100",
       "evidence_class": "unresolved",
       "scored_confirmation": null,
-      "pipeline_status": "pixel_access_deferred_by_project_owner",
-      "study_ids": [
-        "IN100-PILOT",
-        "IN100-UPDATE",
-        "IN100-TIME"
-      ],
+      "pipeline_status_by_registration": {
+        "IN100-PILOT": "pixel_access_deferred_by_project_owner",
+        "IN100-UPDATE": "design_pending_registration",
+        "IN100-TIME": "design_pending_registration"
+      },
+      "allocations": {},
       "pixel_membership_audited": false,
       "proposed_membership": {
         "dev": 12662,
@@ -259,12 +266,19 @@
       "dataset": "RESISC45",
       "evidence_class": "unresolved",
       "scored_confirmation": null,
-      "pipeline_status": "engineering_fixture_passed_pilot_pending_prior_phase_and_allocation",
-      "study_ids": [
-        "RESISC-PILOT",
-        "RESISC-UPDATE",
-        "RESISC-TIME"
-      ],
+      "pipeline_status_by_registration": {
+        "RESISC-PILOT": "superseded_by_owner_approved_fixed_heldout_study",
+        "RESISC-UPDATE": "registered_family_training_and_probe_in_progress",
+        "RESISC-TIME": "registered_family_training_and_probe_in_progress"
+      },
+      "allocations": {
+        "RESISC-UPDATE": {
+          "group": "RESISC-FIXED"
+        },
+        "RESISC-TIME": {
+          "group": "RESISC-FIXED"
+        }
+      },
       "pixel_membership_audited": true,
       "proposed_membership": {
         "dev": 6300,
@@ -284,11 +298,11 @@
   },
   "transfer_analysis": {
     "path": "research/reports/transfer_synthesis.json",
-    "sha256": "eadc53fec769110f56c53519434288f9ecde53a924402d3322e4bb676e9422a8"
+    "sha256": "b3d8e63314e27ce9182017e069792109a1f4aa61703d3c9db60745a3313e8be9"
   },
   "transfer_analysis_fixture": {
     "path": "research/reports/transfer_synthesis_fixture.json",
-    "sha256": "0f3835194444a4f2d0aafcb8fcc655853f21d7d5c7e6aeced8f9639b1a353eb8"
+    "sha256": "772d6b78dfb02a6a18339a4b72367f5cbb87c38fa12a3225680065c93d996a42"
   },
   "proof_and_numerical_evidence": {
     "theorems": {
@@ -360,9 +374,9 @@
       },
       {
         "id": "RESISC-CPU-ACCEPTANCE",
-        "scope": "End-to-end train/dev CPU exercise of all three arms and both budget regimes on a bounded RESISC45 fixture, plus isolated authorization, pilot decision and cached scoring checks.",
+        "scope": "End-to-end train/dev CPU exercise of all three arms and both budget regimes on a bounded RESISC45 fixture, plus 52 checks covering pilot-based and fixed holdout registration, scoring and authorization.",
         "path": "research/reports/cross_dataset_acceptance.json",
-        "sha256": "c845dac78c3172f792531dc2ef9b48ed17775d21fbbdec4a719b91683d1e4e66"
+        "sha256": "1bc31cd5902dfe3d67c483472cba987e410fce010b809511a8802de86a9459c3"
       },
       {
         "id": "PAIRED-PLANNING-CPU",
@@ -374,7 +388,7 @@
         "id": "PAIRED-CONFIRMATION-CPU",
         "scope": "Synthetic 18-endpoint audit of two primary paired intervals, descriptive contrasts, leave-one-pair-out sensitivity and checks that reject incomplete or altered families.",
         "path": "research/reports/paired_confirmation_fixture.json",
-        "sha256": "cdfcd153199e9c26c1a4694c64de572a36d0385ba63bee4cc278148d9b5f72a2"
+        "sha256": "fa5c83937487a227bf39738eb9e214260aedfd5b6738647de2d7757491979aa4"
       },
       {
         "id": "PUBLIC-A100-DEMOS",
@@ -405,6 +419,12 @@
         "scope": "Deterministic CPU reconstruction of the mask samples and reconciliation with all stored per-arm geometries.",
         "path": "research/verification/phase2_mask_pairing.json",
         "sha256": "13f685b7622621ab587424893b90b31811bb74cf72b5282f1387ecf32cf74060"
+      },
+      {
+        "id": "RESISC-FIXED-CUDA-PREFLIGHT",
+        "scope": "Concurrent A100 production-shape checkpoint/resume and timed-boundary rehearsal for all three models on the audited RESISC45 training view. No held-out scores.",
+        "path": "research/reports/resisc45_fixed_preflight.json",
+        "sha256": "690490c07d442b1e8e500e52bfcdb4f1028e3cc394f19b5af656e49cc2dfd35b"
       }
     ]
   }

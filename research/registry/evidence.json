@@ -84,9 +84,9 @@
     {
       "id": "RESISC-CPU-ACCEPTANCE",
       "classification": "numerically validated",
-      "scope": "End-to-end train/dev CPU exercise of all three arms and both budget regimes on a bounded RESISC45 fixture, plus isolated authorization, pilot decision and cached scoring checks.",
+      "scope": "End-to-end train/dev CPU exercise of all three arms and both budget regimes on a bounded RESISC45 fixture, plus 52 checks covering pilot-based and fixed holdout registration, scoring and authorization.",
       "path": "research/reports/cross_dataset_acceptance.json",
-      "sha256": "c845dac78c3172f792531dc2ef9b48ed17775d21fbbdec4a719b91683d1e4e66",
+      "sha256": "1bc31cd5902dfe3d67c483472cba987e410fce010b809511a8802de86a9459c3",
       "experiment": null
     },
     {
@@ -102,7 +102,7 @@
       "classification": "numerically validated",
       "scope": "Synthetic 18-endpoint audit of two primary paired intervals, descriptive contrasts, leave-one-pair-out sensitivity and checks that reject incomplete or altered families.",
       "path": "research/reports/paired_confirmation_fixture.json",
-      "sha256": "cdfcd153199e9c26c1a4694c64de572a36d0385ba63bee4cc278148d9b5f72a2",
+      "sha256": "fa5c83937487a227bf39738eb9e214260aedfd5b6738647de2d7757491979aa4",
       "experiment": null
     },
     {
@@ -152,6 +152,14 @@
       "path": "research/verification/phase2_mask_pairing.json",
       "sha256": "13f685b7622621ab587424893b90b31811bb74cf72b5282f1387ecf32cf74060",
       "experiment": "P2-EXTEND"
+    },
+    {
+      "id": "RESISC-FIXED-CUDA-PREFLIGHT",
+      "classification": "numerically validated",
+      "scope": "Concurrent A100 production-shape checkpoint/resume and timed-boundary rehearsal for all three models on the audited RESISC45 training view. No held-out scores.",
+      "path": "research/reports/resisc45_fixed_preflight.json",
+      "sha256": "690490c07d442b1e8e500e52bfcdb4f1028e3cc394f19b5af656e49cc2dfd35b",
+      "experiment": "RESISC-UPDATE"
     }
   ]
 }

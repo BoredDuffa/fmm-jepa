@@ -55,3 +55,9 @@ The authorized VM completed the train/probe/score CPU fixture for six RESISC45 e
 ## Interim synthesis
 
 The Phase 6 evidence index links 96 historical Food101 endpoints, 5,760 blockwise training records, 162 synthetic timing blocks, 2,187 measured stages and the 72 registered statements to their original artifacts. The interim report reconciles the accuracy and timing findings and documents the differences in model revision, workload and evidence strength. Both transfer studies remain unscored. [Evidence index](reports/unified_evidence.json) · [Interim report](reports/interim_synthesis.md)
+
+## RESISC45 held-out comparison launched
+
+The owner moved RESISC45 first and approved a direct fixed-size comparison with standard and wide ViT. Three matched seeds run both 8,000 successful updates and a separate six-hour active-time condition. All fit and probe training uses the audited 18,892-image training view. The 6,300 test labels are sealed until the 18 blind endpoint receipts lock. The 48-hour envelope includes at most 144 A100-hours on GPUs 1–3.
+
+The production-shape A100 preflight verified exact resumed state for all three models and measured the per-step timed checkpoint overhead. It projected approximately 39.5 elapsed hours for training, probes and scoring. This is a feasibility estimate at launch, not an observed campaign duration. [Registration scope](protocols/resisc45_first.md) · [A100 preflight](reports/resisc45_fixed_preflight.json)

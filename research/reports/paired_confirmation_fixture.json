@@ -1,5 +1,5 @@
 {
-  "analysis_sha256": "3f2b5944bea0e169454955ee2b2cc6caba13dd8fdc6cbc0e47dad56a933f7121",
+  "analysis_sha256": "21153a8ae0b338c1b89a77021b4ee0123baf555606e280b970dd0908c8e77c37",
   "constant_zero_and_positive_differences_checked": true,
   "contrasts": 4,
   "exact_rerun_verified": true,
@@ -26,6 +26,6 @@
   "reference_t_df2_and_margin_checked": true,
   "schema": "paired-confirmation-engineering/v1",
   "scipy": "1.15.3",
-  "scorer_sha256": "5617e5692f5db1298285c46125abc787124554314ed2db55d6f2c654d5afedc4",
+  "scorer_sha256": "7338e5f324d983e1a5e5fa26e9979e2af8028a0fd34d5150b38690893eb6d735",
   "status": "PASS"
 }

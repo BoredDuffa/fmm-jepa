@@ -7,8 +7,8 @@
       "IN100-UPDATE": "design_pending_registration"
     },
     "resisc45": {
-      "RESISC-TIME": "design_pending_registration",
-      "RESISC-UPDATE": "design_pending_registration"
+      "RESISC-TIME": "registered_family_training_and_probe_in_progress",
+      "RESISC-UPDATE": "registered_family_training_and_probe_in_progress"
     }
   },
   "datasets": {},
@@ -45,14 +45,14 @@
   ],
   "manifest_sha256": null,
   "notebook_sha256": "1f6ec02634c3317da62d18ef94feb5ba6f61dcd463ed0a994f8f3947e0682b14",
-  "paired_notebook_sha256": "3f2b5944bea0e169454955ee2b2cc6caba13dd8fdc6cbc0e47dad56a933f7121",
+  "paired_notebook_sha256": "21153a8ae0b338c1b89a77021b4ee0123baf555606e280b970dd0908c8e77c37",
   "real_coverage": {
     "required_datasets": 2,
     "scored_datasets": 0
   },
-  "registry_sha256": "5882b2979c6d2f6da98663d180a11bd43de87aecb1a5104673710aaa092bb08c",
+  "registry_sha256": "73f85f659b75a1574f109e893a55055ce772b756fea6b9119552ce252b711ce2",
   "schema": "transfer-synthesis/v1",
-  "scorer_sha256": "5617e5692f5db1298285c46125abc787124554314ed2db55d6f2c654d5afedc4",
+  "scorer_sha256": "7338e5f324d983e1a5e5fa26e9979e2af8028a0fd34d5150b38690893eb6d735",
   "seed_effects": [],
   "status": "UNRESOLVED"
 }
