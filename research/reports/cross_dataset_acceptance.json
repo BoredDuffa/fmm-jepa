@@ -1,0 +1,537 @@
+{
+  "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+  "confirmation_studies_started": 0,
+  "device": "cpu",
+  "family": {
+    "altered_prediction_digest_rejected": true,
+    "development_endpoints": 6,
+    "family_sha256": "d1ec4c9f60191ef34cfa33e1495badc1c54349838105f763b048d9e8019ff2f1",
+    "incomplete_family_rejected": true,
+    "rows_per_endpoint": 10,
+    "status": "PASS",
+    "test_labels_opened": false
+  },
+  "heldout_labels_opened": false,
+  "memberships": {
+    "dev": "07829b8a77639b804c3a0f22fe134c29b7ff4b3ce95d3e31eee2b83ccb9d2148",
+    "train": "48d3560188a289716e7c5b9eae70619975b827b79e1c567f54de2926392f44b3"
+  },
+  "probe": {
+    "acceptance_only": true,
+    "arms": [
+      {
+        "arm": "vit",
+        "design": "updates",
+        "development_metrics": {
+          "accuracy_unit": "percent",
+          "knn20_percent": 10.0,
+          "n": 10,
+          "per_class_counts": [
+            {
+              "class": 0,
+              "knn20": 1,
+              "n": 2,
+              "top1": 1,
+              "top5": 2
+            },
+            {
+              "class": 1,
+              "knn20": 0,
+              "n": 2,
+              "top1": 0,
+              "top5": 2
+            },
+            {
+              "class": 2,
+              "knn20": 0,
+              "n": 2,
+              "top1": 1,
+              "top5": 2
+            },
+            {
+              "class": 3,
+              "knn20": 0,
+              "n": 2,
+              "top1": 1,
+              "top5": 2
+            },
+            {
+              "class": 4,
+              "knn20": 0,
+              "n": 2,
+              "top1": 2,
+              "top5": 2
+            }
+          ],
+          "top1_percent": 50.0,
+          "top5_percent": 100.0
+        },
+        "endpoint_worker_wall_seconds": 3.2935564639628865,
+        "linear_probe": {
+          "converged": true,
+          "gradient": 6.669895805573549e-07,
+          "objective": 0.003732330534179763,
+          "steps": 121
+        },
+        "predictions_sha256": "e1264cd8a64835798433c188b4b549efa396510a79cd2dfe58ee3ff3c04386eb",
+        "probe_resume_verified_sha256": null,
+        "query_rows": 10
+      },
+      {
+        "arm": "vit_wide",
+        "design": "updates",
+        "development_metrics": {
+          "accuracy_unit": "percent",
+          "knn20_percent": 10.0,
+          "n": 10,
+          "per_class_counts": [
+            {
+              "class": 0,
+              "knn20": 1,
+              "n": 2,
+              "top1": 1,
+              "top5": 2
+            },
+            {
+              "class": 1,
+              "knn20": 0,
+              "n": 2,
+              "top1": 0,
+              "top5": 2
+            },
+            {
+              "class": 2,
+              "knn20": 0,
+              "n": 2,
+              "top1": 1,
+              "top5": 2
+            },
+            {
+              "class": 3,
+              "knn20": 0,
+              "n": 2,
+              "top1": 1,
+              "top5": 2
+            },
+            {
+              "class": 4,
+              "knn20": 0,
+              "n": 2,
+              "top1": 2,
+              "top5": 2
+            }
+          ],
+          "top1_percent": 50.0,
+          "top5_percent": 100.0
+        },
+        "endpoint_worker_wall_seconds": 2.1798336899955757,
+        "linear_probe": {
+          "converged": true,
+          "gradient": 3.4738507953221794e-07,
+          "objective": 0.003958122832431897,
+          "steps": 117
+        },
+        "predictions_sha256": "e068b56997690f99363d62ec20d8d165652029837e7f5d4647ca8f78b0cbf889",
+        "probe_resume_verified_sha256": null,
+        "query_rows": 10
+      },
+      {
+        "arm": "kernel",
+        "design": "updates",
+        "development_metrics": {
+          "accuracy_unit": "percent",
+          "knn20_percent": 10.0,
+          "n": 10,
+          "per_class_counts": [
+            {
+              "class": 0,
+              "knn20": 1,
+              "n": 2,
+              "top1": 1,
+              "top5": 2
+            },
+            {
+              "class": 1,
+              "knn20": 0,
+              "n": 2,
+              "top1": 0,
+              "top5": 2
+            },
+            {
+              "class": 2,
+              "knn20": 0,
+              "n": 2,
+              "top1": 2,
+              "top5": 2
+            },
+            {
+              "class": 3,
+              "knn20": 0,
+              "n": 2,
+              "top1": 1,
+              "top5": 2
+            },
+            {
+              "class": 4,
+              "knn20": 0,
+              "n": 2,
+              "top1": 2,
+              "top5": 2
+            }
+          ],
+          "top1_percent": 60.0,
+          "top5_percent": 100.0
+        },
+        "endpoint_worker_wall_seconds": 3.661010324023664,
+        "linear_probe": {
+          "converged": true,
+          "gradient": 1.8730908114708992e-07,
+          "objective": 0.003636703564042539,
+          "steps": 112
+        },
+        "predictions_sha256": "be62eac1d501ab9e25cb4cda420fd43af04d99e41cf736b7631ea8897145fa37",
+        "probe_resume_verified_sha256": "d6e6f5a55a55d714619d5a478b3f0be547dec24a6c3029b0ba536d346747fd2f",
+        "query_rows": 10
+      },
+      {
+        "arm": "vit",
+        "design": "time",
+        "development_metrics": {
+          "accuracy_unit": "percent",
+          "knn20_percent": 10.0,
+          "n": 10,
+          "per_class_counts": [
+            {
+              "class": 0,
+              "knn20": 1,
+              "n": 2,
+              "top1": 1,
+              "top5": 2
+            },
+            {
+              "class": 1,
+              "knn20": 0,
+              "n": 2,
+              "top1": 0,
+              "top5": 2
+            },
+            {
+              "class": 2,
+              "knn20": 0,
+              "n": 2,
+              "top1": 1,
+              "top5": 2
+            },
+            {
+              "class": 3,
+              "knn20": 0,
+              "n": 2,
+              "top1": 1,
+              "top5": 2
+            },
+            {
+              "class": 4,
+              "knn20": 0,
+              "n": 2,
+              "top1": 1,
+              "top5": 2
+            }
+          ],
+          "top1_percent": 40.0,
+          "top5_percent": 100.0
+        },
+        "endpoint_worker_wall_seconds": 15.506798164045904,
+        "linear_probe": {
+          "converged": true,
+          "gradient": 1.7455740153026205e-07,
+          "objective": 0.004024695862219271,
+          "steps": 110
+        },
+        "predictions_sha256": "c2751821d30fd6c1ee7cf814e59e17c07d6b258f832b38390515a9d516bbc45b",
+        "probe_resume_verified_sha256": null,
+        "query_rows": 10
+      },
+      {
+        "arm": "vit_wide",
+        "design": "time",
+        "development_metrics": {
+          "accuracy_unit": "percent",
+          "knn20_percent": 10.0,
+          "n": 10,
+          "per_class_counts": [
+            {
+              "class": 0,
+              "knn20": 1,
+              "n": 2,
+              "top1": 1,
+              "top5": 2
+            },
+            {
+              "class": 1,
+              "knn20": 0,
+              "n": 2,
+              "top1": 0,
+              "top5": 2
+            },
+            {
+              "class": 2,
+              "knn20": 0,
+              "n": 2,
+              "top1": 1,
+              "top5": 2
+            },
+            {
+              "class": 3,
+              "knn20": 0,
+              "n": 2,
+              "top1": 1,
+              "top5": 2
+            },
+            {
+              "class": 4,
+              "knn20": 0,
+              "n": 2,
+              "top1": 1,
+              "top5": 2
+            }
+          ],
+          "top1_percent": 40.0,
+          "top5_percent": 100.0
+        },
+        "endpoint_worker_wall_seconds": 16.01537440204993,
+        "linear_probe": {
+          "converged": true,
+          "gradient": 3.303767466615289e-07,
+          "objective": 0.004024152474795157,
+          "steps": 97
+        },
+        "predictions_sha256": "66aecb5769d5bbfbf6b070e1b83e004b16229ce6d5007b2178eb777931921f79",
+        "probe_resume_verified_sha256": null,
+        "query_rows": 10
+      },
+      {
+        "arm": "kernel",
+        "design": "time",
+        "development_metrics": {
+          "accuracy_unit": "percent",
+          "knn20_percent": 10.0,
+          "n": 10,
+          "per_class_counts": [
+            {
+              "class": 0,
+              "knn20": 1,
+              "n": 2,
+              "top1": 1,
+              "top5": 2
+            },
+            {
+              "class": 1,
+              "knn20": 0,
+              "n": 2,
+              "top1": 0,
+              "top5": 2
+            },
+            {
+              "class": 2,
+              "knn20": 0,
+              "n": 2,
+              "top1": 2,
+              "top5": 2
+            },
+            {
+              "class": 3,
+              "knn20": 0,
+              "n": 2,
+              "top1": 1,
+              "top5": 2
+            },
+            {
+              "class": 4,
+              "knn20": 0,
+              "n": 2,
+              "top1": 1,
+              "top5": 2
+            }
+          ],
+          "top1_percent": 50.0,
+          "top5_percent": 100.0
+        },
+        "endpoint_worker_wall_seconds": 13.546241428994108,
+        "linear_probe": {
+          "converged": true,
+          "gradient": 3.3709794974222706e-07,
+          "objective": 0.003903367827809171,
+          "steps": 115
+        },
+        "predictions_sha256": "0e4e17ee24a5bea6a9426fa9d33ba155a8f357fa4a8be7dfc166dfbefa127457",
+        "probe_resume_verified_sha256": null,
+        "query_rows": 10
+      }
+    ],
+    "dataset": "resisc45",
+    "status": "PASS",
+    "test_labels_opened": false,
+    "views": [
+      "train",
+      "dev"
+    ]
+  },
+  "run_id": "resisc45-cpu-acceptance-8be32147f487",
+  "schema": "cross-dataset-engineering-acceptance/v1",
+  "scope": "Bounded real RESISC45 train/dev CPU engineering acceptance",
+  "seed": 2026120301,
+  "source_sha256": {
+    "01_matched_training.ipynb": "37e6efe6b401e22aa1d5251fce666dc85f777ec43840a019950d793edb8071f4",
+    "02_frozen_probe.ipynb": "edc41c8aa619c2ff68b39f156717831a6cca7865bd47e30eb03cc28c8a90ab92",
+    "03_score_locked_family.ipynb": "77af7260484dd2d828b4de8689c0b6c734e4727667876bbe09914f44d339dcae"
+  },
+  "status": "PASS",
+  "torch": "2.9.1+cu129",
+  "training": {
+    "all_update_endpoints": [
+      "complete",
+      "complete",
+      "complete"
+    ],
+    "checks": [
+      {
+        "arm": "vit",
+        "compared": [
+          "model",
+          "optimizer",
+          "rng",
+          "sampler",
+          "scheduler",
+          "modes",
+          "witness"
+        ],
+        "counts": {
+          "online": 2263296,
+          "predictor": 446400,
+          "teacher": 1816896
+        },
+        "data_sha256": [
+          "4520b45d5ea7cb0d10278df3c94e85831b0e6404b161939f5210f95859089502",
+          "a010ded5ef229a41dc636e1297ee6900d94d6af83ef9980baa2d68cb35fba21c"
+        ],
+        "status": "PASS",
+        "step": 2,
+        "witness": "d7c60093ed370ad41e04b9f4902da9728f5af1757c2be3e641e18405f1feddef"
+      },
+      {
+        "arm": "vit_wide",
+        "compared": [
+          "model",
+          "optimizer",
+          "rng",
+          "sampler",
+          "scheduler",
+          "modes",
+          "witness"
+        ],
+        "counts": {
+          "online": 2361856,
+          "predictor": 446400,
+          "teacher": 1915456
+        },
+        "data_sha256": [
+          "4520b45d5ea7cb0d10278df3c94e85831b0e6404b161939f5210f95859089502",
+          "a010ded5ef229a41dc636e1297ee6900d94d6af83ef9980baa2d68cb35fba21c"
+        ],
+        "status": "PASS",
+        "step": 2,
+        "witness": "8c2642943306ef1ae4f5a97b1c04d4bcdb969c836f13681515d76b18c20555c3"
+      },
+      {
+        "arm": "kernel",
+        "compared": [
+          "model",
+          "optimizer",
+          "rng",
+          "sampler",
+          "scheduler",
+          "modes",
+          "witness"
+        ],
+        "counts": {
+          "online": 2361624,
+          "predictor": 446400,
+          "teacher": 1915260
+        },
+        "data_sha256": [
+          "4520b45d5ea7cb0d10278df3c94e85831b0e6404b161939f5210f95859089502",
+          "a010ded5ef229a41dc636e1297ee6900d94d6af83ef9980baa2d68cb35fba21c"
+        ],
+        "status": "PASS",
+        "step": 2,
+        "witness": "8d120a87a79189394572b33208492f2b1958ced341bf1ca6e8338c36f15fc62d"
+      }
+    ],
+    "classes": 5,
+    "dataset": "resisc45",
+    "input_rows": 25,
+    "shape": [
+      32,
+      2,
+      1
+    ],
+    "status": "PASS",
+    "timed": [
+      {
+        "arm": "vit",
+        "charges": {
+          "completed": {
+            "count": 44,
+            "seconds": 2.9370975812198594
+          },
+          "crossing_update_excluded": {
+            "count": 1,
+            "seconds": 0.06455913500394672
+          }
+        },
+        "eligible_active_seconds": 2.9370975812198594,
+        "status": "complete",
+        "unused_allowance_seconds": 0.06290241878014058,
+        "updates": 44
+      },
+      {
+        "arm": "vit_wide",
+        "charges": {
+          "completed": {
+            "count": 44,
+            "seconds": 2.9408412618213333
+          },
+          "crossing_update_excluded": {
+            "count": 1,
+            "seconds": 0.06532268400769681
+          }
+        },
+        "eligible_active_seconds": 2.9408412618213333,
+        "status": "complete",
+        "unused_allowance_seconds": 0.05915873817866668,
+        "updates": 44
+      },
+      {
+        "arm": "kernel",
+        "charges": {
+          "completed": {
+            "count": 31,
+            "seconds": 2.976491370354779
+          },
+          "crossing_update_excluded": {
+            "count": 1,
+            "seconds": 0.09456257295096293
+          }
+        },
+        "eligible_active_seconds": 2.976491370354779,
+        "status": "complete",
+        "unused_allowance_seconds": 0.023508629645220935,
+        "updates": 31
+      }
+    ],
+    "views": [
+      "train"
+    ]
+  },
+  "training_pilots_started": 0
+}
