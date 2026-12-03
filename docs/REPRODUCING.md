@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | **The +2.49-point headline** | This checkout, including all 72 sets of predictions | An independent count for each run, both paired comparisons and their intervals. [Notebook 01](../notebooks/01_audit_food101.ipynb) |
 | **Whether fitting the classifiers gives the published scores** | Frozen Food101 embeddings for the first registered seed, a 32.4 MB download | Three freshly fitted classifiers and a comparison with the published predictions. [Notebook 06](../notebooks/06_refit_food101_probes.ipynb) |
+| **The faster FMM training replay** | The per-seed timings, original predictions and prediction changes in this checkout | Verified frozen-probe scores, paired gains and time saved against each archived control. [Notebook 94](../notebooks/94_audit_and_export_tiled_food101.ipynb) |
 | **A new experiment with the encoder** | The released weights and your images | Patch embeddings and a pooled vector. A separate example fits a small ridge probe on your own labeled splits. [Embeddings](../notebooks/02_image_embeddings.ipynb) · [Custom probe](../notebooks/04_compare_on_your_images.ipynb) |
 
 ## 1. Recount the 24-seed result
@@ -11,7 +12,7 @@
 Use the [README quickstart](../README.md#reproduce-the-food101-result) for macOS or Linux. On **Windows**, run these commands in **Command Prompt** with Git and Python 3.11 installed.
 
 ```bat
-git clone --branch v0.2.0 --depth 1 https://github.com/BoredDuffa/fmm-jepa.git
+git clone --branch main --depth 1 https://github.com/BoredDuffa/fmm-jepa.git
 cd fmm-jepa
 py -3.11 -m venv .venv
 .venv\Scripts\activate.bat
@@ -66,3 +67,23 @@ Use the supplied zero-based `label_id` when scoring. The study sorted class name
 The 24-seed study trained three encoder variants for 8,000 successful optimizer updates each and fitted 72 probes. The public release includes the memberships, seeds, configuration, operator source and final predictions. An exact training rerun still needs the original campaign runner and training pipeline. The public training sandbox performs one update on synthetic images. If you have the original archive, Notebook 91 independently reconstructs all 72 readouts from fitted probe weights and frozen embeddings. [Study configuration](../results/study_protocol.json) · [Training sandbox](../notebooks/03_training_sandbox.ipynb) · [Archive verification](../notebooks/91_verify_archived_readouts.ipynb)
 
 The archive export notebooks document how the public inputs were made. Notebook 92 selects the first seed's features and labels. Notebook 93 rebuilds the two compressed CSVs and checks their contents against the registered sources. [Feature export](../notebooks/92_export_reproduction_data.ipynb) · [Prediction and membership export](../notebooks/93_export_reproducibility_data.ipynb)
+
+## 4. Audit the faster FMM training replay
+
+From the activated checkout, run the following command on CPU.
+
+```bash
+jupyter nbconvert --execute --to markdown --no-input --stdout notebooks/94_audit_and_export_tiled_food101.ipynb
+```
+
+The notebook checks the published files against their SHA-256 hashes. It reconstructs the earlier tiled model’s predictions by applying the listed top-1 changes to the original FMM predictions for the same seed and image. It then recounts each score and compares time per update and time per completed seed. The JSON identifies the exact kernel that ran for 8,000 updates. [Benchmark and kernel revision](../results/tiled_food101_replay.json) · [Per-seed results](../results/tables/tiled_food101_replay.csv) · [Changed predictions](../results/tables/tiled_food101_prediction_changes.csv)
+
+## 5. Test the default implementation on an A100
+
+On a free A100, activate a CUDA-enabled environment with the repository requirements and Triton. Set `FMM_FOOD101_ROOT` to the extracted dataset directory containing `images/`. From the checkout root, run:
+
+```bash
+FMM_VALIDATION_MODE=gpu jupyter nbconvert --execute --ExecutePreprocessor.timeout=900 --to markdown --no-input --stdout notebooks/07_validate_tiled_training.ipynb
+```
+
+The test uses the same released encoder weights, images, masks and optimizer state for both paths. It checks gradients and parameter updates, reloads the first update’s checkpoint, then times six pairs of complete training updates with the inputs already on the GPU. You can run the CPU preflight without Food101 by setting `FMM_VALIDATION_MODE=cpu`. [Validation notebook](../notebooks/07_validate_tiled_training.ipynb)

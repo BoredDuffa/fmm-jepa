@@ -10,6 +10,10 @@ The tensor-only files, source checkpoint hashes, frozen encoder hashes, and matc
 
 The released FMM-JEPA encoder contains 1,915,260 parameter values. During training, the online encoder learned 1,915,224 of them and held 36 geometry and temperature scalars fixed. The training predictor added 446,400 trainable parameters. The EMA copy used for inference has all its parameters frozen.
 
+## Default implementation
+
+The public encoder loads the same released EMA tensors with strict state-dictionary and checksum validation. On the supported A100 configuration it runs the corrected tiled local-attention kernel. The loader selects the PyTorch reference for CPU execution. Both `load_encoder` and `build_jepa` accept `local_backend='reference'` for an explicit comparison. The released weights were trained with the original implementation. [Kernel scope and benchmark revisions](docs/SPEED.md)
+
 ## Inputs and outputs
 
 - RGB image resized to 256 × 256 with bilinear interpolation. Pixel values are standardized with mean 0.5 and standard deviation 0.5 in each channel.
@@ -21,6 +25,6 @@ The released FMM-JEPA encoder contains 1,915,260 parameter values. During traini
 
 The model was self-supervised on a class-balanced 10,100-image subset of Food101. The study fitted a separate supervised linear classifier on frozen embeddings and evaluated it on a fixed, balanced 5,050-image subset of the official test split. You can recount predictions for all 24 seeds and refit the three probes for the released seed using the public embeddings. Prior use of the test images could only be partially audited. [Reproduction guide](docs/REPRODUCING.md)
 
-This model is an early research encoder for representation experiments. Performance outside the tested Food101 setup remains unestablished. The atlas records a higher training cost than both ViT variants at the same update count. Local inference cost is workload-dependent.
+This model is an early research encoder for representation experiments. Performance outside the tested Food101 setup remains unestablished. In the original study, FMM-JEPA used more training time than both ViT variants at the same update count. The subsequent speed replay records the effect of tiling. [Speed study](docs/SPEED.md)
 
 [Study protocol](docs/STUDY.md) · [Recomputed study results](notebooks/01_audit_food101.ipynb)

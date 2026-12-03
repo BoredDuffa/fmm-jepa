@@ -4,7 +4,7 @@
 
 I plan to test FMM-JEPA on more datasets over time to see how well the Food101 findings carry over. [Suggest a dataset](#feedback-and-ideas)
 
-Use the trained image encoder, audit every seed, or try a new attention variant from a notebook.
+Use the trained image encoder, audit every seed, or try a new attention variant from a notebook. On supported NVIDIA A100s, the public loader selects the corrected tiled local-attention implementation for FMM-JEPA.
 
 [Reproduce the result](#reproduce-the-food101-result) · [Get embeddings](notebooks/02_image_embeddings.ipynb) · [Related work](#related-work) · [Read the model card](MODEL_CARD.md) · [Contribute](CONTRIBUTING.md) · [Share feedback](#feedback-and-ideas)
 
@@ -29,7 +29,7 @@ The interval describes training-seed variation under this Food101 protocol. Prio
 **Recount every prediction on CPU.** The checkout includes all 363,600 held-out predictions from the 24 seeds and three encoders. With Git and Python 3.11 installed, run the following in a macOS or Linux terminal. The only download after cloning is the Python environment. [Windows instructions](docs/REPRODUCING.md#1-recount-the-24-seed-result)
 
 ```bash
-git clone --branch v0.2.0 --depth 1 https://github.com/BoredDuffa/fmm-jepa.git
+git clone --branch main --depth 1 https://github.com/BoredDuffa/fmm-jepa.git
 cd fmm-jepa
 python3.11 -m venv .venv
 source .venv/bin/activate
@@ -69,7 +69,7 @@ The **+2.49 percentage-point** Food-101 result is a comparison with the widened 
 
 ## Use the model
 
-From the activated checkout above, install the model dependencies and open the embedding example. For a CPU-only install on Linux or Windows, use the [PyTorch CPU install command](docs/REPRODUCING.md#2-fit-the-three-probes-on-cpu) first. The example uses the included encoder weights. Set `IMAGE_PATH` to try your own image.
+From the activated checkout above, install the model dependencies and open the embedding example. For a CPU-only install on Linux or Windows, use the [PyTorch CPU install command](docs/REPRODUCING.md#2-fit-the-three-probes-on-cpu) first. The example uses the included encoder weights. Set `IMAGE_PATH` to try your own image. For A100 execution, use a CUDA-enabled PyTorch build and Triton. The automatic path supports FP32, 64-dimensional heads and a one-patch neighborhood radius. Use `load_encoder(root, arm='kernel', device='cpu')` for CPU inference or pass `local_backend='reference'` to select the PyTorch implementation explicitly.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -83,9 +83,13 @@ python -m jupyterlab notebooks/02_image_embeddings.ipynb
 | Compare the three encoders on your own labeled images | [Run a small frozen-probe experiment](notebooks/04_compare_on_your_images.ipynb) |
 | Change the mixer or check a new training idea | [Run a short, matched JEPA training example](notebooks/03_training_sandbox.ipynb) |
 | Run the tiled kernel or check its numerical agreement | [Tiled attention and tests](notebooks/05_tiled_local_attention.ipynb) |
+| Test a full training update with the default kernel | [Matched A100 training, timing and checkpoint recovery](notebooks/07_validate_tiled_training.ipynb) |
+| Verify the per-seed accuracy and training time of the earlier tiled kernel | [Food101 speed replay audit](notebooks/94_audit_and_export_tiled_food101.ipynb) |
 | Inspect the actual local and global operators | [Baseline operator](recovered_source/experiments/19_compute_and_gate/operator.ipynb) · [Learned feature definitions](recovered_source/experiments/18_learned_kernel/operator.ipynb) |
 
-## Speed is the next question
+<a id="speed-is-the-next-question"></a>
+
+## Training speed
 
 **Food101 speed replay, 3 December 2026 at 13:25 UTC.** Of 24 planned seeds, 21 had completed training and frozen-probe evaluation. The tiled implementation averaged **2.452 seconds per update**, compared with **2.810 seconds** for the original FMM. Each scored seed saved **48.0 active GPU-minutes** on average. Both implementations averaged **18.98%** top-1 accuracy. The replay used the earlier kernel revision. The public notebook includes two subsequent gradient corrections. [Replay results and kernel revisions](docs/SPEED.md#food101-speed-replay)
 
@@ -106,7 +110,7 @@ For the larger speed-up, I’m targeting **global attention’s backward pass**.
 | Stage | What I want to learn |
 | --- | --- |
 | **Measured** | The earlier tiled kernel saved time on each of the first 21 completed seeds and averaged within 0.2% of both ViTs' step times. |
-| **Next** | Check the faster model’s accuracy across all 24 seeds and publish the speed fix. Use profiling to guide further work on the global backward pass. |
+| **Next** | Finish the remaining Food101 seeds and publish the corrected kernel’s matched A100 training-step measurement. |
 | **Then** | Measure frozen-probe accuracy against wide ViT at equal GPU time. A full Food101 comparison requires both models trained on the same full split. |
 
 ### Longer-term research direction
