@@ -20,9 +20,9 @@
     {
       "id": "FOOD-FAST",
       "classification": "empirically supported",
-      "scope": "Tiled historical speed and probe, on the number of completed seeds stated in the revision-specific receipt.",
+      "scope": "All 24 registered historical tiled Food101 training seeds, verified against predictions and original same-seed controls. Earlier trained kernel revision, d6f57afe.",
       "path": "results/tiled_food101_replay.json",
-      "sha256": "24fc7a61fc8a5bdf4ee5faf4e299a8f31780b39c7dec2c06ff2bf2723dac6067",
+      "sha256": "e3ab7593c9eb4cc067ef31a483cd66463fd9510c791e11288ef00cb851517567",
       "experiment": "FOOD-TILED"
     },
     {

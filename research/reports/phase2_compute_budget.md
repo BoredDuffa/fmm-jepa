@@ -14,7 +14,7 @@ Each block includes separate warmups, multiple component stages, a synchronized 
 
 ## Phase 3 and 4 planning inputs
 
-The estimates below use the 21 complete matched Food101 seeds in the implementation freeze. Original and tiled training used 8,000 successful updates, 256-pixel images, patch size 8, microbatch 16 and accumulation 8, for 128 image exposures per optimizer update. The historical tiled-FMM training trajectory used the archived backward convention. Timing transfer to the corrected architecture and a new dataset requires pilot measurements. Sources are the [frozen replay summary](../../results/tiled_food101_replay.json) and [per-seed engineering rows](../../results/tables/tiled_food101_replay.csv).
+The estimates below use the 21 complete matched Food101 seeds in the implementation freeze. Original and tiled training used 8,000 successful updates, 256-pixel images, patch size 8, microbatch 16 and accumulation 8, for 128 image exposures per optimizer update. The historical tiled-FMM training trajectory used the archived backward convention. Timing transfer to the corrected architecture and a new dataset requires pilot measurements. Sources are the [21-seed summary at the architecture freeze](https://github.com/BoredDuffa/fmm-jepa/blob/92df0c8f761aca4d3a6fc9e1879857f4837f33ba/results/tiled_food101_replay.json) and [same-revision engineering rows](https://github.com/BoredDuffa/fmm-jepa/blob/92df0c8f761aca4d3a6fc9e1879857f4837f33ba/results/tables/tiled_food101_replay.csv).
 
 | Arm | Mean charged training seconds / update | Mean frozen probe charge (s) | Mean full active hours / Food101 seed |
 |---|---:|---:|---:|

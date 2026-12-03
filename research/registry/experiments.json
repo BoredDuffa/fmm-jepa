@@ -42,7 +42,10 @@
       ],
       "matching": "same seeds, masks, training subset, probe and 8000 updates; exact trained revision in receipt",
       "allocation": null,
-      "evidence": "results/tiled_food101_replay.json"
+      "evidence": "results/tiled_food101_replay.json",
+      "latest_status": "completed",
+      "verified_seeds": 24,
+      "completed_utc": "2026-12-03T17:31:51.361493+00:00"
     },
     {
       "id": "P2-SCREEN",
