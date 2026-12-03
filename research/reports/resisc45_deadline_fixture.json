@@ -1,0 +1,27 @@
+{
+  "actual_linux_pidfd_fixture": true,
+  "checks": [
+    "deadline_boundary",
+    "registered_gpu_worker",
+    "FMM_RESISC_MODE",
+    "FMM_RESISC_LAUNCH",
+    "FMM_MATCHED_PROTOCOL",
+    "FMM_MATCHED_PROTOCOL_SHA256",
+    "unrelated_same_owner_command",
+    "other_owner",
+    "gpu0_visibility",
+    "actual_foreign_gpu",
+    "system_pid",
+    "worker_executor",
+    "controller_kernel",
+    "actual_eligible_child",
+    "ineligible_child_survives",
+    "changed_start_tick",
+    "pidfd_delivered",
+    "only_target_exited"
+  ],
+  "production_processes_signalled": 0,
+  "schema": "resisc45-deadline-fixture/v1",
+  "status": "PASS",
+  "timer_installed": false
+}
