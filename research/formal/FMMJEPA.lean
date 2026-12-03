@@ -11,3 +11,4 @@ import FMMJEPA.SpaceComplexity
 import FMMJEPA.SpatialPropagation
 import FMMJEPA.DepthExpressivity
 import FMMJEPA.StudyAccounting
+import FMMJEPA.RankRegimes

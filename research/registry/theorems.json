@@ -748,6 +748,234 @@
       "statement_sha256": "b90960e84a96a75a9d459c431263a6e70edb721b50a2283068cab1f8aa1c9a70"
     },
     {
+      "id": "COST-007",
+      "declaration": "FMMJEPA.Cost.mixing_rank_majorant",
+      "formal_module": "FMMJEPA.RankRegimes",
+      "informal_statement": "For a natural-valued rank sequence asymptotically bounded by a real majorant g, the exact one-head forward contraction count is O(n g(n)) when g is eventually at least one.",
+      "assumptions": [
+        "Natural slot count tending to infinity; fixed head width and local slot count; natural-valued rank R(n)=O(g(n)); g(n) is eventually at least one."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "research/mathematics/complexity.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.forwardPass",
+        "FMMJEPA.Cost.mixing_exact",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Specializes the exact count of the eight frozen one-head gathered contractions; the feature rank can vary with token count.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "If R and g vanish while head width is positive, the local/gate terms remain positive. An eventual lower bound on the envelope absorbs that cost. Finite exceptions do not affect Big-O.",
+      "empirical_implications": "The rate is conditional on the specified rank growth. Adequacy for a target error, elapsed GPU time and whole-JEPA scaling require separate assumptions or measured evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "0362895c51c045731bcc55f1f84283b77b90ddc450203791eedc1309a8416c3b"
+    },
+    {
+      "id": "COST-008",
+      "declaration": "FMMJEPA.Cost.mixing_rank_bounded",
+      "formal_module": "FMMJEPA.RankRegimes",
+      "informal_statement": "A bounded natural-valued rank sequence gives a linear upper bound O(n) on the one-head forward contraction count.",
+      "assumptions": [
+        "R(n)=O(1) over natural slot counts at infinity; head width and local slot count fixed."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "research/mathematics/complexity.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.forwardPass",
+        "FMMJEPA.Cost.mixing_rank_majorant",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Specializes the exact count of the eight frozen one-head gathered contractions; the feature rank can vary with token count.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "The sequence need not be constant or monotone: alternating bounded ranks satisfy the premise. Increasing local neighborhoods could add extra work outside the theorem.",
+      "empirical_implications": "The rate is conditional on the specified rank growth. Adequacy for a target error, elapsed GPU time and whole-JEPA scaling require separate assumptions or measured evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "0d8b2b35e3c8d4320c1f283450d0e50b05d5529caf4dba3f68f0c65165b59265"
+    },
+    {
+      "id": "COST-009",
+      "declaration": "FMMJEPA.Cost.mixing_rank_log",
+      "formal_module": "FMMJEPA.RankRegimes",
+      "informal_statement": "Logarithmically bounded rank gives an O(n log n) upper bound on the one-head forward contraction count.",
+      "assumptions": [
+        "R(n)=O(log n) over natural slot counts at infinity, using the real natural logarithm; fixed head width and local slot count."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "research/mathematics/complexity.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.forwardPass",
+        "FMMJEPA.Cost.mixing_rank_majorant",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Specializes the exact count of the eight frozen one-head gathered contractions; the feature rank can vary with token count.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "The logarithm need not be positive at n=0 or n=1. The filter at infinity excludes those finite exceptions. A faster-growing rank is outside the hypothesis.",
+      "empirical_implications": "The rate is conditional on the specified rank growth. Adequacy for a target error, elapsed GPU time and whole-JEPA scaling require separate assumptions or measured evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "ccd0679355da808ee6cb2e0a92ac30037693b6cb0bd820bcb4148e615fdfe584"
+    },
+    {
+      "id": "COST-010",
+      "declaration": "FMMJEPA.Cost.mixing_rank_sqrt",
+      "formal_module": "FMMJEPA.RankRegimes",
+      "informal_statement": "Square-root bounded rank gives an O(n^(3/2)) upper bound on the one-head forward contraction count.",
+      "assumptions": [
+        "R(n)=O(sqrt(n)) over natural slot counts at infinity; fixed head width and local slot count. The exponent 3/2 is real."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "research/mathematics/complexity.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.forwardPass",
+        "FMMJEPA.Cost.mixing_rank_power",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Specializes the exact count of the eight frozen one-head gathered contractions; the feature rank can vary with token count.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "Integer rounding or alternating rank is admissible under the eventual bound. This specialization supplies no evidence that square-root rank achieves the intended approximation quality.",
+      "empirical_implications": "The rate is conditional on the specified rank growth. Adequacy for a target error, elapsed GPU time and whole-JEPA scaling require separate assumptions or measured evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "85e6404ebb1818373204a3226e4a347fcd3ead13fd6d213b0af068ca6a2a577b"
+    },
+    {
+      "id": "COST-011",
+      "declaration": "FMMJEPA.Cost.mixing_rank_power",
+      "formal_module": "FMMJEPA.RankRegimes",
+      "informal_statement": "For every real exponent 0<α<1, an O(n^α) rank sequence gives an O(n^(1+α)) upper bound on the one-head forward contraction count.",
+      "assumptions": [
+        "0<α<1; R(n)=O(n^α) over natural slot counts at infinity; fixed head width and local slot count."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "research/mathematics/complexity.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.forwardPass",
+        "FMMJEPA.Cost.mixing_rank_majorant",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Specializes the exact count of the eight frozen one-head gathered contractions; the feature rank can vary with token count.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "The exponent range places this upper bound strictly below the quadratic exponent. It does not assert a lower bound: an identically constant rank also satisfies the premise.",
+      "empirical_implications": "The rate is conditional on the specified rank growth. Adequacy for a target error, elapsed GPU time and whole-JEPA scaling require separate assumptions or measured evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "41797cec0d2c72f27ea3c8b0f90673c0a90abeb380b6d396ab326e0ef8d3b415"
+    },
+    {
+      "id": "COST-012",
+      "declaration": "FMMJEPA.Cost.mixing_rank_linear",
+      "formal_module": "FMMJEPA.RankRegimes",
+      "informal_statement": "A linearly bounded rank sequence gives an O(n²) upper bound on the one-head forward contraction count.",
+      "assumptions": [
+        "R(n)=O(n) over natural slot counts at infinity; fixed head width and local slot count."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "research/mathematics/complexity.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.forwardPass",
+        "FMMJEPA.Cost.mixing_rank_majorant",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Specializes the exact count of the eight frozen one-head gathered contractions; the feature rank can vary with token count.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "An O(n) rank bound includes bounded rank, so the theorem cannot imply Θ(n²) or a crossover against dense attention.",
+      "empirical_implications": "The rate is conditional on the specified rank growth. Adequacy for a target error, elapsed GPU time and whole-JEPA scaling require separate assumptions or measured evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "8e326a71d69af315f9abec88f507041069dc09078548d15c4486547f6f0bf4bf"
+    },
+    {
       "id": "EQ-001",
       "declaration": "FMMJEPA.exp_rescale",
       "formal_module": "FMMJEPA.OperatorEquivalence",
