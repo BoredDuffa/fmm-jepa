@@ -1,39 +1,21 @@
 # How I’m speeding up FMM-JEPA
 
-## Speed fix in progress
+<a id="speed-fix-in-progress"></a>
 
-**2 December 2026.** Training for the faster version has finished across all 24 seeds. In the six-seed preview, faster FMM-JEPA **matched the original’s reported top-1 accuracy on every seed**, averaging **18.97%**. It took **2.456 seconds per update**, down from **2.813 seconds** and close to both ViT controls. I’m targeting a public release by the end of the week of 30 November.
+## Food101 speed replay
 
-Each cell shows frozen linear-probe top-1 accuracy, rounded to two decimal places, followed by seconds per optimizer update. The original model and ViT scores can be checked against the released study data. [Original per-seed accuracy records](../results/tables/confirmation_endpoints.csv)
+**Interim snapshot, 3 December 2026 at 13:25 UTC.** The faster FMM-JEPA completed 21 of 24 registered seeds. Seeds 22–24 were still training. Each model used 8,000 updates on the same 10,100 Food101 training images. The frozen linear classifier for each seed scored the same 5,050 evaluation images. The original FMM-JEPA and both ViT scores come from their archived matched runs.
 
-| Seed | Faster FMM-JEPA | Original FMM-JEPA | Standard ViT | Wide ViT |
-| --- | ---: | ---: | ---: | ---: |
-| 1 | 19.05% · 2.459 s | 19.05% · 2.817 s | 14.34% · 2.496 s | 14.63% · 2.466 s |
-| 2 | 18.44% · 2.438 s | 18.44% · 2.812 s | 16.99% · 2.432 s | 16.53% · 2.487 s |
-| 3 | 18.71% · 2.479 s | 18.71% · 2.816 s | 17.56% · 2.451 s | 17.60% · 2.455 s |
-| 4 | 19.37% · 2.459 s | 19.37% · 2.798 s | 16.48% · 2.435 s | 16.04% · 2.443 s |
-| 5 | 18.81% · 2.433 s | 18.81% · 2.819 s | 15.62% · 2.443 s | 14.53% · 2.469 s |
-| 6 | 19.45% · 2.470 s | 19.45% · 2.815 s | 16.57% · 2.432 s | 16.42% · 2.434 s |
-| **Six-seed mean** | **18.97% · 2.456 s** | **18.97% · 2.813 s** | **16.26% · 2.448 s** | **15.96% · 2.459 s** |
+| Model | Frozen-probe top-1 | Seconds per update | Active GPU-hours per scored seed |
+| --- | ---: | ---: | ---: |
+| Tiled FMM-JEPA | 18.98% | 2.452 | 6.07 |
+| Original FMM-JEPA | 18.98% | 2.810 | 6.87 |
+| Standard ViT | 16.65% | 2.448 | 6.05 |
+| Wide ViT | 16.56% | 2.455 | 6.08 |
 
-The faster version led both ViT controls on all six seeds shown. It averaged **3.01 percentage points above Wide ViT** and **2.71 above Standard ViT**, with step times within **3 ms of Wide ViT** and **8 ms of Standard ViT** on the reported means. Compared with original FMM-JEPA, it saved about **357 ms per update (12.7%)** and **49 minutes of elapsed training time** per run.
+The tiled model beat standard ViT in 20 of 21 seeds and wide ViT in 19. Against original FMM-JEPA, top-1 accuracy matched on 20 seeds. On seed 14 the tiled model classified one additional image correctly. The step statistic averages each seed's median over updates 3–8,000. Active GPU time includes training, checkpointing and the final probe. All 21 FMM comparisons have settled charges for both arms. Two archived ViT runs include conservative charges after interruptions.
 
-<details>
-<summary>Elapsed training time by seed</summary>
-
-| Seed | Faster FMM-JEPA | Original FMM-JEPA | Standard ViT | Wide ViT |
-| --- | ---: | ---: | ---: | ---: |
-| 1 | 6h 06m | 6h 53m | 6h 10m | 6h 10m |
-| 2 | 6h 03m | 6h 57m | 6h 01m | 6h 09m |
-| 3 | 6h 09m | 6h 54m | 6h 04m | 6h 04m |
-| 4 | 6h 05m | 6h 51m | 6h 01m | 6h 02m |
-| 5 | 6h 02m | 6h 53m | 6h 02m | 6h 06m |
-| 6 | 6h 06m | 6h 53m | 6h 00m | 6h 01m |
-| **Reported six-seed mean** | **6h 05m** | **6h 54m** | **6h 03m** | **6h 06m** |
-
-</details>
-
-The faster version’s readout above covers six seeds. The full 24-seed frozen-probe results will show whether the same pattern holds across the completed runs. The original model’s published 24-seed gain over Wide ViT was **2.49 percentage points**. [Original study protocol](STUDY.md)
+The training runner pinned the tiled implementation with SHA-256 `d6f57afe9e2409c14a7d7d7757f64096383049dd7c4a498893f90129c4a78553`. Notebook 05 contains the subsequent backward-pass corrections. The table measures the earlier implementation. [Kernel history and validation](#replace-the-local-gather-with-a-tiled-reduction)
 
 ## What the original study measured
 
