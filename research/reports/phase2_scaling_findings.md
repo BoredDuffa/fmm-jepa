@@ -79,6 +79,16 @@ The speedup is conditional on image size, compact mask lengths, physical A100, d
 
 For each of 48 arm–stage combinations, the analysis compared five size models on median runtime, giving 240 fits. Of these, 222 produced finite positive predictions on every held-out grid. The other 18 remain in the tables with their failed validation status. It left out an entire grid size when scoring predictive error. For complete updates the intercept-plus-linear-plus-quadratic form had the smallest leave-one-grid-out log RMSE for tiled FMM (0.0669) and standard ViT (0.0616). Pure quadratic-plus-intercept models scored 0.1169 and 0.1232. Single power laws scored 1.1272 and 1.1389, and the unconstrained affine-linear fits predicted nonpositive times on at least one held-out grid. The empirical sublinear power exponents for these eight-point regressions are poor descriptions of the measured transition. None of the fitted exponents establishes asymptotic complexity. The residual figure shows individual stages and the tables retain the poorly fitting models. [Fits](phase2_results/scaling-models.csv) · [Residuals](phase2_results/residuals.svg)
 
+### Crossover estimate against standard ViT
+
+Let $G$ count original-grid patches and put $x=G/1024$. Subtract the standard ViT complete-update fit from the tiled FMM fit to get
+
+$$
+\Delta T(x)=0.04239225-0.000184585x-0.005002646x^2\quad\text{seconds}.
+$$
+
+The positive root is $x\approx2.893$, or **2,962 patches**. An 8-pixel patch side gives a square-equivalent image width of $8\sqrt{2962}\approx435$ pixels. This interpolates the eight observed A100 sizes at microbatch two. The directly observed bracket is still 2,304 to 4,096 patches, corresponding to 384–512 pixels. The fit includes the whole JEPA step and uses the original grid as its coordinate. It cannot supply an exact crossover for other masks, batch sizes or GPU backends. [Fit coefficients](phase2_results/scaling-models.csv) · [Measured brackets](phase2_results/crossover-brackets.csv)
+
 The finite-rank global encoder and bounded local neighborhood explain why the encoder can use fewer operations on long sequences. The complete system also runs a dense predictor with shape-dependent padding and a backward pass. A model in terms of actual valid/padded context and target lengths may account for the within-grid variation more directly than original-grid size alone. At the largest grid the forward crossover varies with the mask, and the four-target backward contribution was not isolated. These are concrete open questions for a future scaling theory.
 
 The [reproduction guide and checksummed public receipts](phase2_results/README.md) include all input hashes, order, component runtimes, memory peaks, hardware identity, releases and analysis instructions. The separate [dataset compute plan](phase2_compute_budget.md) estimates ImageNet-100 and RESISC45 costs from archived real-data training throughput. A synthetic B2 scaling speedup does not justify substituting that throughput into those budgets.
