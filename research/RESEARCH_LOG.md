@@ -61,3 +61,11 @@ The Phase 6 evidence index links 96 historical Food101 endpoints, 5,760 blockwis
 The owner moved RESISC45 first and approved a direct fixed-size comparison with standard and wide ViT. Three matched seeds run both 8,000 successful updates and a separate six-hour active-time condition. All fit and probe training uses the audited 18,892-image training view. The 6,300 test labels are sealed until the 18 blind endpoint receipts lock. The 48-hour envelope includes at most 144 A100-hours on GPUs 1–3.
 
 The production-shape A100 preflight verified exact resumed state for all three models and measured the per-step timed checkpoint overhead. It projected approximately 39.5 elapsed hours for training, probes and scoring. This is a feasibility estimate at launch, not an observed campaign duration. [Registration scope](protocols/resisc45_first.md) · [A100 preflight](reports/resisc45_fixed_preflight.json)
+
+## Dense predictor floor during the RESISC45 benchmark
+
+The actual mask sampler gives a lower bound through target size even when target overlap and context clipping leave few visible context tokens. On supported square patch grids of side at least ten, each padded target contains at least one sixteenth of the original grid. At the 32×32 production grid, the stronger finite bound is 143 target cells plus at least four context cells. The four dense predictor calls therefore have at least 147 positions each at that shape.
+
+The fixed predictor architecture contributes quadratic logical forward contractions in the grid count. This gives a lower bound for the full training update. Arithmetic and measured runtime remain separately observable. [Derivation and source geometry](reports/phase2_scaling_findings.md#why-the-dense-predictor-gives-quadratic-work) · [Lean model](formal/FMMJEPA/PredictorSequenceCost.lean)
+
+Lean verified six new predictor-count statements and audited 311 declarations in a 78-statement registry. All 72 existing statements remained byte-identical. [Formal audit](reports/formal_verification.json)

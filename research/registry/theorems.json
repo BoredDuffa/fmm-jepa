@@ -976,6 +976,225 @@
       "statement_sha256": "8e326a71d69af315f9abec88f507041069dc09078548d15c4486547f6f0bf4bf"
     },
     {
+      "id": "COST-013",
+      "declaration": "FMMJEPA.Cost.predictor_calls_exact",
+      "formal_module": "FMMJEPA.PredictorSequenceCost",
+      "informal_statement": "For one head and layer, b separately concatenated target calls use 2d times the sum of (C + Tⱼ)² dense logical score and value products.",
+      "assumptions": [
+        "Each call includes the same C context slots and its own padded Tⱼ target slots. Width d and all lengths are naturals."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.predictorCalls",
+        "FMMJEPA.Cost.predictorCalls.eq_1",
+        "FMMJEPA.Cost.predictorPass",
+        "FMMJEPA.Cost.predictor_exact",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "The frozen JEPA predictor uses a separate concatenated context and target sequence per block. The dense logical model counts one head and one forward layer.",
+      "implementation_paths": [
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "Two zero-target calls of context length C still require 4dC² logical products. Concatenating all targets into one call changes the count.",
+      "empirical_implications": "Compare shapes and dispatch in the frozen implementation. Physical kernels can fuse or skip operations, and wall time, memory, backward work and downstream accuracy require separate evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "819245f816c778ec31434d271177bcaf7613c5889a17788a3e4c309a98402506"
+    },
+    {
+      "id": "COST-014",
+      "declaration": "FMMJEPA.Cost.predictor_calls_upper",
+      "formal_module": "FMMJEPA.PredictorSequenceCost",
+      "informal_statement": "If every joined sequence has at most S slots, all b calls use at most 2dbS² logical products.",
+      "assumptions": [
+        "C + Tⱼ ≤ S for every call. Fixed b and d give a uniform quadratic upper bound in S."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.predictorCalls",
+        "FMMJEPA.Cost.predictor_calls_exact"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "The frozen JEPA predictor uses a separate concatenated context and target sequence per block. The dense logical model counts one head and one forward layer.",
+      "implementation_paths": [
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "Bounding the average sequence length alone does not bound the sum of its squares by b times the square of that average.",
+      "empirical_implications": "Compare shapes and dispatch in the frozen implementation. Physical kernels can fuse or skip operations, and wall time, memory, backward work and downstream accuracy require separate evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "e6840e44bfd25558dd23ee1bb6e2a76a0821c4462afe5611cc43ac241ef30bee"
+    },
+    {
+      "id": "COST-015",
+      "declaration": "FMMJEPA.Cost.predictor_calls_fraction",
+      "formal_module": "FMMJEPA.PredictorSequenceCost",
+      "informal_statement": "If G ≤ k(C + Tⱼ) on every call, then 2dbG² ≤ k²(other + predictor cost), measured in the dense logical model.",
+      "assumptions": [
+        "Every joined sequence satisfies the given inequality, and all other logical work is counted by a nonnegative natural number. Positive fixed b, d and k give a nonzero quadratic growth bound."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.predictorCalls",
+        "FMMJEPA.Cost.predictor_calls_exact"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "The frozen JEPA predictor uses a separate concatenated context and target sequence per block. The dense logical model counts one head and one forward layer.",
+      "implementation_paths": [
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "For k=0 the hypothesis on a nonempty family forces G=0. When b=0 or d=0 the lower bound is zero.",
+      "empirical_implications": "Compare shapes and dispatch in the frozen implementation. Physical kernels can fuse or skip operations, and wall time, memory, backward work and downstream accuracy require separate evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "5a0a7453df99c671cbde5e4908fd8eaf09793c4f6f7157754676194b13c04186"
+    },
+    {
+      "id": "COST-016",
+      "declaration": "FMMJEPA.Cost.predictor_repeated_context",
+      "formal_module": "FMMJEPA.PredictorSequenceCost",
+      "informal_statement": "The full logical count is at least 2dbC² because all b dense calls process the common context.",
+      "assumptions": [
+        "There are b separate calls, all contain C context slots, and all other logical work is nonnegative."
+      ],
+      "classification": "application of an existing theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.predictorCalls",
+        "FMMJEPA.Cost.predictor_calls_fraction"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "The frozen JEPA predictor uses a separate concatenated context and target sequence per block. The dense logical model counts one head and one forward layer.",
+      "implementation_paths": [
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "At zero target size and no other work, equality holds. If only one joined call processed the context, multiplying its C² term by b would generally fail.",
+      "empirical_implications": "Compare shapes and dispatch in the frozen implementation. Physical kernels can fuse or skip operations, and wall time, memory, backward work and downstream accuracy require separate evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "51650194c922586fd3c0807b8de2f5588dff4dfa0587df0f20f90e5e4d6a7181"
+    },
+    {
+      "id": "COST-017",
+      "declaration": "FMMJEPA.Cost.predictor_context_fraction",
+      "formal_module": "FMMJEPA.PredictorSequenceCost",
+      "informal_statement": "If G ≤ kC, then the repeated context alone guarantees 2dbG² ≤ k² times the total modelled logical products.",
+      "assumptions": [
+        "G ≤ kC is an independent condition on the retained context. Positive fixed b, d and k give a nonzero quadratic coefficient."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.predictorCalls",
+        "FMMJEPA.Cost.predictor_calls_fraction"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "The frozen JEPA predictor uses a separate concatenated context and target sequence per block. The dense logical model counts one head and one forward layer.",
+      "implementation_paths": [
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "The frozen rectangle and target exclusions can reduce the retained context. A context-area assumption requires a separate mask guarantee.",
+      "empirical_implications": "Compare shapes and dispatch in the frozen implementation. Physical kernels can fuse or skip operations, and wall time, memory, backward work and downstream accuracy require separate evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "3707b5a3db8260f76c69105e00a84ee81a5f3e4e8d2d3cbe1a9e24d736b3e5e7"
+    },
+    {
+      "id": "COST-018",
+      "declaration": "FMMJEPA.Cost.predictor_target_fraction",
+      "formal_module": "FMMJEPA.PredictorSequenceCost",
+      "informal_statement": "If every target has G ≤ kTⱼ, then 2dbG² ≤ k² times the total modelled logical products, regardless of retained context length.",
+      "assumptions": [
+        "Every target length satisfies G ≤ kTⱼ. Padding can increase Tⱼ. Positive fixed b, d and k give a nonzero quadratic coefficient."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.predictorCalls",
+        "FMMJEPA.Cost.predictor_calls_fraction"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "The frozen JEPA predictor uses a separate concatenated context and target sequence per block. The dense logical model counts one head and one forward layer.",
+      "implementation_paths": [
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "Growing targets suffice even at C=0. Singleton targets on a growing grid fail the fixed-k hypothesis, so per-call geometry must be checked separately.",
+      "empirical_implications": "Compare shapes and dispatch in the frozen implementation. Physical kernels can fuse or skip operations, and wall time, memory, backward work and downstream accuracy require separate evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "e73c5c49d494b6defe5a2eda17f3e55c0dc3400fffbd069bd71251c4b21ca7d1"
+    },
+    {
       "id": "EQ-001",
       "declaration": "FMMJEPA.exp_rescale",
       "formal_module": "FMMJEPA.OperatorEquivalence",

@@ -1,15 +1,15 @@
 {
   "schema": "fmm-jepa/formal-verification-v1",
   "result": "pass",
-  "generated_at_utc": "2026-12-03T18:16:28.345794+00:00",
-  "checkout_head": "caec480d636fd8960134a950d4056f192b2c4fff",
+  "generated_at_utc": "2026-12-05T00:00:28.293255+00:00",
+  "checkout_head": "e9584dd3a3f656ccf89aeb14d8ba9a0a8fc7f9ea",
   "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
   "lean": "Lean (version 4.28.0, arm64-apple-darwin24.6.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)",
   "mathlib_revision": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
-  "base_revision": "caec480d636fd8960134a950d4056f192b2c4fff",
+  "base_revision": "e9584dd3a3f656ccf89aeb14d8ba9a0a8fc7f9ea",
   "base_registry_present": true,
-  "registered_theorems": 72,
-  "project_declarations_audited": 303,
+  "registered_theorems": 78,
+  "project_declarations_audited": 311,
   "allowed_axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -41,6 +41,7 @@
     "research/formal/FMMJEPA/LogitBounds.lean": "c6557d043b8eea9d05c07136588743b1d0ae2500ce87da2137406ddca874a388",
     "research/formal/FMMJEPA/Mixture.lean": "bd2ca7326b4fd81b26e2ce3793a5bb7f7d822008087115686cf052308913ea7c",
     "research/formal/FMMJEPA/OperatorEquivalence.lean": "d93bcfc9f63119654da7cfbe5047870229d4b6709b17614c00267fe242fcf5bc",
+    "research/formal/FMMJEPA/PredictorSequenceCost.lean": "ee13406c64dcacd782083fa2676df7a92909cb2197d11e1e59bc2b36fa58d17e",
     "research/formal/FMMJEPA/RankRegimes.lean": "7947b22adb3604f761128078a96cc5e5c46912fd27f9e20f2b96d1b544f511e9",
     "research/formal/FMMJEPA/SlotGeometry.lean": "a56070a68b93ae06d7cb6c237e3d4131d65f593a6eb1a7aeff1dcff82025a248",
     "research/formal/FMMJEPA/SpaceComplexity.lean": "596374e19436a5d5b8b18ce27170e3bcda5c54a06e17287936d7304a7538aa97",
@@ -48,13 +49,13 @@
     "research/formal/FMMJEPA/Statistics.lean": "62312e476175dce0c247127cb3ab9579c44d4a08b634491b06fd62fe698906b3",
     "research/formal/FMMJEPA/StudyAccounting.lean": "82ae76c074676e0d9daff080957299747aeef1e05f5f6e06a42e927a2881be51",
     "research/formal/FMMJEPA/TimeComplexity.lean": "c370091ffbb13a484081456277afc9279091567413ac18f885b3112897824565",
-    "research/formal/FMMJEPA.lean": "be12336ac22f6cacfd7fe50c619cd19185a586742a546f177b8eaa33adb96ec9",
+    "research/formal/FMMJEPA.lean": "748068e6e5ff7f8026241e176d52c81f06a3f86660dd1422de6be9fb33268dc0",
     "research/formal/lake-manifest.json": "dc526b0edcbc338db177d5d4f1c2d28e150db32ea0be09f73bd480dc403a1052",
     "research/formal/lakefile.toml": "f9be4b54774d703f25e5e72b37e136ae4a943eec969f3e02f807d64fbbe42598",
     "research/formal/lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
     "research/registry/architecture.json": "4042da5873368efdcf101a4835dcd183c19e9684d4907d47cdda03e09427e0ca",
     "research/registry/statement_changes.json": "ce81775a3963fb8af24d256dfbadff0ffdefdab3d70130a9215f98b15b7827a1",
-    "research/registry/theorems.json": "58f5977faf920b9b8ea16d3a595a96f7cfe669104373e2465d156991df5732f5",
+    "research/registry/theorems.json": "ca131ed77ef2b575d64773d97085b6288589ea8e8f1b1f559717e6be9a2a09ff",
     "research/verification/Audit.lean": "2d99423d2ece8ebd19c70221f88c0576e3f57c5b422ef473483c7e02d63968d9",
     "research/verification/verify_formal.ipynb": "93a7662ffa5fbc8a2f437180462a8bdb79bc3c857b455624c32fe8be3da0c016"
   },
@@ -998,6 +999,228 @@
         "congrFun'",
         "funext",
         "pow_two"
+      ]
+    },
+    "COST-013": {
+      "declaration": "FMMJEPA.Cost.predictor_calls_exact",
+      "classification": "re-derived result",
+      "accepted_claim_sha256": "8d416c0391e9abf3b8073c184572797356889a10374785dc6ebecf15e6d105bf",
+      "module": "FMMJEPA.PredictorSequenceCost",
+      "statement_sha256": "819245f816c778ec31434d271177bcaf7613c5889a17788a3e4c309a98402506",
+      "statement": "∀ {b : ℕ} (C d : ℕ) (target : Fin b → ℕ), FMMJEPA.Cost.predictorCalls C d target = 2 * d * ∑ j, (C + target j) ^ 2",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Cost.predictorCalls",
+        "FMMJEPA.Cost.predictorCalls.eq_1",
+        "FMMJEPA.Cost.predictorPass",
+        "FMMJEPA.Cost.predictor_exact",
+        "FMMJEPA.Cost.products"
+      ],
+      "direct_external_theorems": [
+        "Finset.mul_sum",
+        "Finset.sum_congr",
+        "Mathlib.Meta.NormNum.IsNat.of_raw",
+        "Mathlib.Meta.NormNum.IsNat.to_raw_eq",
+        "Mathlib.Meta.NormNum.isNat_add",
+        "Mathlib.Meta.NormNum.isNat_mul",
+        "Mathlib.Meta.NormNum.isNat_ofNat",
+        "Mathlib.Tactic.Ring.add_congr",
+        "Mathlib.Tactic.Ring.add_mul",
+        "Mathlib.Tactic.Ring.add_overlap_pf",
+        "Mathlib.Tactic.Ring.add_pf_add_gt",
+        "Mathlib.Tactic.Ring.add_pf_add_lt",
+        "Mathlib.Tactic.Ring.add_pf_add_overlap",
+        "Mathlib.Tactic.Ring.add_pf_add_zero",
+        "Mathlib.Tactic.Ring.add_pf_zero_add",
+        "Mathlib.Tactic.Ring.atom_pf",
+        "Mathlib.Tactic.Ring.cast_pos",
+        "Mathlib.Tactic.Ring.coeff_one",
+        "Mathlib.Tactic.Ring.mul_add",
+        "Mathlib.Tactic.Ring.mul_congr",
+        "Mathlib.Tactic.Ring.mul_one",
+        "Mathlib.Tactic.Ring.mul_pf_left",
+        "Mathlib.Tactic.Ring.mul_pf_right",
+        "Mathlib.Tactic.Ring.mul_pp_pf_overlap",
+        "Mathlib.Tactic.Ring.mul_zero",
+        "Mathlib.Tactic.Ring.of_eq",
+        "Mathlib.Tactic.Ring.one_mul",
+        "Mathlib.Tactic.Ring.pow_add",
+        "Mathlib.Tactic.Ring.pow_bit0",
+        "Mathlib.Tactic.Ring.pow_congr",
+        "Mathlib.Tactic.Ring.pow_nat",
+        "Mathlib.Tactic.Ring.pow_one",
+        "Mathlib.Tactic.Ring.pow_one_cast",
+        "Mathlib.Tactic.Ring.pow_zero",
+        "Mathlib.Tactic.Ring.zero_mul",
+        "congrArg"
+      ]
+    },
+    "COST-014": {
+      "declaration": "FMMJEPA.Cost.predictor_calls_upper",
+      "classification": "conditional theorem",
+      "accepted_claim_sha256": "c14d8101095200119559283c57275e8c9c4c8471da116f6c5a8bbd1a071a08e0",
+      "module": "FMMJEPA.PredictorSequenceCost",
+      "statement_sha256": "e6840e44bfd25558dd23ee1bb6e2a76a0821c4462afe5611cc43ac241ef30bee",
+      "statement": "∀ {b : ℕ} (C d S : ℕ) (target : Fin b → ℕ),\n  (∀ (j : Fin b), C + target j ≤ S) → FMMJEPA.Cost.predictorCalls C d target ≤ 2 * d * (b * S ^ 2)",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Cost.predictorCalls",
+        "FMMJEPA.Cost.predictor_calls_exact"
+      ],
+      "direct_external_theorems": [
+        "Eq.trans",
+        "Finset.sum_const",
+        "Finset.sum_le_sum",
+        "Fintype.card_fin",
+        "IsOrderedAddMonoid.toAddLeftMono",
+        "Nat.instIsOrderedAddMonoid",
+        "Nat.mul_le_mul_left",
+        "Nat.pow_le_pow_left",
+        "congrArg",
+        "congrFun'",
+        "eq_self",
+        "of_eq_true"
+      ]
+    },
+    "COST-015": {
+      "declaration": "FMMJEPA.Cost.predictor_calls_fraction",
+      "classification": "conditional theorem",
+      "accepted_claim_sha256": "b88bbdffc02cf7909e46107f2668fff47107fbe9ae9f6a87072fc603d14bcd55",
+      "module": "FMMJEPA.PredictorSequenceCost",
+      "statement_sha256": "5a0a7453df99c671cbde5e4908fd8eaf09793c4f6f7157754676194b13c04186",
+      "statement": "∀ {b : ℕ} (C d G k other : ℕ) (target : Fin b → ℕ),\n  (∀ (j : Fin b), G ≤ k * (C + target j)) →\n    2 * d * (b * G ^ 2) ≤ k ^ 2 * (other + FMMJEPA.Cost.predictorCalls C d target)",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Cost.predictorCalls",
+        "FMMJEPA.Cost.predictor_calls_exact"
+      ],
+      "direct_external_theorems": [
+        "Eq.trans",
+        "Finset.mul_sum",
+        "Finset.sum_congr",
+        "Finset.sum_const",
+        "Finset.sum_le_sum",
+        "Fintype.card_fin",
+        "IsOrderedAddMonoid.toAddLeftMono",
+        "Mathlib.Meta.NormNum.isNat_ofNat",
+        "Mathlib.Tactic.Ring.add_mul",
+        "Mathlib.Tactic.Ring.add_pf_add_zero",
+        "Mathlib.Tactic.Ring.atom_pf",
+        "Mathlib.Tactic.Ring.cast_pos",
+        "Mathlib.Tactic.Ring.mul_add",
+        "Mathlib.Tactic.Ring.mul_congr",
+        "Mathlib.Tactic.Ring.mul_one",
+        "Mathlib.Tactic.Ring.mul_pf_left",
+        "Mathlib.Tactic.Ring.mul_pf_right",
+        "Mathlib.Tactic.Ring.mul_pow",
+        "Mathlib.Tactic.Ring.mul_zero",
+        "Mathlib.Tactic.Ring.of_eq",
+        "Mathlib.Tactic.Ring.one_mul",
+        "Mathlib.Tactic.Ring.one_pow",
+        "Mathlib.Tactic.Ring.pow_add",
+        "Mathlib.Tactic.Ring.pow_congr",
+        "Mathlib.Tactic.Ring.pow_zero",
+        "Mathlib.Tactic.Ring.single_pow",
+        "Mathlib.Tactic.Ring.zero_mul",
+        "Nat.instIsOrderedAddMonoid",
+        "Nat.le_add_left",
+        "Nat.mul_le_mul_left",
+        "Nat.pow_le_pow_left",
+        "congr",
+        "congrArg",
+        "congrFun'",
+        "eq_self",
+        "mul_pow",
+        "of_eq_true"
+      ]
+    },
+    "COST-016": {
+      "declaration": "FMMJEPA.Cost.predictor_repeated_context",
+      "classification": "application of an existing theorem",
+      "accepted_claim_sha256": "61bf51aee5b088348437a2dd9a37a77b8356850ded4e1baa0f3662992b1e7046",
+      "module": "FMMJEPA.PredictorSequenceCost",
+      "statement_sha256": "51650194c922586fd3c0807b8de2f5588dff4dfa0587df0f20f90e5e4d6a7181",
+      "statement": "∀ {b : ℕ} (C d other : ℕ) (target : Fin b → ℕ), 2 * d * (b * C ^ 2) ≤ other + FMMJEPA.Cost.predictorCalls C d target",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Cost.predictorCalls",
+        "FMMJEPA.Cost.predictor_calls_fraction"
+      ],
+      "direct_external_theorems": [
+        "AddLeftCancelSemigroup.toIsLeftCancelAdd",
+        "Eq.trans",
+        "IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT",
+        "IsOrderedAddMonoid.toAddLeftMono",
+        "Nat.instCanonicallyOrderedAdd",
+        "Nat.instIsOrderedAddMonoid",
+        "congrArg",
+        "congrFun'",
+        "contravariant_lt_of_covariant_le",
+        "le_mul_iff_one_le_right'._simp_3",
+        "of_eq_true",
+        "one_le._simp_3",
+        "one_mul",
+        "one_pow"
+      ]
+    },
+    "COST-017": {
+      "declaration": "FMMJEPA.Cost.predictor_context_fraction",
+      "classification": "conditional theorem",
+      "accepted_claim_sha256": "e6480654db6c3fbaff23c982f6f625397a6eef1743d300d384b1293995bdfbaa",
+      "module": "FMMJEPA.PredictorSequenceCost",
+      "statement_sha256": "3707b5a3db8260f76c69105e00a84ee81a5f3e4e8d2d3cbe1a9e24d736b3e5e7",
+      "statement": "∀ {b : ℕ} (C d G k other : ℕ) (target : Fin b → ℕ),\n  G ≤ k * C → 2 * d * (b * G ^ 2) ≤ k ^ 2 * (other + FMMJEPA.Cost.predictorCalls C d target)",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Cost.predictorCalls",
+        "FMMJEPA.Cost.predictor_calls_fraction"
+      ],
+      "direct_external_theorems": [
+        "LE.le.trans",
+        "Nat.le_add_right",
+        "Nat.mul_le_mul_left"
+      ]
+    },
+    "COST-018": {
+      "declaration": "FMMJEPA.Cost.predictor_target_fraction",
+      "classification": "conditional theorem",
+      "accepted_claim_sha256": "9c7724f12e6e66bff483d1abe7bb093b046e2b4a406eb928ec85c3b14040814a",
+      "module": "FMMJEPA.PredictorSequenceCost",
+      "statement_sha256": "e73c5c49d494b6defe5a2eda17f3e55c0dc3400fffbd069bd71251c4b21ca7d1",
+      "statement": "∀ {b : ℕ} (C d G k other : ℕ) (target : Fin b → ℕ),\n  (∀ (j : Fin b), G ≤ k * target j) → 2 * d * (b * G ^ 2) ≤ k ^ 2 * (other + FMMJEPA.Cost.predictorCalls C d target)",
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project_dependencies": [
+        "FMMJEPA.Cost.predictorCalls",
+        "FMMJEPA.Cost.predictor_calls_fraction"
+      ],
+      "direct_external_theorems": [
+        "LE.le.trans",
+        "Nat.le_add_left",
+        "Nat.mul_le_mul_left"
       ]
     },
     "EQ-001": {

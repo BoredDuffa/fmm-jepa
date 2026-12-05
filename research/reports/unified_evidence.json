@@ -307,17 +307,17 @@
   "proof_and_numerical_evidence": {
     "theorems": {
       "path": "research/registry/theorems.json",
-      "sha256": "58f5977faf920b9b8ea16d3a595a96f7cfe669104373e2465d156991df5732f5"
+      "sha256": "ca131ed77ef2b575d64773d97085b6288589ea8e8f1b1f559717e6be9a2a09ff"
     },
     "formal_receipt": {
       "path": "research/reports/formal_verification.json",
-      "sha256": "e0c919ee7596855825099e17558d140037db2949461a650426f5ef9b463fc4cd"
+      "sha256": "fd12c9e8fb14e7aa1414de444da76a9c560e49ae9c1d9b8a4ac22352d8bef8fc"
     },
-    "registered_theorems": 72,
-    "declarations_audited": 303,
+    "registered_theorems": 78,
+    "declarations_audited": 311,
     "traceability": {
       "path": "research/verification/traceability.md",
-      "sha256": "be6954a5cb5d3cb838c136e336da5f8778f619732e22b909844f4b0f517f6463"
+      "sha256": "80da8211f78f0eac4fdc6ec64717c6eac6bdc6c745c2607263d0bd5fa38b7692"
     },
     "independent_review": [
       {

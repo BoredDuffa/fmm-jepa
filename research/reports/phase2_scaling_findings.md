@@ -91,6 +91,20 @@ The positive root is $x\approx2.893$, or **2,962 patches**. An 8-pixel patch sid
 
 The finite-rank global encoder and bounded local neighborhood explain why the encoder can use fewer operations on long sequences. The complete system also runs a dense predictor with shape-dependent padding and a backward pass. A model in terms of actual valid/padded context and target lengths may account for the within-grid variation more directly than original-grid size alone. At the largest grid the forward crossover varies with the mask, and the four-target backward contribution was not isolated. These are concrete open questions for a future scaling theory.
 
+### Why the dense predictor gives quadratic work
+
+Each of the four predictor calls concatenates all padded context slots and one padded target block, so $P_b=N_c+N_{t,b}$ for block $b$. With microbatch $B$, two layers, four heads and head width 32, the two forward dense contractions use
+$$
+W_{\rm pred}=2B\cdot2\cdot4\cdot32\sum_{b=1}^{4}P_b^2.
+$$
+The value mask removes invalid contributions without reducing the dense dimensions.
+
+Write $G=s^2$ for a square patch grid with $s\ge10$. A normal target draws area fraction $a\in[0.15,0.20]$ and aspect ratio $r\in[0.75,1.5]$. Both unrounded sides $s\sqrt{a/r}$ and $s\sqrt{ar}$ exceed $0.3s$. Nearest-integer rounding removes at most $1/2$ per side, leaving at least $s/4$. Clipping to the grid preserves that bound. The per-block singleton retry fallback fails the production minimum of two target cells. If all whole-mask proposals fail, the wrapper chooses a square of side $\lfloor s\sqrt{0.15}\rfloor\ge s/4$. At $s\ge10$ this square and its complement meet the target and context minima. These dimension bounds use the source's scalar arithmetic model for supported finite grids.
+
+Thus every valid target has at least $G/16$ cells. Padding preserves this lower bound, and neither padded context nor padded target can exceed $G$. Consequently $G/16\le P_b\le2G$ and $8BG^2\le W_{\rm pred}\le8192BG^2$. The whole update has at least this much work. Positive-density context is unnecessary for the argument. A clipped context rectangle can contain fewer cells than its nominal area before the target union is removed. [Sampler](../../recovered_source/fmm_jepa/data.ipynb) · [Production wrapper](../experiments/01_matched_training.ipynb) · [Predictor](../../recovered_source/fmm_jepa/models.ipynb)
+
+At the 256-pixel training shape the $32\times32$ grid gives a stronger finite bound. Each rounded target side is at least ten. For a rectangle with fewer than 143 cells, the smaller side is ten with larger side at most 14, or eleven with larger side at most 12. The pre-rounding area would be at most $10.5\cdot14.5=152.25$, below the minimum proposed area $0.15\cdot1024=153.6$. The whole-mask fallback is $12\times12$. Adding the four guaranteed context slots gives at least **147 positions per predictor call**, before any extra batch padding. The product bounds do not assign a fraction of A100 runtime or imply a materialized square attention tensor.
+
 The [reproduction guide and checksummed public receipts](phase2_results/README.md) include all input hashes, order, component runtimes, memory peaks, hardware identity, releases and analysis instructions. The separate [dataset compute plan](phase2_compute_budget.md) estimates ImageNet-100 and RESISC45 costs from archived real-data training throughput. A synthetic B2 scaling speedup does not justify substituting that throughput into those budgets.
 
 The [independent raw-receipt audit](../verification/phase2_adversarial_review.md) reconstructed mask pairing, execution order, candidate contrasts and crossover directions.

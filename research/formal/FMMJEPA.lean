@@ -3,6 +3,7 @@ import FMMJEPA.Mixture
 import FMMJEPA.LogitBounds
 import FMMJEPA.OperatorEquivalence
 import FMMJEPA.TimeComplexity
+import FMMJEPA.PredictorSequenceCost
 import FMMJEPA.Expressivity
 import FMMJEPA.SlotGeometry
 import FMMJEPA.Statistics

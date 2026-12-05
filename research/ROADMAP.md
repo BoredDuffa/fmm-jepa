@@ -19,7 +19,7 @@ The mathematical researcher writes informal derivations and boundary cases. The 
 
 Reuse [the original mathematical description](../docs/ATTENTION.md), [the Food101 protocol](../docs/STUDY.md), [CPU and GPU operator tests](../notebooks/05_tiled_local_attention.ipynb), [matched full-update checks](../notebooks/07_validate_tiled_training.ipynb) and [the prediction and timing audit](../notebooks/94_audit_and_export_tiled_food101.ipynb). The [research log](RESEARCH_LOG.md) records new evidence. Draft plans do not count as data, and an empirical scaling exponent does not certify asymptotic complexity.
 
-The formal audit verified 72 reviewed statements and inspected 303 project declarations. [Theorem records](registry/theorems.json) · [Proof and numerical traceability](verification/traceability.md) · [Mathematical manuscript](reports/manuscript.pdf) · [Phase 2 compute budget](reports/phase2_compute_budget.md)
+The formal audit verified 78 reviewed statements and inspected 311 project declarations. [Theorem records](registry/theorems.json) · [Proof and numerical traceability](verification/traceability.md) · [Mathematical manuscript](reports/manuscript.pdf) · [Phase 2 compute budget](reports/phase2_compute_budget.md)
 
 [Dataset access, splits and duplicate handling](protocols/dataset_provenance.md) · [Materialised public membership audit](analysis/dataset_audit/README.md) · [Original and historical tiled Food101 contrasts](reports/food101_contrasts.csv)
 
