@@ -1,0 +1,56 @@
+\section{Trainable parameters and the equal-time endpoint}
+
+Let \(A(i,o)=(i+1)o\) count a biased linear layer, and \(L(D)=2D\)
+count the scale and shift of a LayerNorm. An encoder block of width \(D\)
+and MLP hidden width \(m\) contributes
+\begin{equation}
+ B(D,m)=2L(D)+A(D,3D)+A(D,D)+A(D,m)+A(m,D).
+\end{equation}
+The two middle attention projections implement QKV and its output.
+The FMM block adds \(e=2HhR+2H\) parameters from two feature banks,
+one feature temperature and one gate per head. The head count is \(H\),
+the head width is \(h\) and the rank is \(R\). Its three disabled geometry
+scalars per head have their gradients disabled.
+
+An RGB encoder with patch side \(p\), width \(D\) and \(b\) blocks has
+\(E=A(3p^2,D)+b[B(D,m)+e]+L(D)\) trainable parameters. For dense
+encoders \(e=0\). The positional features contain no trained weights.
+All three arms share a predictor of width \(q=128\), with two dense
+blocks and a single learned mask token of length \(q\). Its count is
+\begin{equation}
+ P=A(D,q)+q+2B(q,4q)+L(q)+A(q,D)=446{,}400,\qquad D=192 .
+\end{equation}
+Repeated calls for the four target blocks reuse these weights. The EMA
+teacher is a frozen encoder copy and contributes zero online trainable
+parameters. For \(p=8,\ b=4,\ H=3,\ h=R=64\), the runtime census on
+the three constructed models agrees with \(E+P\) in each row.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Arm & \(m\) & \(e\) per block & Trainable encoder & Online total\\
+\midrule
+Standard ViT & 768 & 0 & 1,816,896 & 2,263,296\\
+FMM & 768 & 24,582 & 1,915,224 & 2,361,624\\
+Wide ViT & 832 & 0 & 1,915,456 & 2,361,856\\
+\bottomrule
+\end{tabular}
+\end{center}
+Widening the MLP adds \(4(832-768)(2D+1)=98{,}560\) scalars.
+The FMM additions total \(98{,}328\), leaving 232 more in wide ViT.
+
+\paragraph{Charged training time.}
+For a chronological list of observed, nonnegative attempt durations \(s\),
+write \(C(s)=\sum_{t\in s}t\). Concatenation gives
+\(C(s\Vert u)=C(s)+C(u)\ge C(s)\). If \(s\) ends at the last committed
+eligible update, write \(T\) for the allowance, \(u\) for subsequent
+charged retries and \(c\) for the synchronised crossing attempt. Then
+\begin{equation}
+ C(s)\le T<C(s)+C(u)+c
+ \quad\Longrightarrow\quad
+ 0\le T-C(s)<C(u)+c .
+\end{equation}
+With no intervening retries the unused allowance is strictly smaller
+than the crossing attempt. Unmeasured interruptions and unmatched
+charge/checkpoint records make an endpoint ineligible. A cloud bill also
+covers reserved GPUs during preflight, checkpointing, probes and idle
+time. Its limit requires a separate allocation and release deadline.

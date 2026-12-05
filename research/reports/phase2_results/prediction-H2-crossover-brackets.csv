@@ -1,0 +1,5 @@
+contrast,lower_grid_tokens,upper_grid_tokens,lower_ratio,upper_ratio,n_pairs_lower,n_pairs_upper
+attention_forward_fastest_dense_over_tiled,9216,16384,0.5642549721631902,1.2587809011394484,3,3
+attention_backward_fastest_dense_over_tiled,1024,2304,0.5133250040961024,1.9574452277924799,3,3
+attention_forward_fastest_all_three_dense_over_tiled,9216,16384,0.5642549721631902,1.2587809011394484,3,3
+attention_backward_fastest_all_three_dense_over_tiled,1024,2304,0.5094768352982111,1.945640036590464,3,3

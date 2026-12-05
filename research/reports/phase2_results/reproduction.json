@@ -1,0 +1,45 @@
+{
+  "analysis_artifact_sha256": {
+    "allocated.svg": "46d22236603c3764a6a53e276fc312e890a55020dca1117ea8ab3f0c2ca27570",
+    "backend-by-stage.csv": "be573572dce81753efb2be55d98674b5aa1fb8732e73acfdde6aa342f2184977",
+    "blocks.csv": "fcfc8434d60e4a62f5a65d26d430c5b8acb67485702ee0ce541bc4952b39a6fa",
+    "coverage.json": "afca3ce0c50366225c7c03c08a7d9e48e262ab2b583bb862c03b047d8d0b7039",
+    "crossover-brackets.csv": "ce08c7966ebe80c0ea70d12baab95cc31d78fdce009ce51986687a0dfea5c988",
+    "environment.json": "a91a724143640a1c61f85b2e260b5db6a1540c89c585b168cd81fcdc28d8fbbd",
+    "execution-order.csv": "844f25fea161e413f6f5c4ad49ff397022cddf90b5ee49ba9ad28873cce79775",
+    "gpu_budget.json": "ff148106573f6dd8f5e698adbfc60c3b8ddf0736b5f124f2e6f79437880aea26",
+    "matched-update-timings.csv": "6a9dc417bc1573a7a3db4b1401d94378a4594f43f089629521a253ef5a1b6d73",
+    "observations.csv": "38eb4b9d7b7ce00dbb120ab3e42e9054ebbe2b06c80c16f76b5c565ee6e98fdc",
+    "overview.pdf": "1de866940341385979cc74239d3299bd1dcb19ce116a414b197938ea17a75539",
+    "overview.svg": "00ac1c22c0ee1ccc2a8748fad526161260d53ebb0997cd516cd5af004b913075",
+    "paired-differences.csv": "ece7f8b951b75f063f664f13cc2ac232ee860982bff7a78cd3a3b9b8704b3cbc",
+    "prediction-H2-crossover-brackets.csv": "4313a79334f1dad1df84771ec6765cc0359ec3412a91d7fa47b1a7eb243b3012",
+    "prediction-blocks.csv": "b0eb4ee65e2d04d602aa5bc2a240d1a09a3abe4ffe03872b26db2639a5c901f7",
+    "prediction-summary.csv": "d4bd088535ef52b9c2f7bd6197d05257b37cb5bed508baaacfea222f8253a647",
+    "publication-provenance.json": "597a7c0338285163fdf9a143cdb6afad547511ba21d1d521b7f370047c96d529",
+    "report.md": "220a97bb752b5cb1581820f589ee467c12a612b27704ffa1d4b0cee829e5494a",
+    "reserved.svg": "152f7e647c6824837a5c6bc6854c532828b483ddf3bfb131bd1a06950eedd442",
+    "residuals.csv": "9bb1fceeb2e6f6462ab92c8c3efff91d44422a7b6dd7174936f22b329bb3353d",
+    "residuals.svg": "3ee872a3e7f598f6ad93dd25d36edd26d713026db6d0c754ba8eeffa973a97ed",
+    "runtime.svg": "373f3c606aefefea0c1e180a60ac9d4e9fa8d087316038663683652bb743a03f",
+    "scaling-models.csv": "0a9649c840ef7b4b79385ecb58c70c041f372668e3ae767f4d8760a0d2c90adb",
+    "screen-report.md": "340440d996cefcef0fb405e09ff015b6f21c9e9fdcb1dd07fa4067cf761a0c66",
+    "screen-review.json": "0ef840a6b0a0839b52975aad86c0051fc08130a7ca33211837b8f8989d0cb44c",
+    "summary.csv": "1c9b8b64c310c4324c1f92ae2b3d6f2ca30934f8371871cbb9dae025ed49de59"
+  },
+  "analysis_notebook_sha256": "91c9c1b4f660d29f50fceb177b9c35f806aad1919c09f4439ff1acb102769af0",
+  "checksummed_receipts": {
+    "extend": 90,
+    "screen": 72
+  },
+  "measurement_notebook_sha256": "197e0d811ff1216d6e833ad116dac2bf1b20911a67ed325c55ba239729ab6c25",
+  "original_private_archive_sha256": "afae500feb50b6b168375c5c3ada1fe414d461df528006afdef8c1f1ede0c7c0",
+  "public_archive_sha256": "60d59c8dae55e6ff6c5d3db468085104e866906804fa3991d9eb9d5bf9e47cb0",
+  "public_replay_verification": {
+    "identical_annotation_csv_rows_except_allocation_and_linked_digests": 2349,
+    "identical_nonidentifying_csvs": 11,
+    "identical_rasterized_figures": 5,
+    "scientific_blocks_byte_identical_except_hardware_identifier": 162
+  },
+  "publication_notebook_sha256": "078487ef1f68b7ced408f2dd02a8d9432bab0452c49a3aec0f0ddcdbec545dcc"
+}

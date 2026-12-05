@@ -1,0 +1,431 @@
+{
+  "schema": "fmm-jepa/unified-evidence-v1",
+  "architecture": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+  "scientific_transfer_confirmations": 0,
+  "transfer_execution_order": {
+    "decision_date": "2026-12-03",
+    "first_dataset": "RESISC45",
+    "replacement_dataset": null,
+    "select_replacement_after": "resisc45-fixed-20261203-r1",
+    "archived_initial_dataset": "ImageNet-100"
+  },
+  "architecture_manifest": {
+    "path": "research/registry/architecture.json",
+    "sha256": "4042da5873368efdcf101a4835dcd183c19e9684d4907d47cdda03e09427e0ca"
+  },
+  "experiment_registry": {
+    "path": "research/registry/experiments.json",
+    "sha256": "73f85f659b75a1574f109e893a55055ce772b756fea6b9119552ce252b711ce2"
+  },
+  "scored_benchmarks": [
+    {
+      "dataset": "Food101",
+      "evidence_class": "empirically supported",
+      "matching": "equal successful updates on fixed data",
+      "inputs": [
+        {
+          "path": "results/tables/confirmation_predictions.csv.gz",
+          "sha256": "f2a574c86e5145c9d87e1362c0d4d4247333d5ecad0fa97df8397f0538990df1"
+        },
+        {
+          "path": "results/tables/registered_confirmation_analysis.json",
+          "sha256": "a78591de94ee0d78a4ee94a225f123e62c102f42e4f7cd00f50bd990699a083a"
+        },
+        {
+          "path": "results/tiled_food101_replay.json",
+          "sha256": "e3ab7593c9eb4cc067ef31a483cd66463fd9510c791e11288ef00cb851517567"
+        }
+      ],
+      "tables": [
+        {
+          "path": "research/reports/food101_runs.csv",
+          "sha256": "00d080240e522d247e116c25e6478849ccfe01fa9332450bbebdd55b907290bf",
+          "grain": "one independently trained model and seed",
+          "key": [
+            "source_study",
+            "arm",
+            "seed"
+          ],
+          "columns": [
+            "dataset",
+            "dataset_fingerprint",
+            "comparison",
+            "tokens_full_grid",
+            "train_images",
+            "gpu_family",
+            "historical_registration_sha256",
+            "seed",
+            "arm",
+            "source_study",
+            "updates",
+            "correct",
+            "test_images",
+            "linear_top1_pct",
+            "knn20_pct",
+            "online_parameters",
+            "feature_rank",
+            "mean_update_seconds",
+            "median_update_seconds",
+            "training_hours",
+            "active_hours_including_probe",
+            "peak_allocated_gib",
+            "throughput_img_s",
+            "timing_scope",
+            "operator_revision",
+            "accuracy_source",
+            "curve_source"
+          ],
+          "rows": 96
+        },
+        {
+          "path": "research/reports/food101_contrasts.csv",
+          "sha256": "b0a344f64c59b4b6efd69ce65a8f9a361ac57c764ece31a52033763d0ff92c1f",
+          "grain": "one historical paired contrast",
+          "key": [
+            "dataset",
+            "candidate",
+            "control"
+          ],
+          "columns": [
+            "dataset",
+            "candidate",
+            "control",
+            "matched_seeds",
+            "gain_pp",
+            "sd_pp",
+            "se_pp",
+            "lo95_pp",
+            "hi95_pp",
+            "wins",
+            "ties",
+            "losses"
+          ],
+          "rows": 5
+        },
+        {
+          "path": "results/tables/training_by_seed_and_update_block.csv",
+          "sha256": "7252f5a30d6341d5f557c9e519e548feed246796972c8ac19bd3db09e1bc6eaf",
+          "grain": "one model/seed update block",
+          "key": [
+            "seed",
+            "arm",
+            "first_update"
+          ],
+          "columns": [
+            "seed",
+            "arm",
+            "first_update",
+            "last_update",
+            "mean_loss",
+            "mean_gradient_norm_preclip"
+          ],
+          "rows": 5760
+        }
+      ],
+      "registration": {
+        "path": "results/study_protocol.json",
+        "sha256": "fcddc9de43919ba106950495f98b9d61474b49403c6de17eb4e3c1231ca1cb9e"
+      },
+      "limits": [
+        "The earlier tiled replay reuses the recorded controls. Null timing or memory fields denote unpublished values.",
+        "The original training traces cover original FMM and both ViT arms. The historical tiled loss curve was not published in the paired run table.",
+        "The archived tiled checkpoint used an earlier operator revision than the corrected release."
+      ]
+    }
+  ],
+  "synthetic_scaling": {
+    "dataset": "synthetic",
+    "evidence_class": "empirically supported",
+    "inputs": [
+      {
+        "path": "research/reports/phase2_results/raw-receipts.tar.gz",
+        "sha256": "60d59c8dae55e6ff6c5d3db468085104e866906804fa3991d9eb9d5bf9e47cb0"
+      },
+      {
+        "path": "research/reports/phase2_results/reproduction.json",
+        "sha256": "1c010a69a009445c620eb630fb7d979465611f4ada0a46c1df8246ee2fc2e1e7"
+      },
+      {
+        "path": "research/verification/phase2_mask_pairing.json",
+        "sha256": "13f685b7622621ab587424893b90b31811bb74cf72b5282f1387ecf32cf74060"
+      }
+    ],
+    "budget": {
+      "path": "research/reports/phase2_results/gpu_budget.json",
+      "sha256": "ff148106573f6dd8f5e698adbfc60c3b8ddf0736b5f124f2e6f79437880aea26"
+    },
+    "tables": [
+      {
+        "path": "research/reports/phase2_results/blocks.csv",
+        "sha256": "fcfc8434d60e4a62f5a65d26d430c5b8acb67485702ee0ce541bc4952b39a6fa",
+        "grain": "one architecture, shape and randomized fixture",
+        "key": [
+          "stage",
+          "side",
+          "batch",
+          "accum",
+          "block",
+          "arm"
+        ],
+        "columns": [
+          "accum",
+          "arm",
+          "batch",
+          "block",
+          "side",
+          "stage",
+          "scientific_timing_eligible",
+          "grid_tokens",
+          "block_status",
+          "receipt_sha256",
+          "reason",
+          "numerical",
+          "backend_policy",
+          "rejected_backends",
+          "device",
+          "uuid",
+          "fixture",
+          "parameters"
+        ],
+        "rows": 162
+      },
+      {
+        "path": "research/reports/phase2_results/observations.csv",
+        "sha256": "38eb4b9d7b7ce00dbb120ab3e42e9054ebbe2b06c80c16f76b5c565ee6e98fdc",
+        "grain": "one measured or nonmeasured component per block",
+        "key": [
+          "stage",
+          "side",
+          "batch",
+          "accum",
+          "block",
+          "arm",
+          "measurement"
+        ],
+        "columns": [
+          "accum",
+          "arm",
+          "batch",
+          "block",
+          "side",
+          "stage",
+          "scientific_timing_eligible",
+          "grid_tokens",
+          "block_status",
+          "receipt_sha256",
+          "measurement",
+          "teacher_tokens_per_image",
+          "mean_context_valid_per_image",
+          "mean_context_slots_per_image",
+          "mean_context_padding_per_image",
+          "predictor_slots_each_target_by_microbatch",
+          "device_span_ms",
+          "examples",
+          "examples_per_s",
+          "peak_allocated_bytes",
+          "peak_reserved_bytes",
+          "profile",
+          "start_allocated_bytes",
+          "start_reserved_bytes",
+          "status",
+          "wall_s"
+        ],
+        "rows": 2187
+      }
+    ],
+    "limits": [
+      "The architecture/fixture measurements share one physical A100.",
+      "Component, operator and update times overlap in scope and are not additive.",
+      "The synthetic study measures computation without a representation-quality endpoint."
+    ]
+  },
+  "pending_transfer": {
+    "imagenet100": {
+      "dataset": "ImageNet-100",
+      "evidence_class": "unresolved",
+      "scored_confirmation": null,
+      "pipeline_status_by_registration": {
+        "IN100-PILOT": "pixel_access_deferred_by_project_owner",
+        "IN100-UPDATE": "design_pending_registration",
+        "IN100-TIME": "design_pending_registration"
+      },
+      "allocations": {},
+      "pixel_membership_audited": false,
+      "proposed_membership": {
+        "dev": 12662,
+        "test": 5000,
+        "train": 114027
+      },
+      "retained_membership": {},
+      "membership_receipt": {
+        "path": "research/analysis/dataset_audit/report.json",
+        "sha256": "358990b083193e097405419a6175765fe715aab6ecae999d0cff50e6b0a190e8"
+      }
+    },
+    "resisc45": {
+      "dataset": "RESISC45",
+      "evidence_class": "unresolved",
+      "scored_confirmation": null,
+      "pipeline_status_by_registration": {
+        "RESISC-PILOT": "superseded_by_owner_approved_fixed_heldout_study",
+        "RESISC-UPDATE": "registered_family_training_and_probe_in_progress",
+        "RESISC-TIME": "registered_family_training_and_probe_in_progress"
+      },
+      "allocations": {
+        "RESISC-UPDATE": {
+          "group": "RESISC-FIXED"
+        },
+        "RESISC-TIME": {
+          "group": "RESISC-FIXED"
+        }
+      },
+      "pixel_membership_audited": true,
+      "proposed_membership": {
+        "dev": 6300,
+        "test": 6300,
+        "train": 18900
+      },
+      "retained_membership": {
+        "dev": 6299,
+        "test": 6300,
+        "train": 18892
+      },
+      "membership_receipt": {
+        "path": "research/analysis/dataset_audit/report.json",
+        "sha256": "358990b083193e097405419a6175765fe715aab6ecae999d0cff50e6b0a190e8"
+      }
+    }
+  },
+  "transfer_analysis": {
+    "path": "research/reports/transfer_synthesis.json",
+    "sha256": "b3d8e63314e27ce9182017e069792109a1f4aa61703d3c9db60745a3313e8be9"
+  },
+  "transfer_analysis_fixture": {
+    "path": "research/reports/transfer_synthesis_fixture.json",
+    "sha256": "772d6b78dfb02a6a18339a4b72367f5cbb87c38fa12a3225680065c93d996a42"
+  },
+  "proof_and_numerical_evidence": {
+    "theorems": {
+      "path": "research/registry/theorems.json",
+      "sha256": "ca131ed77ef2b575d64773d97085b6288589ea8e8f1b1f559717e6be9a2a09ff"
+    },
+    "formal_receipt": {
+      "path": "research/reports/formal_verification.json",
+      "sha256": "fd12c9e8fb14e7aa1414de444da76a9c560e49ae9c1d9b8a4ac22352d8bef8fc"
+    },
+    "registered_theorems": 78,
+    "declarations_audited": 311,
+    "traceability": {
+      "path": "research/verification/traceability.md",
+      "sha256": "80da8211f78f0eac4fdc6ec64717c6eac6bdc6c745c2607263d0bd5fa38b7692"
+    },
+    "independent_review": [
+      {
+        "path": "research/verification/adversarial_review.md",
+        "sha256": "7e2fe2b2e37fb9d3cf60a84b9d010c7cf9bbf96e3adab1bdd5b0a3e4a2a68732"
+      },
+      {
+        "path": "research/verification/phase2_adversarial_review.md",
+        "sha256": "13f44075d73204f0381c041521c87b58027b241fad0781914cf60670e057e28d"
+      }
+    ],
+    "reference_evidence": [
+      {
+        "id": "KERNEL-88",
+        "scope": "Isolated numerical fixtures for corrected tiled and gathered operators",
+        "path": "results/tiled_attention_equivalence.json",
+        "sha256": "293c56f7971c58305c50571595d1888a209a7b16839e13c416d81c6116dc42e7"
+      },
+      {
+        "id": "CPU-ADJOINT",
+        "scope": "Five FP64 fixtures for the analytic adjoint, finite differences and a separated block example",
+        "path": "research/reports/numerical_reference.json",
+        "sha256": "ad01e128d450f458708a3a4792fc6c8ab0e379edee0ad228af4ba265e20297b6"
+      },
+      {
+        "id": "CPU-ROUNDING",
+        "scope": "Isolated probability-storage precision and twenty CPU encoder layer/output comparisons on two synthetic grids",
+        "path": "research/reports/precision_limits.json",
+        "sha256": "9893afbd8179b981464799f349940270a2f5915505ee7b37abafa7fdb36e8f1b"
+      },
+      {
+        "id": "DATA-INTEGRITY",
+        "scope": "RESISC45 decoded pixel and candidate duplicate checks; ImageNet-100 labels and sealed membership provenance only",
+        "path": "research/analysis/dataset_audit/report.json",
+        "sha256": "358990b083193e097405419a6175765fe715aab6ecae999d0cff50e6b0a190e8"
+      },
+      {
+        "id": "GPU-CORRECTED-STEP",
+        "scope": "Six warmed paired end-to-end FP32 A100 updates on two real, device-resident minibatch streams, plus gradient, optimisation, EMA and resume checks on the corrected public implementation.",
+        "path": "results/public_tiled_training_validation.json",
+        "sha256": "84da64aeffdc1562d9a552f4e7eb66e80a536d56ee3e798db4239ff85647d800"
+      },
+      {
+        "id": "SPATIAL-GRAPH",
+        "scope": "CPU enumeration of masked local neighbourhoods, clipped translations, depth-bounded paths and concrete boundary examples.",
+        "path": "research/reports/spatial_reference.json",
+        "sha256": "0f83acd35c41f1539d98106eaf880007791621595f129ea6486938d826ae77b2"
+      },
+      {
+        "id": "FOOD-FAR-SPECTRA",
+        "scope": "384 FP64 attention block spectra reconstructed from two frozen dense ViT encoders on eight Food101 training images.",
+        "path": "research/reports/food101_far_spectra.json",
+        "sha256": "f2c6988b70880323459c2201caf07877e6082c4e0527cc783e5a66af71457e36"
+      },
+      {
+        "id": "RESISC-CPU-ACCEPTANCE",
+        "scope": "End-to-end train/dev CPU exercise of all three arms and both budget regimes on a bounded RESISC45 fixture, plus 52 checks covering pilot-based and fixed holdout registration, scoring and authorization.",
+        "path": "research/reports/cross_dataset_acceptance.json",
+        "sha256": "1bc31cd5902dfe3d67c483472cba987e410fce010b809511a8802de86a9459c3"
+      },
+      {
+        "id": "PAIRED-PLANNING-CPU",
+        "scope": "CPU synthetic count fixture for the two-design confirmation decision, checked against independent base R quantiles and noncentral-t probabilities.",
+        "path": "research/reports/paired_planning_validation.json",
+        "sha256": "ef5c0806510c8f21ed2a33f798c2214b2e1a2ade4c1271169a6c6582d1432a00"
+      },
+      {
+        "id": "PAIRED-CONFIRMATION-CPU",
+        "scope": "Synthetic 18-endpoint audit of two primary paired intervals, descriptive contrasts, leave-one-pair-out sensitivity and checks that reject incomplete or altered families.",
+        "path": "research/reports/paired_confirmation_fixture.json",
+        "sha256": "fa5c83937487a227bf39738eb9e214260aedfd5b6738647de2d7757491979aa4"
+      },
+      {
+        "id": "PUBLIC-A100-DEMOS",
+        "scope": "Fresh-kernel public embedding and probe demos, plus corrected operator fixtures on one A100.",
+        "path": "research/verification/public_a100_quickstarts.json",
+        "sha256": "01b5c142565243f76c22434387c483b149064de23cc14bc9c6878a7dbdd29a4d"
+      },
+      {
+        "id": "PUBLIC-A100-LOCAL",
+        "scope": "Independent fresh run of the public numerical equivalence suite and operator-level benchmarks on A100.",
+        "path": "research/verification/public_a100_operator_equivalence.json",
+        "sha256": "3bc48719ee61051390bce8e6c8eda3221f3765bcb8b94f8c4d44bca00d6b6d75"
+      },
+      {
+        "id": "P2-SCREEN-REVIEW",
+        "scope": "Published derivative of the screening decision, including reference to the original immutable gate digest.",
+        "path": "research/reports/phase2_results/screen-review.json",
+        "sha256": "0ef840a6b0a0839b52975aad86c0051fc08130a7ca33211837b8f8989d0cb44c"
+      },
+      {
+        "id": "P2-REPRODUCTION",
+        "scope": "Aggregate checksums of the reproducible analysis of 162 blocks and both study stages.",
+        "path": "research/reports/phase2_results/reproduction.json",
+        "sha256": "1c010a69a009445c620eb630fb7d979465611f4ada0a46c1df8246ee2fc2e1e7"
+      },
+      {
+        "id": "P2-MASK-PAIRING",
+        "scope": "Deterministic CPU reconstruction of the mask samples and reconciliation with all stored per-arm geometries.",
+        "path": "research/verification/phase2_mask_pairing.json",
+        "sha256": "13f685b7622621ab587424893b90b31811bb74cf72b5282f1387ecf32cf74060"
+      },
+      {
+        "id": "RESISC-FIXED-CUDA-PREFLIGHT",
+        "scope": "Concurrent A100 production-shape checkpoint/resume and timed-boundary rehearsal for all three models on the audited RESISC45 training view. No held-out scores.",
+        "path": "research/reports/resisc45_fixed_preflight.json",
+        "sha256": "690490c07d442b1e8e500e52bfcdb4f1028e3cc394f19b5af656e49cc2dfd35b"
+      }
+    ]
+  }
+}

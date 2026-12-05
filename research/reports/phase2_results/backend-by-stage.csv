@@ -1,0 +1,433 @@
+arm,grid_tokens,block,batch,accum,measurement,timing_status,profiler_status,sdpa_events,tiled_kernels,tiled_forward_calls
+reference_fmm,256,0,2,1,attention_backward,MEASURED,MEASURED,[],[],0
+reference_fmm,256,0,2,1,attention_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,256,0,2,1,complete_encoder,MEASURED,MEASURED,[],[],0
+reference_fmm,256,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+reference_fmm,256,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,256,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+reference_fmm,256,0,2,1,student_backward,MEASURED,MEASURED,[],[],0
+reference_fmm,256,0,2,1,student_forward,MEASURED,MEASURED,[],[],0
+vit,576,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,576,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,576,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,576,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,576,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,576,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,576,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,576,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+archived_fmm,576,0,2,1,attention_backward,MEASURED,MEASURED,[],[],0
+archived_fmm,576,0,2,1,attention_forward,MEASURED,MEASURED,[],[],0
+archived_fmm,576,0,2,1,complete_encoder,MEASURED,MEASURED,[],[],0
+archived_fmm,576,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+archived_fmm,576,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],[],0
+archived_fmm,576,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+archived_fmm,576,0,2,1,student_backward,MEASURED,MEASURED,[],[],0
+archived_fmm,576,0,2,1,student_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,64,0,2,1,attention_backward,MEASURED,MEASURED,[],[],0
+reference_fmm,64,0,2,1,attention_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,64,0,2,1,complete_encoder,MEASURED,MEASURED,[],[],0
+reference_fmm,64,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+reference_fmm,64,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,64,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+reference_fmm,64,0,2,1,student_backward,MEASURED,MEASURED,[],[],0
+reference_fmm,64,0,2,1,student_forward,MEASURED,MEASURED,[],[],0
+vit_fused,64,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,64,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,64,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,64,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,64,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,64,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,64,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,64,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+archived_fmm,1024,0,2,1,attention_backward,MEASURED,MEASURED,[],[],0
+archived_fmm,1024,0,2,1,attention_forward,MEASURED,MEASURED,[],[],0
+archived_fmm,1024,0,2,1,complete_encoder,MEASURED,MEASURED,[],[],0
+archived_fmm,1024,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+archived_fmm,1024,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],[],0
+archived_fmm,1024,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+archived_fmm,1024,0,2,1,student_backward,MEASURED,MEASURED,[],[],0
+archived_fmm,1024,0,2,1,student_forward,MEASURED,MEASURED,[],[],0
+tiled_fmm,1024,0,2,1,attention_backward,MEASURED,MEASURED,[],"[""_backward46""]",0
+tiled_fmm,1024,0,2,1,attention_forward,MEASURED,MEASURED,[],"[""_forward46""]",1
+tiled_fmm,1024,0,2,1,complete_encoder,MEASURED,MEASURED,[],"[""_backward46"", ""_forward46""]",4
+tiled_fmm,1024,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]","[""_backward46"", ""_forward46""]",8
+tiled_fmm,1024,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],"[""_forward46""]",4
+tiled_fmm,1024,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+tiled_fmm,1024,0,2,1,student_backward,MEASURED,MEASURED,[],"[""_backward46""]",0
+tiled_fmm,1024,0,2,1,student_forward,MEASURED,MEASURED,[],"[""_forward46""]",4
+vit,256,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,256,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,256,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,256,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,256,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,256,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,256,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,256,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,1024,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,1024,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,1024,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,1024,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,1024,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,1024,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,1024,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,1024,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+tiled_fmm,256,0,2,1,attention_backward,MEASURED,MEASURED,[],"[""_backward46""]",0
+tiled_fmm,256,0,2,1,attention_forward,MEASURED,MEASURED,[],"[""_forward46""]",1
+tiled_fmm,256,0,2,1,complete_encoder,MEASURED,MEASURED,[],"[""_backward46"", ""_forward46""]",4
+tiled_fmm,256,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]","[""_backward46"", ""_forward46""]",8
+tiled_fmm,256,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],"[""_forward46""]",4
+tiled_fmm,256,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+tiled_fmm,256,0,2,1,student_backward,MEASURED,MEASURED,[],"[""_backward46""]",0
+tiled_fmm,256,0,2,1,student_forward,MEASURED,MEASURED,[],"[""_forward46""]",4
+archived_fmm,256,0,2,1,attention_backward,MEASURED,MEASURED,[],[],0
+archived_fmm,256,0,2,1,attention_forward,MEASURED,MEASURED,[],[],0
+archived_fmm,256,0,2,1,complete_encoder,MEASURED,MEASURED,[],[],0
+archived_fmm,256,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+archived_fmm,256,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],[],0
+archived_fmm,256,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+archived_fmm,256,0,2,1,student_backward,MEASURED,MEASURED,[],[],0
+archived_fmm,256,0,2,1,student_forward,MEASURED,MEASURED,[],[],0
+vit_fused,256,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,256,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,256,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,256,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,256,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,256,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,256,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,256,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+reference_fmm,576,0,2,1,attention_backward,MEASURED,MEASURED,[],[],0
+reference_fmm,576,0,2,1,attention_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,576,0,2,1,complete_encoder,MEASURED,MEASURED,[],[],0
+reference_fmm,576,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+reference_fmm,576,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,576,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+reference_fmm,576,0,2,1,student_backward,MEASURED,MEASURED,[],[],0
+reference_fmm,576,0,2,1,student_forward,MEASURED,MEASURED,[],[],0
+vit_fused,576,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,576,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,576,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,576,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,576,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,576,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,576,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,576,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+tiled_fmm,64,0,2,1,attention_backward,MEASURED,MEASURED,[],"[""_backward46""]",0
+tiled_fmm,64,0,2,1,attention_forward,MEASURED,MEASURED,[],"[""_forward46""]",1
+tiled_fmm,64,0,2,1,complete_encoder,MEASURED,MEASURED,[],"[""_backward46"", ""_forward46""]",4
+tiled_fmm,64,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]","[""_backward46"", ""_forward46""]",8
+tiled_fmm,64,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],"[""_forward46""]",4
+tiled_fmm,64,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+tiled_fmm,64,0,2,1,student_backward,MEASURED,MEASURED,[],"[""_backward46""]",0
+tiled_fmm,64,0,2,1,student_forward,MEASURED,MEASURED,[],"[""_forward46""]",4
+vit_wide,64,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,64,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,64,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,64,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,64,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,64,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,64,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,64,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+reference_fmm,1024,0,2,1,attention_backward,MEASURED,MEASURED,[],[],0
+reference_fmm,1024,0,2,1,attention_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,1024,0,2,1,complete_encoder,MEASURED,MEASURED,[],[],0
+reference_fmm,1024,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+reference_fmm,1024,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,1024,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+reference_fmm,1024,0,2,1,student_backward,MEASURED,MEASURED,[],[],0
+reference_fmm,1024,0,2,1,student_forward,MEASURED,MEASURED,[],[],0
+vit,1024,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,1024,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,1024,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,1024,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,1024,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,1024,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,1024,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,1024,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+archived_fmm,64,0,2,1,attention_backward,MEASURED,MEASURED,[],[],0
+archived_fmm,64,0,2,1,attention_forward,MEASURED,MEASURED,[],[],0
+archived_fmm,64,0,2,1,complete_encoder,MEASURED,MEASURED,[],[],0
+archived_fmm,64,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+archived_fmm,64,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],[],0
+archived_fmm,64,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+archived_fmm,64,0,2,1,student_backward,MEASURED,MEASURED,[],[],0
+archived_fmm,64,0,2,1,student_forward,MEASURED,MEASURED,[],[],0
+vit_wide,256,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,256,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,256,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,256,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,256,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,256,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,256,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,256,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+tiled_fmm,576,0,2,1,attention_backward,MEASURED,MEASURED,[],"[""_backward46""]",0
+tiled_fmm,576,0,2,1,attention_forward,MEASURED,MEASURED,[],"[""_forward46""]",1
+tiled_fmm,576,0,2,1,complete_encoder,MEASURED,MEASURED,[],"[""_backward46"", ""_forward46""]",4
+tiled_fmm,576,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]","[""_backward46"", ""_forward46""]",8
+tiled_fmm,576,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],"[""_forward46""]",4
+tiled_fmm,576,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+tiled_fmm,576,0,2,1,student_backward,MEASURED,MEASURED,[],"[""_backward46""]",0
+tiled_fmm,576,0,2,1,student_forward,MEASURED,MEASURED,[],"[""_forward46""]",4
+vit_wide,1024,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,1024,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,1024,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,1024,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,1024,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,1024,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,1024,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,1024,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,576,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,576,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,576,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,576,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,576,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,576,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,576,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,576,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,64,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,64,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,64,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,64,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,64,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,64,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,64,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,64,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+archived_fmm,16384,0,2,1,attention_backward,MEASURED,MEASURED,[],[],0
+archived_fmm,16384,0,2,1,attention_forward,MEASURED,MEASURED,[],[],0
+archived_fmm,16384,0,2,1,complete_encoder,MEASURED,MEASURED,[],[],0
+archived_fmm,16384,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+archived_fmm,16384,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],[],0
+archived_fmm,16384,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+archived_fmm,16384,0,2,1,student_backward,MEASURED,MEASURED,[],[],0
+archived_fmm,16384,0,2,1,student_forward,MEASURED,MEASURED,[],[],0
+vit_wide,2304,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,2304,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,2304,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,2304,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,2304,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,2304,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,2304,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,2304,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+tiled_fmm,2304,0,2,1,attention_backward,MEASURED,MEASURED,[],"[""_backward46""]",0
+tiled_fmm,2304,0,2,1,attention_forward,MEASURED,MEASURED,[],"[""_forward46""]",1
+tiled_fmm,2304,0,2,1,complete_encoder,MEASURED,MEASURED,[],"[""_backward46"", ""_forward46""]",4
+tiled_fmm,2304,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]","[""_backward46"", ""_forward46""]",8
+tiled_fmm,2304,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],"[""_forward46""]",4
+tiled_fmm,2304,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+tiled_fmm,2304,0,2,1,student_backward,MEASURED,MEASURED,[],"[""_backward46""]",0
+tiled_fmm,2304,0,2,1,student_forward,MEASURED,MEASURED,[],"[""_forward46""]",4
+archived_fmm,1024,0,16,8,attention_backward,MEASURED,MEASURED,[],[],0
+archived_fmm,1024,0,16,8,attention_forward,MEASURED,MEASURED,[],[],0
+archived_fmm,1024,0,16,8,complete_encoder,MEASURED,MEASURED,[],[],0
+archived_fmm,1024,0,16,8,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+archived_fmm,1024,0,16,8,ema_teacher_forward,MEASURED,MEASURED,[],[],0
+archived_fmm,1024,0,16,8,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+archived_fmm,1024,0,16,8,student_backward,MEASURED,MEASURED,[],[],0
+archived_fmm,1024,0,16,8,student_forward,MEASURED,MEASURED,[],[],0
+tiled_fmm,16384,0,2,1,attention_backward,MEASURED,MEASURED,[],"[""_backward46""]",0
+tiled_fmm,16384,0,2,1,attention_forward,MEASURED,MEASURED,[],"[""_forward46""]",1
+tiled_fmm,16384,0,2,1,complete_encoder,MEASURED,MEASURED,[],"[""_backward46"", ""_forward46""]",4
+tiled_fmm,16384,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]","[""_backward46"", ""_forward46""]",8
+tiled_fmm,16384,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],"[""_forward46""]",4
+tiled_fmm,16384,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+tiled_fmm,16384,0,2,1,student_backward,MEASURED,MEASURED,[],"[""_backward46""]",0
+tiled_fmm,16384,0,2,1,student_forward,MEASURED,MEASURED,[],"[""_forward46""]",4
+reference_fmm,2304,0,2,1,attention_backward,MEASURED,MEASURED,[],[],0
+reference_fmm,2304,0,2,1,attention_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,2304,0,2,1,complete_encoder,MEASURED,MEASURED,[],[],0
+reference_fmm,2304,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+reference_fmm,2304,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,2304,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+reference_fmm,2304,0,2,1,student_backward,MEASURED,MEASURED,[],[],0
+reference_fmm,2304,0,2,1,student_forward,MEASURED,MEASURED,[],[],0
+vit,1024,0,16,8,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,1024,0,16,8,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,1024,0,16,8,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,1024,0,16,8,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,1024,0,16,8,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,1024,0,16,8,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,1024,0,16,8,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,1024,0,16,8,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,16384,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,16384,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,16384,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,16384,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,16384,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,16384,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,16384,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,16384,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+reference_fmm,1024,0,16,8,attention_backward,MEASURED,MEASURED,[],[],0
+reference_fmm,1024,0,16,8,attention_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,1024,0,16,8,complete_encoder,MEASURED,MEASURED,[],[],0
+reference_fmm,1024,0,16,8,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+reference_fmm,1024,0,16,8,ema_teacher_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,1024,0,16,8,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+reference_fmm,1024,0,16,8,student_backward,MEASURED,MEASURED,[],[],0
+reference_fmm,1024,0,16,8,student_forward,MEASURED,MEASURED,[],[],0
+vit_wide,9216,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,9216,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,9216,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,9216,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,9216,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,9216,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,9216,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,9216,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,9216,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,9216,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,9216,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,9216,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,9216,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,9216,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,9216,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,9216,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+tiled_fmm,9216,0,2,1,attention_backward,MEASURED,MEASURED,[],"[""_backward46""]",0
+tiled_fmm,9216,0,2,1,attention_forward,MEASURED,MEASURED,[],"[""_forward46""]",1
+tiled_fmm,9216,0,2,1,complete_encoder,MEASURED,MEASURED,[],"[""_backward46"", ""_forward46""]",4
+tiled_fmm,9216,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]","[""_backward46"", ""_forward46""]",8
+tiled_fmm,9216,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],"[""_forward46""]",4
+tiled_fmm,9216,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+tiled_fmm,9216,0,2,1,student_backward,MEASURED,MEASURED,[],"[""_backward46""]",0
+tiled_fmm,9216,0,2,1,student_forward,MEASURED,MEASURED,[],"[""_forward46""]",4
+vit_fused,9216,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,9216,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,9216,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,9216,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,9216,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,9216,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,9216,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,9216,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+archived_fmm,4096,0,2,1,attention_backward,MEASURED,MEASURED,[],[],0
+archived_fmm,4096,0,2,1,attention_forward,MEASURED,MEASURED,[],[],0
+archived_fmm,4096,0,2,1,complete_encoder,MEASURED,MEASURED,[],[],0
+archived_fmm,4096,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+archived_fmm,4096,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],[],0
+archived_fmm,4096,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+archived_fmm,4096,0,2,1,student_backward,MEASURED,MEASURED,[],[],0
+archived_fmm,4096,0,2,1,student_forward,MEASURED,MEASURED,[],[],0
+vit_fused,2304,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,2304,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,2304,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,2304,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,2304,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,2304,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,2304,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,2304,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+reference_fmm,4096,0,2,1,attention_backward,MEASURED,MEASURED,[],[],0
+reference_fmm,4096,0,2,1,attention_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,4096,0,2,1,complete_encoder,MEASURED,MEASURED,[],[],0
+reference_fmm,4096,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+reference_fmm,4096,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,4096,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+reference_fmm,4096,0,2,1,student_backward,MEASURED,MEASURED,[],[],0
+reference_fmm,4096,0,2,1,student_forward,MEASURED,MEASURED,[],[],0
+archived_fmm,9216,0,2,1,attention_backward,MEASURED,MEASURED,[],[],0
+archived_fmm,9216,0,2,1,attention_forward,MEASURED,MEASURED,[],[],0
+archived_fmm,9216,0,2,1,complete_encoder,MEASURED,MEASURED,[],[],0
+archived_fmm,9216,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+archived_fmm,9216,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],[],0
+archived_fmm,9216,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+archived_fmm,9216,0,2,1,student_backward,MEASURED,MEASURED,[],[],0
+archived_fmm,9216,0,2,1,student_forward,MEASURED,MEASURED,[],[],0
+vit,16384,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,16384,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,16384,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,16384,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,16384,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,16384,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,16384,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,16384,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,1024,0,16,8,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,1024,0,16,8,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,1024,0,16,8,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,1024,0,16,8,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,1024,0,16,8,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,1024,0,16,8,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,1024,0,16,8,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,1024,0,16,8,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+tiled_fmm,4096,0,2,1,attention_backward,MEASURED,MEASURED,[],"[""_backward46""]",0
+tiled_fmm,4096,0,2,1,attention_forward,MEASURED,MEASURED,[],"[""_forward46""]",1
+tiled_fmm,4096,0,2,1,complete_encoder,MEASURED,MEASURED,[],"[""_backward46"", ""_forward46""]",4
+tiled_fmm,4096,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]","[""_backward46"", ""_forward46""]",8
+tiled_fmm,4096,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],"[""_forward46""]",4
+tiled_fmm,4096,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+tiled_fmm,4096,0,2,1,student_backward,MEASURED,MEASURED,[],"[""_backward46""]",0
+tiled_fmm,4096,0,2,1,student_forward,MEASURED,MEASURED,[],"[""_forward46""]",4
+vit_fused,4096,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,4096,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,4096,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,4096,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,4096,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,4096,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,4096,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,4096,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+tiled_fmm,1024,0,16,8,attention_backward,MEASURED,MEASURED,[],"[""_backward46""]",0
+tiled_fmm,1024,0,16,8,attention_forward,MEASURED,MEASURED,[],"[""_forward46""]",1
+tiled_fmm,1024,0,16,8,complete_encoder,MEASURED,MEASURED,[],"[""_backward46"", ""_forward46""]",4
+tiled_fmm,1024,0,16,8,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]","[""_backward46"", ""_forward46""]",64
+tiled_fmm,1024,0,16,8,ema_teacher_forward,MEASURED,MEASURED,[],"[""_forward46""]",4
+tiled_fmm,1024,0,16,8,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+tiled_fmm,1024,0,16,8,student_backward,MEASURED,MEASURED,[],"[""_backward46""]",0
+tiled_fmm,1024,0,16,8,student_forward,MEASURED,MEASURED,[],"[""_forward46""]",4
+vit_fused,1024,0,16,8,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,1024,0,16,8,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,1024,0,16,8,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,1024,0,16,8,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,1024,0,16,8,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,1024,0,16,8,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_fused,1024,0,16,8,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_fused,1024,0,16,8,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,4096,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,4096,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,4096,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,4096,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,4096,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,4096,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,4096,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,4096,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,16384,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,16384,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,16384,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,16384,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,16384,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,16384,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,16384,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,16384,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,4096,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,4096,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,4096,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,4096,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,4096,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,4096,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit_wide,4096,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit_wide,4096,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,2304,0,2,1,attention_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,2304,0,2,1,attention_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,2304,0,2,1,complete_encoder,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,2304,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,2304,0,2,1,ema_teacher_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,2304,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+vit,2304,0,2,1,student_backward,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+vit,2304,0,2,1,student_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+archived_fmm,2304,0,2,1,attention_backward,MEASURED,MEASURED,[],[],0
+archived_fmm,2304,0,2,1,attention_forward,MEASURED,MEASURED,[],[],0
+archived_fmm,2304,0,2,1,complete_encoder,MEASURED,MEASURED,[],[],0
+archived_fmm,2304,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+archived_fmm,2304,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],[],0
+archived_fmm,2304,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+archived_fmm,2304,0,2,1,student_backward,MEASURED,MEASURED,[],[],0
+archived_fmm,2304,0,2,1,student_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,16384,0,2,1,attention_backward,MEASURED,MEASURED,[],[],0
+reference_fmm,16384,0,2,1,attention_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,16384,0,2,1,complete_encoder,MEASURED,MEASURED,[],[],0
+reference_fmm,16384,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+reference_fmm,16384,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,16384,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+reference_fmm,16384,0,2,1,student_backward,MEASURED,MEASURED,[],[],0
+reference_fmm,16384,0,2,1,student_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,9216,0,2,1,attention_backward,MEASURED,MEASURED,[],[],0
+reference_fmm,9216,0,2,1,attention_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,9216,0,2,1,complete_encoder,MEASURED,MEASURED,[],[],0
+reference_fmm,9216,0,2,1,complete_update,MEASURED,MEASURED,"[""aten::_efficient_attention_backward"", ""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention"", ""aten::_scaled_dot_product_efficient_attention_backward""]",[],0
+reference_fmm,9216,0,2,1,ema_teacher_forward,MEASURED,MEASURED,[],[],0
+reference_fmm,9216,0,2,1,predictor_forward,MEASURED,MEASURED,"[""aten::_efficient_attention_forward"", ""aten::_scaled_dot_product_efficient_attention""]",[],0
+reference_fmm,9216,0,2,1,student_backward,MEASURED,MEASURED,[],[],0
+reference_fmm,9216,0,2,1,student_forward,MEASURED,MEASURED,[],[],0

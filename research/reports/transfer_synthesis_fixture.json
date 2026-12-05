@@ -1,0 +1,35 @@
+{
+  "fixture_only": true,
+  "negative_checks": {
+    "duplicated_family_under_other_dataset": true,
+    "missing_completed_study": true,
+    "rehashed_changed_binding": true,
+    "tampered_score_digest": true
+  },
+  "notebook_sha256": "1f6ec02634c3317da62d18ef94feb5ba6f61dcd463ed0a994f8f3947e0682b14",
+  "overlap_interval_suppressed": true,
+  "paired_notebook_sha256": "21153a8ae0b338c1b89a77021b4ee0123baf555606e280b970dd0908c8e77c37",
+  "real_studies_scored": 0,
+  "schema": "transfer-synthesis-fixture/v1",
+  "single_dataset_status": "UNRESOLVED",
+  "status": "PASS",
+  "synthetic_endpoint_rows": 36,
+  "synthetic_seed_effect_rows": 24,
+  "undeclared_interval_suppressed": true,
+  "welch_fixture": {
+    "ci_pp": [
+      -2.533915871055048,
+      6.533915871055048
+    ],
+    "confidence_level": 0.95,
+    "control": "vit_wide",
+    "design": "updates",
+    "df": 4.0,
+    "imagenet_minus_resisc_pp": 2.0,
+    "interval_status": "exploratory_disjoint_welch",
+    "n_imagenet": 3,
+    "n_resisc": 3,
+    "seed_id_overlap": 0
+  },
+  "zero_standard_error_handled": true
+}

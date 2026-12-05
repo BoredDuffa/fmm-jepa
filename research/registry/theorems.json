@@ -1,0 +1,2941 @@
+{
+  "schema": "fmm-jepa/theorems-v1",
+  "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+  "proof_dependencies_scope": "Direct project symbols in the kernel type and proof. External theorem constants and full printed statements are in the verification report.",
+  "review_scope": "Internal independent-agent statement and counterexample review; source references provide mathematical or implementation context, without asserting novelty.",
+  "theorems": [
+    {
+      "id": "ACCT-001",
+      "declaration": "FMMJEPA.Accounting.frozen_counts",
+      "formal_module": "FMMJEPA.StudyAccounting",
+      "informal_statement": "The shared predictor has 446,400 trainable scalars. Standard ViT, FMM and wide ViT have 2,263,296, 2,361,624 and 2,361,856 online trainable scalars; wide ViT exceeds FMM by 232.",
+      "assumptions": [
+        "The released biased RGB patch and linear projections, two affine LayerNorms per block, shared predictor mask token and fixed constructor dimensions are counted. Teacher weights, fixed geometry parameters and generated positions are excluded."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "notebooks/00_encoder_definitions.ipynb",
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "results/study_protocol.json",
+        "research/reports/cross_dataset_acceptance.json"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Accounting.kernelExtra",
+        "FMMJEPA.Accounting.predictor",
+        "FMMJEPA.Accounting.studyOnline"
+      ],
+      "axiom_dependencies": [
+        "propext"
+      ],
+      "implementation_relevance": "Checks the three matched architectures for trainable parameter comparability.",
+      "implementation_paths": [
+        "notebooks/00_encoder_definitions.ipynb",
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "results/study_protocol.json"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "The independent reviewer checked every layer against the constructors. Including the teacher, treating the four predictor passes as independent predictors or counting the three disabled geometry quantities per head changes the answer.",
+      "empirical_implications": "The separately measured CPU census of all three instantiated models agrees with the exact totals.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "ba05c8f49f6e171a92da81ffb9f906133a1a3cab98fc24e40aedff135b820c37"
+    },
+    {
+      "id": "ACCT-002",
+      "declaration": "FMMJEPA.Accounting.charged_append",
+      "formal_module": "FMMJEPA.StudyAccounting",
+      "informal_statement": "Appending a finite tail of nonnegative attempt durations adds exactly the tail charge and cannot decrease the elapsed active-time total.",
+      "assumptions": [
+        "Durations are observed nonnegative real numbers in chronological lists; the statement concerns the sum of those observations."
+      ],
+      "classification": "application of an existing theorem",
+      "sources": [
+        "results/study_protocol.json",
+        "research/experiments/01_matched_training.ipynb",
+        "research/protocols/confirmation_design.md"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Accounting.charged"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Checks monotonicity of the trial clock used to select equal-time endpoints.",
+      "implementation_paths": [
+        "results/study_protocol.json"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "Negative refunds break monotonicity. Idle reservation, unobserved interruption duration and work outside the training clock have different accounting rules.",
+      "empirical_implications": "The active-time ledger must retain measured failed and crossing attempts. The formula supplies no bound on a provider bill.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "cfe0d3428a4ee9477b1222dcf223c3c7ed0bffbb8431067b9fe58664959b7a7b"
+    },
+    {
+      "id": "ACCT-003",
+      "declaration": "FMMJEPA.Accounting.crossing_slack",
+      "formal_module": "FMMJEPA.StudyAccounting",
+      "informal_statement": "If the latest eligible checkpoint is within the cap and the next completed crossing attempt takes accumulated charged time beyond it, the unused allowance is nonnegative and strictly smaller than the sum of intervening charged retries and the crossing duration.",
+      "assumptions": [
+        "Complete nonnegative duration ledger; the saved prefix is at or below the cap; the cap is strictly exceeded after the listed retries and crossing attempt."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "results/study_protocol.json",
+        "research/experiments/01_matched_training.ipynb",
+        "research/protocols/confirmation_design.md"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Accounting.charged",
+        "FMMJEPA.Accounting.charged_append"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Interprets the unused allowance reported for the last eligible checkpoint and the measured crossing attempt.",
+      "implementation_paths": [
+        "results/study_protocol.json"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "With cap 10, saved prefix 7, failed attempt 2 and crossing attempt 2, slack 3 exceeds the crossing alone. Equality at the cap is permitted at the saved prefix; a crossing must be strict. Unknown charges invalidate the premise.",
+      "empirical_implications": "The stop-tolerance check uses actual slack. No tolerance, wall-time ceiling or provider billing ceiling follows without further premises.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "ae45d02861397d2f9ebcaeb54eb34e67ad09f6bfe9ffebdc53b6777bdda3bca2"
+    },
+    {
+      "id": "ATT-001",
+      "declaration": "FMMJEPA.feature_pos",
+      "formal_module": "FMMJEPA.FeatureMaps",
+      "informal_statement": "Every real softmax coordinate is positive.",
+      "assumptions": [
+        "Finite real logits; the supplied coordinate witnesses nonempty feature dimension."
+      ],
+      "classification": "established literature result",
+      "sources": [
+        "https://proceedings.mlr.press/v119/katharopoulos20a.html",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.softFeature"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Pointwise mathematical prerequisite for positive affinity.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Finite exponentiation is strictly positive in ℝ. Exponential underflow can give a zero weight in a floating-point implementation.",
+      "empirical_implications": "Inspect real-arithmetic invariants on fixed rows and test floating-point implementations with tolerances.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "5cf6443c2a9f4caec04c4981518dc76a64c5401690c3b8b8b3aeaf969e310369"
+    },
+    {
+      "id": "ATT-002",
+      "declaration": "FMMJEPA.feature_sum_one",
+      "formal_module": "FMMJEPA.FeatureMaps",
+      "informal_statement": "The sum of the learned softmax coordinates is one.",
+      "assumptions": [
+        "Positive feature rank and finite real logits."
+      ],
+      "classification": "established literature result",
+      "sources": [
+        "https://proceedings.mlr.press/v119/katharopoulos20a.html",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.feature_sum_one._simp_1_2",
+        "FMMJEPA.softFeature"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Enables lower bounds on the global normalizer through probability weights.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Rank zero has an empty sum and must be excluded.",
+      "empirical_implications": "Inspect real-arithmetic invariants on fixed rows and test floating-point implementations with tolerances.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "6bd700fb680be062b8fee18fe356a660637b84fae4a534c9ded0f2d07fe64c4d"
+    },
+    {
+      "id": "ATT-003",
+      "declaration": "FMMJEPA.denom_pos",
+      "formal_module": "FMMJEPA.GlobalAttention",
+      "informal_statement": "The global normalizing sum is strictly positive.",
+      "assumptions": [
+        "At least one visible key, positive rank, positive query coordinates and positive coordinates for each visible key."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "https://proceedings.mlr.press/v119/katharopoulos20a.html",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.affinity",
+        "FMMJEPA.denom"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Justifies division for valid exact-arithmetic soft-feature rows.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "An empty visible set or disjoint-support nonnegative features can have zero mass.",
+      "empirical_implications": "Inspect real-arithmetic invariants on fixed rows and test floating-point implementations with tolerances.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "8901f5961400059f8181ebf35d6ef5f540e72dc468e6f619c27c237568317081"
+    },
+    {
+      "id": "ATT-004",
+      "declaration": "FMMJEPA.global_row_sum",
+      "formal_module": "FMMJEPA.GlobalAttention",
+      "informal_statement": "Normalized global weights sum to one on the visible key set.",
+      "assumptions": [
+        "Finite visible set and a nonzero global denominator."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "https://proceedings.mlr.press/v119/katharopoulos20a.html",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.affinity",
+        "FMMJEPA.denom",
+        "FMMJEPA.globalWeight",
+        "FMMJEPA.global_row_sum._simp_1_2"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Use as a visible-query row-sum invariant; positivity requires separate hypotheses.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "A zero denominator or an active artificial floor defeats normalization. The frozen implementation uses a unit replacement only for invalid queries.",
+      "empirical_implications": "Inspect real-arithmetic invariants on fixed rows and test floating-point implementations with tolerances.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "c4bd419c147ead0fbaddfc3f380a816f820b429a1624c4f23b9038e25e6bd607"
+    },
+    {
+      "id": "ATT-005",
+      "declaration": "FMMJEPA.grid_local_row_sum",
+      "formal_module": "FMMJEPA.LocalAttention",
+      "informal_statement": "Local softmax over a visible query's physical neighbors sums to one.",
+      "assumptions": [
+        "Finite real logits, visible query and original-grid square neighborhood."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://proceedings.mlr.press/v119/katharopoulos20a.html",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.localWeight",
+        "FMMJEPA.local_row_sum",
+        "FMMJEPA.neighbors",
+        "FMMJEPA.self_neighbor"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Compare visible local row mass near image boundaries and visibility holes.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "The query supplies a self edge even at radius zero. Dropping self edges without checking support can create an empty row.",
+      "empirical_implications": "Inspect real-arithmetic invariants on fixed rows and test floating-point implementations with tolerances.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "40b23c04718cda456cf51264d95a1dea9759fafca6073419359aec232b743187"
+    },
+    {
+      "id": "ATT-006",
+      "declaration": "FMMJEPA.mixture_row_sum",
+      "formal_module": "FMMJEPA.Mixture",
+      "informal_statement": "An affine mixture of two unit-sum rows has unit sum.",
+      "assumptions": [
+        "Both rows sum to one on the same key set, with one common scalar gate for the row."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "https://proceedings.mlr.press/v119/katharopoulos20a.html",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.mix",
+        "FMMJEPA.mixture_row_sum._simp_1_2"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Checks branch mixing; gating signs and nonnegative weights are needed for a probability interpretation.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "This identity holds even when the gate is outside [0,1]; a normalized row can then contain negative entries. Convexity is a separate claim.",
+      "empirical_implications": "Inspect real-arithmetic invariants on fixed rows and test floating-point implementations with tolerances.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "bcc704ce71838e759ed9af63b4348bc4be273ff83a77f8fdae5c6663eb9350f6"
+    },
+    {
+      "id": "ATT-007",
+      "declaration": "FMMJEPA.padded_output_zero",
+      "formal_module": "FMMJEPA.Mixture",
+      "informal_statement": "A masked-out query gives a zero value-weighted output.",
+      "assumptions": [
+        "The query is outside the visible set, and maskedRow is applied before contraction with finite real values."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://proceedings.mlr.press/v119/katharopoulos20a.html",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.maskedRow",
+        "FMMJEPA.mix"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Inspect the implementation's zeroing of invalid queries after computing a safe denominator.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "A padding index alone does not force zero; the explicit mask does the work. Real zeros do not model NaN propagation.",
+      "empirical_implications": "Inspect real-arithmetic invariants on fixed rows and test floating-point implementations with tolerances.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "ad96180c3aa6e6bfcac65382f0c32acbe87d0621d835c741796917c25725fd70"
+    },
+    {
+      "id": "ATT-008",
+      "declaration": "FMMJEPA.dense_eq_factorized",
+      "formal_module": "FMMJEPA.GlobalAttention",
+      "informal_statement": "For each value coordinate the dense normalized weighted sum equals the global key/value and key-mass summary readout.",
+      "assumptions": [
+        "Finite visible set and feature dimension; Lean uses its total real division convention."
+      ],
+      "classification": "established literature result",
+      "sources": [
+        "https://proceedings.mlr.press/v119/katharopoulos20a.html",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.affinity",
+        "FMMJEPA.denom",
+        "FMMJEPA.dense_eq_factorized._simp_1_4",
+        "FMMJEPA.globalWeight"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Matches the global summary computation. Exact equality over reals does not imply bitwise equality after reassociation.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "With nonzero mass this is ordinary division. Empty or signed zero-mass rows coincide as zeros under total division only.",
+      "empirical_implications": "Inspect real-arithmetic invariants on fixed rows and test floating-point implementations with tolerances.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "c125a81616d74beb2ecb54503ad9a171030875f5af216708641648fd4df786bd"
+    },
+    {
+      "id": "ATT-009",
+      "declaration": "FMMJEPA.local_row_sum",
+      "formal_module": "FMMJEPA.LocalAttention",
+      "informal_statement": "Finite masked softmax normalizes over any nonempty finite support.",
+      "assumptions": [
+        "Nonempty support, finite real logits, decidable membership."
+      ],
+      "classification": "established literature result",
+      "sources": [
+        "https://proceedings.mlr.press/v119/katharopoulos20a.html",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.localWeight",
+        "FMMJEPA.local_row_sum._simp_1_2"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Supplies the finite-support lemma behind the physical-grid result.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Empty support has mass zero, and this hypothesis cannot be omitted.",
+      "empirical_implications": "Inspect real-arithmetic invariants on fixed rows and test floating-point implementations with tolerances.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "9b8fee9402e328070198e7c96d9625130afcf1ef908c258072e9f746a5ad9753"
+    },
+    {
+      "id": "ATT-010",
+      "declaration": "FMMJEPA.mixture_nonneg",
+      "formal_module": "FMMJEPA.Mixture",
+      "informal_statement": "Each gated weight is nonnegative when both component weights are nonnegative.",
+      "assumptions": [
+        "At that coordinate both branch weights are nonnegative and the scalar gate lies in [0,1]."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "https://proceedings.mlr.press/v119/katharopoulos20a.html",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.mix"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "The implemented sigmoid local gate satisfies the exact real gate-range condition.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Taking gate 2, global weight 1 and local weight 0 gives −1.",
+      "empirical_implications": "Inspect real-arithmetic invariants on fixed rows and test floating-point implementations with tolerances.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "b8e98ffb36f4c784176f1f0b738e4743830d1e00d776c7cee6e4ad4d9c9bab89"
+    },
+    {
+      "id": "ATT-011",
+      "declaration": "FMMJEPA.kernel_mixture_row_sum",
+      "formal_module": "FMMJEPA.Mixture",
+      "informal_statement": "The full mixed learned-softmax global and original-grid local row sums to one over the common visible set.",
+      "assumptions": [
+        "Visible physical query, positive rank, finite logits and common real gate across that row."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://proceedings.mlr.press/v119/katharopoulos20a.html",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.denom",
+        "FMMJEPA.denom_pos",
+        "FMMJEPA.feature_pos",
+        "FMMJEPA.globalWeight",
+        "FMMJEPA.global_row_sum",
+        "FMMJEPA.grid_local_row_sum",
+        "FMMJEPA.localWeight",
+        "FMMJEPA.mix",
+        "FMMJEPA.mixture_row_sum",
+        "FMMJEPA.neighbor_iff",
+        "FMMJEPA.neighbors",
+        "FMMJEPA.offset",
+        "FMMJEPA.softFeature",
+        "FMMJEPA.window"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Provides the end-to-end single-row mathematical invariant for the implemented mixer before output projection.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "The proof derives positive global mass and a self edge, and extends the local row by zeros outside its neighborhood. Empty or padded queries require the separate zero-row statement.",
+      "empirical_implications": "Inspect real-arithmetic invariants on fixed rows and test floating-point implementations with tolerances.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "375a3cbd9dbd45c766f4797d7a3aae27718af28bbe34bf7a30a957647b797233"
+    },
+    {
+      "id": "COST-001",
+      "declaration": "FMMJEPA.Cost.mixing_exact",
+      "formal_module": "FMMJEPA.TimeComplexity",
+      "informal_statement": "The listed learned-global, local and gate contractions use N(4Rd+R+2Ld+2d) scalar products of individual pairs.",
+      "assumptions": [
+        "Eight explicit dot batches, fixed head and sample, charges one multiplication per coordinate including each padded local slot."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://proceedings.mlr.press/v119/katharopoulos20a.html",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.DotBatch",
+        "FMMJEPA.Cost.DotBatch.mk",
+        "FMMJEPA.Cost.DotBatch.products",
+        "FMMJEPA.Cost.forwardPass",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "propext"
+      ],
+      "implementation_relevance": "Forms a shape-level arithmetic prediction for these named contractions.",
+      "implementation_paths": [
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb",
+        "recovered_source/fmm_jepa/models.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "At radius zero L=1 and at N=0 the formula gives the expected scalar counts. It excludes exponentials, additions, projections outside the list and memory traffic.",
+      "empirical_implications": "Compare shape-level work predictions with instrumented execution at matched shapes and precision.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "7a33203ee66672780d036d25d3e5ba6ad69a08b6b817fd8cd47ee0ffae6da9b9"
+    },
+    {
+      "id": "COST-002",
+      "declaration": "FMMJEPA.Cost.mixing_fixed_rank",
+      "formal_module": "FMMJEPA.TimeComplexity",
+      "informal_statement": "The count of the listed mixer products is O(N) with fixed rank, head dimension and local slot count.",
+      "assumptions": [
+        "Asymptotics in natural token count with R,d,L constant and the exact loop list in COST-001."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "https://proceedings.mlr.press/v119/katharopoulos20a.html",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.forwardPass",
+        "FMMJEPA.Cost.mixing_exact",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Gives a fixed-shape log–log slope hypothesis limited to the enumerated arithmetic work.",
+      "implementation_paths": [
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb",
+        "recovered_source/fmm_jepa/models.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Letting R or L grow proportionally to N can generate a quadratic term. Wall time is affected by dispatch and memory movement.",
+      "empirical_implications": "Compare shape-level work predictions with instrumented execution at matched shapes and precision.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "ef4c6c64c5c816abf844c60d611e9395a3c4cfefd09e8d76a89a16b559cb0895"
+    },
+    {
+      "id": "COST-003",
+      "declaration": "FMMJEPA.Cost.predictor_exact",
+      "formal_module": "FMMJEPA.TimeComplexity",
+      "informal_statement": "The two dense single-head predictor contractions require 2P²d scalar multiplications.",
+      "assumptions": [
+        "Sequence length P, head dimension d and dense score/value contraction convention."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://proceedings.mlr.press/v119/katharopoulos20a.html",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.predictorPass",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "propext"
+      ],
+      "implementation_relevance": "Identifies a quadratic component of the unchanged dense predictor.",
+      "implementation_paths": [
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb",
+        "recovered_source/fmm_jepa/models.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "A fused kernel may avoid storing the square score matrix while executing dot products. The theorem leaves softmax, projections and memory outside the count.",
+      "empirical_implications": "Compare shape-level work predictions with instrumented execution at matched shapes and precision.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "30424a139800578403b8b3573dc2b645a1dffea63b1ae09ea17192131ae499bd"
+    },
+    {
+      "id": "COST-004",
+      "declaration": "FMMJEPA.Cost.predictor_lower",
+      "formal_module": "FMMJEPA.TimeComplexity",
+      "informal_statement": "If one dense predictor sequence has at least S slots, its named contractions plus any extra nonnegative count use at least 2S²d products.",
+      "assumptions": [
+        "P≥S and a nonnegative natural number of other products."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "https://proceedings.mlr.press/v119/katharopoulos20a.html",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.predictorPass",
+        "FMMJEPA.Cost.predictor_exact",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "propext"
+      ],
+      "implementation_relevance": "Explains why fixed-rank encoder complexity alone cannot establish near-linear complete updates.",
+      "implementation_paths": [
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb",
+        "recovered_source/fmm_jepa/models.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Bound becomes zero for d=0. Its use as a nontrivial asymptotic lower bound requires a positive head dimension and a predictor sequence growing with image tokens.",
+      "empirical_implications": "Compare shape-level work predictions with instrumented execution at matched shapes and precision.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "9f17ac937e024faab7f9f770053ed9ce9b77521dfaba6919daa540ee4a7fe989"
+    },
+    {
+      "id": "COST-005",
+      "declaration": "FMMJEPA.Cost.tiled_rescaling_products",
+      "formal_module": "FMMJEPA.TimeComplexity",
+      "informal_statement": "Rescaling a d-dimensional value accumulator and a scalar mass for each of L visited offsets and N rows uses NL(d+1) source-level products.",
+      "assumptions": [
+        "One head and sample; the two listed rescale multiplications per edge, d-vector plus scalar. Logical token count excludes final launch padding."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://proceedings.mlr.press/v119/katharopoulos20a.html",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.DotBatch",
+        "FMMJEPA.Cost.DotBatch.mk",
+        "FMMJEPA.Cost.DotBatch.products",
+        "FMMJEPA.Cost.onlineRescaling",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "propext"
+      ],
+      "implementation_relevance": "Separates a cost specific to the streaming local forward recurrence from gathered contraction counts.",
+      "implementation_paths": [
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb",
+        "recovered_source/fmm_jepa/models.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "A compiler may fuse, simplify or mask instructions. Additional arithmetic in score and value reduction is outside this count.",
+      "empirical_implications": "Compare shape-level work predictions with instrumented execution at matched shapes and precision.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "b6ef5292dedd81c9331de5983262fa17e8a4f64af8209219c1ed8ccb9219687b"
+    },
+    {
+      "id": "COST-006",
+      "declaration": "FMMJEPA.Cost.rank_envelope",
+      "formal_module": "FMMJEPA.TimeComplexity",
+      "informal_statement": "The named gathered mixer products obey an explicit N·S bound when rank is bounded by C·S.",
+      "assumptions": [
+        "Natural counts with rank R≤C·S, envelope S≥1, and fixed d,L for an asymptotic interpretation."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "https://proceedings.mlr.press/v119/katharopoulos20a.html",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.forwardPass",
+        "FMMJEPA.Cost.mixing_exact",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "propext"
+      ],
+      "implementation_relevance": "Provides a family of arithmetic upper bounds to test under independently chosen rank schedules.",
+      "implementation_paths": [
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb",
+        "recovered_source/fmm_jepa/models.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Taking an envelope that grows linearly with token count permits quadratic work. This statement does not predict the rank required to reach a target accuracy.",
+      "empirical_implications": "Compare shape-level work predictions with instrumented execution at matched shapes and precision.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "b90960e84a96a75a9d459c431263a6e70edb721b50a2283068cab1f8aa1c9a70"
+    },
+    {
+      "id": "COST-007",
+      "declaration": "FMMJEPA.Cost.mixing_rank_majorant",
+      "formal_module": "FMMJEPA.RankRegimes",
+      "informal_statement": "For a natural-valued rank sequence asymptotically bounded by a real majorant g, the exact one-head forward contraction count is O(n g(n)) when g is eventually at least one.",
+      "assumptions": [
+        "Natural slot count tending to infinity; fixed head width and local slot count; natural-valued rank R(n)=O(g(n)); g(n) is eventually at least one."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "research/mathematics/complexity.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.forwardPass",
+        "FMMJEPA.Cost.mixing_exact",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Specializes the exact count of the eight frozen one-head gathered contractions; the feature rank can vary with token count.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "If R and g vanish while head width is positive, the local/gate terms remain positive. An eventual lower bound on the envelope absorbs that cost. Finite exceptions do not affect Big-O.",
+      "empirical_implications": "The rate is conditional on the specified rank growth. Adequacy for a target error, elapsed GPU time and whole-JEPA scaling require separate assumptions or measured evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "0362895c51c045731bcc55f1f84283b77b90ddc450203791eedc1309a8416c3b"
+    },
+    {
+      "id": "COST-008",
+      "declaration": "FMMJEPA.Cost.mixing_rank_bounded",
+      "formal_module": "FMMJEPA.RankRegimes",
+      "informal_statement": "A bounded natural-valued rank sequence gives a linear upper bound O(n) on the one-head forward contraction count.",
+      "assumptions": [
+        "R(n)=O(1) over natural slot counts at infinity; head width and local slot count fixed."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "research/mathematics/complexity.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.forwardPass",
+        "FMMJEPA.Cost.mixing_rank_majorant",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Specializes the exact count of the eight frozen one-head gathered contractions; the feature rank can vary with token count.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "The sequence need not be constant or monotone: alternating bounded ranks satisfy the premise. Increasing local neighborhoods could add extra work outside the theorem.",
+      "empirical_implications": "The rate is conditional on the specified rank growth. Adequacy for a target error, elapsed GPU time and whole-JEPA scaling require separate assumptions or measured evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "0d8b2b35e3c8d4320c1f283450d0e50b05d5529caf4dba3f68f0c65165b59265"
+    },
+    {
+      "id": "COST-009",
+      "declaration": "FMMJEPA.Cost.mixing_rank_log",
+      "formal_module": "FMMJEPA.RankRegimes",
+      "informal_statement": "Logarithmically bounded rank gives an O(n log n) upper bound on the one-head forward contraction count.",
+      "assumptions": [
+        "R(n)=O(log n) over natural slot counts at infinity, using the real natural logarithm; fixed head width and local slot count."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "research/mathematics/complexity.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.forwardPass",
+        "FMMJEPA.Cost.mixing_rank_majorant",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Specializes the exact count of the eight frozen one-head gathered contractions; the feature rank can vary with token count.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "The logarithm need not be positive at n=0 or n=1. The filter at infinity excludes those finite exceptions. A faster-growing rank is outside the hypothesis.",
+      "empirical_implications": "The rate is conditional on the specified rank growth. Adequacy for a target error, elapsed GPU time and whole-JEPA scaling require separate assumptions or measured evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "ccd0679355da808ee6cb2e0a92ac30037693b6cb0bd820bcb4148e615fdfe584"
+    },
+    {
+      "id": "COST-010",
+      "declaration": "FMMJEPA.Cost.mixing_rank_sqrt",
+      "formal_module": "FMMJEPA.RankRegimes",
+      "informal_statement": "Square-root bounded rank gives an O(n^(3/2)) upper bound on the one-head forward contraction count.",
+      "assumptions": [
+        "R(n)=O(sqrt(n)) over natural slot counts at infinity; fixed head width and local slot count. The exponent 3/2 is real."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "research/mathematics/complexity.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.forwardPass",
+        "FMMJEPA.Cost.mixing_rank_power",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Specializes the exact count of the eight frozen one-head gathered contractions; the feature rank can vary with token count.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "Integer rounding or alternating rank is admissible under the eventual bound. This specialization supplies no evidence that square-root rank achieves the intended approximation quality.",
+      "empirical_implications": "The rate is conditional on the specified rank growth. Adequacy for a target error, elapsed GPU time and whole-JEPA scaling require separate assumptions or measured evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "85e6404ebb1818373204a3226e4a347fcd3ead13fd6d213b0af068ca6a2a577b"
+    },
+    {
+      "id": "COST-011",
+      "declaration": "FMMJEPA.Cost.mixing_rank_power",
+      "formal_module": "FMMJEPA.RankRegimes",
+      "informal_statement": "For every real exponent 0<α<1, an O(n^α) rank sequence gives an O(n^(1+α)) upper bound on the one-head forward contraction count.",
+      "assumptions": [
+        "0<α<1; R(n)=O(n^α) over natural slot counts at infinity; fixed head width and local slot count."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "research/mathematics/complexity.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.forwardPass",
+        "FMMJEPA.Cost.mixing_rank_majorant",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Specializes the exact count of the eight frozen one-head gathered contractions; the feature rank can vary with token count.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "The exponent range places this upper bound strictly below the quadratic exponent. It does not assert a lower bound: an identically constant rank also satisfies the premise.",
+      "empirical_implications": "The rate is conditional on the specified rank growth. Adequacy for a target error, elapsed GPU time and whole-JEPA scaling require separate assumptions or measured evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "41797cec0d2c72f27ea3c8b0f90673c0a90abeb380b6d396ab326e0ef8d3b415"
+    },
+    {
+      "id": "COST-012",
+      "declaration": "FMMJEPA.Cost.mixing_rank_linear",
+      "formal_module": "FMMJEPA.RankRegimes",
+      "informal_statement": "A linearly bounded rank sequence gives an O(n²) upper bound on the one-head forward contraction count.",
+      "assumptions": [
+        "R(n)=O(n) over natural slot counts at infinity; fixed head width and local slot count."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "research/mathematics/complexity.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.forwardPass",
+        "FMMJEPA.Cost.mixing_rank_majorant",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Specializes the exact count of the eight frozen one-head gathered contractions; the feature rank can vary with token count.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "An O(n) rank bound includes bounded rank, so the theorem cannot imply Θ(n²) or a crossover against dense attention.",
+      "empirical_implications": "The rate is conditional on the specified rank growth. Adequacy for a target error, elapsed GPU time and whole-JEPA scaling require separate assumptions or measured evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "8e326a71d69af315f9abec88f507041069dc09078548d15c4486547f6f0bf4bf"
+    },
+    {
+      "id": "COST-013",
+      "declaration": "FMMJEPA.Cost.predictor_calls_exact",
+      "formal_module": "FMMJEPA.PredictorSequenceCost",
+      "informal_statement": "For one head and layer, b separately concatenated target calls use 2d times the sum of (C + Tⱼ)² dense logical score and value products.",
+      "assumptions": [
+        "Each call includes the same C context slots and its own padded Tⱼ target slots. Width d and all lengths are naturals."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.predictorCalls",
+        "FMMJEPA.Cost.predictorCalls.eq_1",
+        "FMMJEPA.Cost.predictorPass",
+        "FMMJEPA.Cost.predictor_exact",
+        "FMMJEPA.Cost.products"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "The frozen JEPA predictor uses a separate concatenated context and target sequence per block. The dense logical model counts one head and one forward layer.",
+      "implementation_paths": [
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "Two zero-target calls of context length C still require 4dC² logical products. Concatenating all targets into one call changes the count.",
+      "empirical_implications": "Compare shapes and dispatch in the frozen implementation. Physical kernels can fuse or skip operations, and wall time, memory, backward work and downstream accuracy require separate evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "819245f816c778ec31434d271177bcaf7613c5889a17788a3e4c309a98402506"
+    },
+    {
+      "id": "COST-014",
+      "declaration": "FMMJEPA.Cost.predictor_calls_upper",
+      "formal_module": "FMMJEPA.PredictorSequenceCost",
+      "informal_statement": "If every joined sequence has at most S slots, all b calls use at most 2dbS² logical products.",
+      "assumptions": [
+        "C + Tⱼ ≤ S for every call. Fixed b and d give a uniform quadratic upper bound in S."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.predictorCalls",
+        "FMMJEPA.Cost.predictor_calls_exact"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "The frozen JEPA predictor uses a separate concatenated context and target sequence per block. The dense logical model counts one head and one forward layer.",
+      "implementation_paths": [
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "Bounding the average sequence length alone does not bound the sum of its squares by b times the square of that average.",
+      "empirical_implications": "Compare shapes and dispatch in the frozen implementation. Physical kernels can fuse or skip operations, and wall time, memory, backward work and downstream accuracy require separate evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "e6840e44bfd25558dd23ee1bb6e2a76a0821c4462afe5611cc43ac241ef30bee"
+    },
+    {
+      "id": "COST-015",
+      "declaration": "FMMJEPA.Cost.predictor_calls_fraction",
+      "formal_module": "FMMJEPA.PredictorSequenceCost",
+      "informal_statement": "If G ≤ k(C + Tⱼ) on every call, then 2dbG² ≤ k²(other + predictor cost), measured in the dense logical model.",
+      "assumptions": [
+        "Every joined sequence satisfies the given inequality, and all other logical work is counted by a nonnegative natural number. Positive fixed b, d and k give a nonzero quadratic growth bound."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.predictorCalls",
+        "FMMJEPA.Cost.predictor_calls_exact"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "The frozen JEPA predictor uses a separate concatenated context and target sequence per block. The dense logical model counts one head and one forward layer.",
+      "implementation_paths": [
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "For k=0 the hypothesis on a nonempty family forces G=0. When b=0 or d=0 the lower bound is zero.",
+      "empirical_implications": "Compare shapes and dispatch in the frozen implementation. Physical kernels can fuse or skip operations, and wall time, memory, backward work and downstream accuracy require separate evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "5a0a7453df99c671cbde5e4908fd8eaf09793c4f6f7157754676194b13c04186"
+    },
+    {
+      "id": "COST-016",
+      "declaration": "FMMJEPA.Cost.predictor_repeated_context",
+      "formal_module": "FMMJEPA.PredictorSequenceCost",
+      "informal_statement": "The full logical count is at least 2dbC² because all b dense calls process the common context.",
+      "assumptions": [
+        "There are b separate calls, all contain C context slots, and all other logical work is nonnegative."
+      ],
+      "classification": "application of an existing theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.predictorCalls",
+        "FMMJEPA.Cost.predictor_calls_fraction"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "The frozen JEPA predictor uses a separate concatenated context and target sequence per block. The dense logical model counts one head and one forward layer.",
+      "implementation_paths": [
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "At zero target size and no other work, equality holds. If only one joined call processed the context, multiplying its C² term by b would generally fail.",
+      "empirical_implications": "Compare shapes and dispatch in the frozen implementation. Physical kernels can fuse or skip operations, and wall time, memory, backward work and downstream accuracy require separate evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "51650194c922586fd3c0807b8de2f5588dff4dfa0587df0f20f90e5e4d6a7181"
+    },
+    {
+      "id": "COST-017",
+      "declaration": "FMMJEPA.Cost.predictor_context_fraction",
+      "formal_module": "FMMJEPA.PredictorSequenceCost",
+      "informal_statement": "If G ≤ kC, then the repeated context alone guarantees 2dbG² ≤ k² times the total modelled logical products.",
+      "assumptions": [
+        "G ≤ kC is an independent condition on the retained context. Positive fixed b, d and k give a nonzero quadratic coefficient."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.predictorCalls",
+        "FMMJEPA.Cost.predictor_calls_fraction"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "The frozen JEPA predictor uses a separate concatenated context and target sequence per block. The dense logical model counts one head and one forward layer.",
+      "implementation_paths": [
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "The frozen rectangle and target exclusions can reduce the retained context. A context-area assumption requires a separate mask guarantee.",
+      "empirical_implications": "Compare shapes and dispatch in the frozen implementation. Physical kernels can fuse or skip operations, and wall time, memory, backward work and downstream accuracy require separate evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "3707b5a3db8260f76c69105e00a84ee81a5f3e4e8d2d3cbe1a9e24d736b3e5e7"
+    },
+    {
+      "id": "COST-018",
+      "declaration": "FMMJEPA.Cost.predictor_target_fraction",
+      "formal_module": "FMMJEPA.PredictorSequenceCost",
+      "informal_statement": "If every target has G ≤ kTⱼ, then 2dbG² ≤ k² times the total modelled logical products, regardless of retained context length.",
+      "assumptions": [
+        "Every target length satisfies G ≤ kTⱼ. Padding can increase Tⱼ. Positive fixed b, d and k give a nonzero quadratic coefficient."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/TimeComplexity.lean",
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Cost.predictorCalls",
+        "FMMJEPA.Cost.predictor_calls_fraction"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "The frozen JEPA predictor uses a separate concatenated context and target sequence per block. The dense logical model counts one head and one forward layer.",
+      "implementation_paths": [
+        "recovered_source/fmm_jepa/models.ipynb",
+        "recovered_source/fmm_jepa/data.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "formal verification researcher C",
+      "scientific_reviewer": "mathematical researcher A",
+      "counterexample_review": "Growing targets suffice even at C=0. Singleton targets on a growing grid fail the fixed-k hypothesis, so per-call geometry must be checked separately.",
+      "empirical_implications": "Compare shapes and dispatch in the frozen implementation. Physical kernels can fuse or skip operations, and wall time, memory, backward work and downstream accuracy require separate evidence.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "e73c5c49d494b6defe5a2eda17f3e55c0dc3400fffbd069bd71251c4b21ca7d1"
+    },
+    {
+      "id": "EQ-001",
+      "declaration": "FMMJEPA.exp_rescale",
+      "formal_module": "FMMJEPA.OperatorEquivalence",
+      "informal_statement": "Undoing an exponential shift restores the original real exponential.",
+      "assumptions": [
+        "Finite real a,b and exact exponentials."
+      ],
+      "classification": "established literature result",
+      "sources": [
+        "https://arxiv.org/abs/1805.02867",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Algebra used solely for an exact-real online-softmax invariant.",
+      "implementation_paths": [
+        "notebooks/05_tiled_local_attention.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Very large unshifted exponentials may overflow numerically, even when the shifted calculation is safe.",
+      "empirical_implications": "Check gathered and tiled results on identical masks in the floating-point validation suite.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "903d5634a128b426c93c5b6340b15013c50433eed5fa2543e809409a10c1e776"
+    },
+    {
+      "id": "EQ-002",
+      "declaration": "FMMJEPA.push_unshift",
+      "formal_module": "FMMJEPA.OperatorEquivalence",
+      "informal_statement": "Pushing one valid or padded edge adds exactly its unshifted mass and weighted value to the represented scalar summaries.",
+      "assumptions": [
+        "A finite real edge or explicit padding; shifted state encoded by maximum and two accumulators."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://arxiv.org/abs/1805.02867",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.LocalEdge",
+        "FMMJEPA.StreamState",
+        "FMMJEPA.contribution",
+        "FMMJEPA.exp_rescale",
+        "FMMJEPA.pushEdge",
+        "FMMJEPA.unshift"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Connects a single online-softmax update to the gathered numerator and denominator.",
+      "implementation_paths": [
+        "notebooks/05_tiled_local_attention.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Padded edges add zero and the first valid edge initializes a unit shifted mass. The invariant holds even with arbitrary finite incoming accumulator values.",
+      "empirical_implications": "Check gathered and tiled results on identical masks in the floating-point validation suite.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "01fc1851bc59024a394149d2135babd1cf214c28e85daf1731b7e484d2f5d8b5"
+    },
+    {
+      "id": "EQ-003",
+      "declaration": "FMMJEPA.stream_summary",
+      "formal_module": "FMMJEPA.OperatorEquivalence",
+      "informal_statement": "Folding a finite masked edge list accumulates its unshifted contributions exactly.",
+      "assumptions": [
+        "Finite edge sequence and any starting state, exact real arithmetic."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://arxiv.org/abs/1805.02867",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.LocalEdge",
+        "FMMJEPA.StreamState",
+        "FMMJEPA.contribution",
+        "FMMJEPA.pushEdge",
+        "FMMJEPA.push_unshift",
+        "FMMJEPA.unshift"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Checks a fixed enumeration of masked edges against an additive summary.",
+      "implementation_paths": [
+        "notebooks/05_tiled_local_attention.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "An empty sequence leaves the incoming state unchanged. This establishes the fold invariant, independent of offsets used by a particular kernel.",
+      "empirical_implications": "Check gathered and tiled results on identical masks in the floating-point validation suite.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "179348928d918247afbfb1951ce2e752ae8ed9c8be0cad462ff49adfaab81f2d"
+    },
+    {
+      "id": "EQ-004",
+      "declaration": "FMMJEPA.read_unshift",
+      "formal_module": "FMMJEPA.OperatorEquivalence",
+      "informal_statement": "The shifted state readout equals the ratio of unshifted weighted value to unshifted mass.",
+      "assumptions": [
+        "Exact real arithmetic, with an empty state read as zero and Lean's total division."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://arxiv.org/abs/1805.02867",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.StreamState",
+        "FMMJEPA.readState",
+        "FMMJEPA.unshift"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Connects the terminal shifted accumulator to a normalized local output.",
+      "implementation_paths": [
+        "notebooks/05_tiled_local_attention.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "An arbitrary nonempty state could have zero mass; the totalized identity still holds. In ordinary softmax interpretation a populated reachable state has positive mass.",
+      "empirical_implications": "Check gathered and tiled results on identical masks in the floating-point validation suite.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "28189878b235b59b0eeb65a816e22e936eb67f265a262ce1f00c5db762526b1f"
+    },
+    {
+      "id": "EQ-005",
+      "declaration": "FMMJEPA.tiled_eq_gathered",
+      "formal_module": "FMMJEPA.OperatorEquivalence",
+      "informal_statement": "Folding a masked edge list from an empty state gives the same scalar readout as directly summing unshifted softmax contributions.",
+      "assumptions": [
+        "Same edges and logits in both expressions and exact real arithmetic with zero convention for an all-masked row."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://arxiv.org/abs/1805.02867",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.LocalEdge",
+        "FMMJEPA.StreamState",
+        "FMMJEPA.contribution",
+        "FMMJEPA.pushEdge",
+        "FMMJEPA.readState",
+        "FMMJEPA.read_unshift",
+        "FMMJEPA.stream_summary",
+        "FMMJEPA.unshift"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Validates the real forward recurrence coordinate-by-coordinate. Historical A100 conformance is a distinct receipt.",
+      "implementation_paths": [
+        "notebooks/05_tiled_local_attention.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Repeated valid edges add repeated contributions on both sides. Matching the implemented neighborhood, layout, rounding and backward pass needs separate checks.",
+      "empirical_implications": "Check gathered and tiled results on identical masks in the floating-point validation suite.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "349255657c74e2396b4817a51e311e007011de4799da3c553b2305b47fadc57f"
+    },
+    {
+      "id": "GEO-001",
+      "declaration": "FMMJEPA.max_neighbors",
+      "formal_module": "FMMJEPA.Geometry",
+      "informal_statement": "The number of visible grid neighbors is at most (2r+1)².",
+      "assumptions": [
+        "Rectangular finite grid, integer Chebyshev radius r≥0, visible cells represented as a set."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.max_neighbors._proof_1_3",
+        "FMMJEPA.max_neighbors._proof_1_4",
+        "FMMJEPA.max_neighbors._proof_1_5",
+        "FMMJEPA.max_neighbors._simp_1_2",
+        "FMMJEPA.neighbor_iff",
+        "FMMJEPA.neighbors",
+        "FMMJEPA.offset",
+        "FMMJEPA.window"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Use as a bound on legal edges per query. A tiled loop can still visit every candidate offset.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Injectivity of q↦q−p gives one cell per signed offset. Holes, boundaries and invisible queries can strictly reduce the count.",
+      "empirical_implications": "Compare slot membership and reversed offsets on sparse and padded layouts.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "e1fd9a42a5bbe126f57b117059d1eba13dd6debc31abf8752150965d0c9f9d41"
+    },
+    {
+      "id": "GEO-002",
+      "declaration": "FMMJEPA.neighbor_symm",
+      "formal_module": "FMMJEPA.Geometry",
+      "informal_statement": "Two visible cells are neighbors in either direction under the same square radius.",
+      "assumptions": [
+        "Both endpoints lie on the same integer grid and use the same symmetric offset window."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.neighbor_symm._proof_1_10",
+        "FMMJEPA.neighbor_symm._proof_1_11",
+        "FMMJEPA.neighbor_symm._proof_1_12",
+        "FMMJEPA.neighbor_symm._proof_1_13",
+        "FMMJEPA.neighbor_symm._proof_1_6",
+        "FMMJEPA.neighbor_symm._proof_1_7",
+        "FMMJEPA.neighbor_symm._proof_1_8",
+        "FMMJEPA.neighbor_symm._proof_1_9",
+        "FMMJEPA.neighbor_symm._simp_1_1",
+        "FMMJEPA.neighbor_symm._simp_1_4",
+        "FMMJEPA.neighbor_symm._simp_1_5",
+        "FMMJEPA.neighbors",
+        "FMMJEPA.offset",
+        "FMMJEPA.window"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Permits reverse-edge membership checks for key/value accumulation.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "A directed or one-sided stencil would break this property. Membership equivalence was checked in both directions.",
+      "empirical_implications": "Compare slot membership and reversed offsets on sparse and padded layouts.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "cebf27bd32c427e1faf18bd63c56093e83900db8048fcb35c56e163a4e8c39f7"
+    },
+    {
+      "id": "GEO-003",
+      "declaration": "FMMJEPA.neighbor_iff",
+      "formal_module": "FMMJEPA.Geometry",
+      "informal_statement": "Membership is equivalent to visibility of both grid cells and inclusion of the signed offset in the window.",
+      "assumptions": [
+        "All visible cells belong to one physical grid, with set membership as the visibility mask."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.neighbors",
+        "FMMJEPA.offset",
+        "FMMJEPA.window"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Compare the gathered edge mask against original coordinates rather than packed positions.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Adjacent sequence slots separated on the original grid need not be neighbors. This characterization unfolds the chosen neighbor definition.",
+      "empirical_implications": "Compare slot membership and reversed offsets on sparse and padded layouts.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "b5ffe8f5473d31392bb8346ea43ec8baa959a8331d79641566420624cf0e2e6c"
+    },
+    {
+      "id": "GEO-004",
+      "declaration": "FMMJEPA.reverse_offset_index",
+      "formal_module": "FMMJEPA.Geometry",
+      "informal_statement": "Opposite original-grid offsets have flattened indices whose sum is (2r+1)²−1.",
+      "assumptions": [
+        "Integer radius r≥0 and the stated row-major offset encoding."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.offset",
+        "FMMJEPA.offsetIndex"
+      ],
+      "axiom_dependencies": [
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Validate reversal of the relative displacement in local gradient computations.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "The equality also holds for out-of-window offsets: using it to access an array additionally requires valid window membership.",
+      "empirical_implications": "Compare slot membership and reversed offsets on sparse and padded layouts.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "bd0ec17c5d617c8473ab3d546c3f46cc87fb567aaf4077645630c4e911d3d918"
+    },
+    {
+      "id": "GEO-005",
+      "declaration": "FMMJEPA.self_neighbor",
+      "formal_module": "FMMJEPA.Geometry",
+      "informal_statement": "Every visible physical cell is a neighbor of itself.",
+      "assumptions": [
+        "Radius is nonnegative and the query is visible."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.neighbors",
+        "FMMJEPA.offset",
+        "FMMJEPA.self_neighbor._simp_1_1",
+        "FMMJEPA.window"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Justifies a nonempty local softmax denominator for each visible query.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Radius zero retains exactly a visible cell itself; an invisible query has no self edge.",
+      "empirical_implications": "Compare slot membership and reversed offsets on sparse and padded layouts.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "ae1f04ab9c6a9581dc81144327456f92fc7c6ecc9e5162617a26a69fe36251e8"
+    },
+    {
+      "id": "GEO-006",
+      "declaration": "FMMJEPA.slot_edge_iff",
+      "formal_module": "FMMJEPA.SlotGeometry",
+      "informal_statement": "A packed slot pair forms an edge exactly when both slots have a physical cell and their physical displacement belongs to the window.",
+      "assumptions": [
+        "Finite slot layout with optional rectangular-grid coordinates."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.SlotLayout",
+        "FMMJEPA.offset",
+        "FMMJEPA.slotNeighbors",
+        "FMMJEPA.slotNeighbors.match_1",
+        "FMMJEPA.window"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Maps the slot representation to the original-grid neighbor test.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Permuting slot order preserves edges when interpreted via the same coordinates. A padding slot cannot create an edge.",
+      "empirical_implications": "Compare slot membership and reversed offsets on sparse and padded layouts.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "0d8f881d5a5b5b1bcffc052cd1e0dd25d6bbe9c054969e4b56881e6687bbc400"
+    },
+    {
+      "id": "GEO-007",
+      "declaration": "FMMJEPA.slot_max_neighbors",
+      "formal_module": "FMMJEPA.SlotGeometry",
+      "informal_statement": "The number of packed neighbors of any slot is at most (2r+1)².",
+      "assumptions": [
+        "Valid slots have unique physical cell coordinates; finite square radius."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.SlotLayout",
+        "FMMJEPA.UniqueVisible",
+        "FMMJEPA.max_neighbors",
+        "FMMJEPA.neighbor_iff",
+        "FMMJEPA.neighbors",
+        "FMMJEPA.offset",
+        "FMMJEPA.slotNeighbors",
+        "FMMJEPA.slot_edge_iff",
+        "FMMJEPA.slot_max_neighbors._simp_1_1",
+        "FMMJEPA.visibleCells",
+        "FMMJEPA.window"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Justifies the capacity of an offset-indexed neighbor table under the checked uniqueness precondition.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "If two slots duplicate one coordinate at radius zero, two slot edges can occupy one offset, breaking the bound. Padding slots remain unconstrained.",
+      "empirical_implications": "Compare slot membership and reversed offsets on sparse and padded layouts.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "8e236dfb0e271390bac31843a07fcf51a11b7a5c6a00d485fb389f8dd5eefbc6"
+    },
+    {
+      "id": "GEO-008",
+      "declaration": "FMMJEPA.slot_reverse_index",
+      "formal_module": "FMMJEPA.SlotGeometry",
+      "informal_statement": "Every slot edge has a reverse edge with a complementary flattened offset index.",
+      "assumptions": [
+        "One true neighbor edge in the finite optionally padded slot layout."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.SlotLayout",
+        "FMMJEPA.offset",
+        "FMMJEPA.offsetIndex",
+        "FMMJEPA.reverse_offset_index",
+        "FMMJEPA.slotNeighbors",
+        "FMMJEPA.slot_edge_iff",
+        "FMMJEPA.slot_reverse_index._proof_1_3",
+        "FMMJEPA.slot_reverse_index._proof_1_4",
+        "FMMJEPA.slot_reverse_index._proof_1_5",
+        "FMMJEPA.slot_reverse_index._proof_1_6",
+        "FMMJEPA.slot_reverse_index._proof_1_7",
+        "FMMJEPA.slot_reverse_index._simp_1_1",
+        "FMMJEPA.slot_reverse_index._simp_1_2",
+        "FMMJEPA.window"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Relates reversed offsets used in key-owned gradient accumulation to the original query-owned edge.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "The index equation by itself does not validate indirect memory access. Safe use needs the valid endpoints and the in-window edge.",
+      "empirical_implications": "Compare slot membership and reversed offsets on sparse and padded layouts.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "46ee6312d43f4d772fbd0f74c5f1e215c27f8552dd1379c2180e74f186682df0"
+    },
+    {
+      "id": "GEO-009",
+      "declaration": "FMMJEPA.Spatial.translation_preimage_unique",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "A lattice shift maps at most one original grid point to a specified translated point.",
+      "assumptions": [
+        "One integer displacement acts on both coordinate pairs.",
+        "Both source points have the same valid target inside the rectangle."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.Moves",
+        "FMMJEPA.Spatial.translation_preimage_unique._proof_1_1",
+        "FMMJEPA.Spatial.translation_preimage_unique._proof_1_2"
+      ],
+      "axiom_dependencies": [
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Valid shifted token IDs have a unique original position.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "Different displacements can send distinct sources to a common target. No target is asserted for a clipped source.",
+      "empirical_implications": "Check unique reverse lookup when translating visible token IDs.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "9c742486cc7c4593a3d85a653960e722b96a12bae915294254c2011175eaf876"
+    },
+    {
+      "id": "GEO-010",
+      "declaration": "FMMJEPA.Spatial.translated_mem_iff",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "If a grid point has an in-bounds translate, its translated point is visible exactly when the original point is visible.",
+      "assumptions": [
+        "The source and target coordinates satisfy the same integer shift.",
+        "The translated mask is the clipped image of the original visible set."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.Moves",
+        "FMMJEPA.Spatial.translated",
+        "FMMJEPA.Spatial.translated_mem_iff._simp_1_2",
+        "FMMJEPA.Spatial.translated_mem_iff._simp_1_3",
+        "FMMJEPA.Spatial.translation_preimage_unique"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "A translated mask can be queried by translating the physical token position.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "The equivalence needs an existing in-bounds target. It makes no claim that every visible point survives.",
+      "empirical_implications": "Check mask membership at matched in-bounds coordinates.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "5c15c659639c49274c5e0be265c938bd0f72343ee342ff470966f98edb59b258"
+    },
+    {
+      "id": "GEO-011",
+      "declaration": "FMMJEPA.Spatial.translation_neighbors",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "Translating two in-bounds endpoints and their visible mask preserves membership in the radius-r neighborhood in both directions.",
+      "assumptions": [
+        "Both translated endpoints lie in the same finite rectangle.",
+        "The complete visible mask is translated and clipped, and both graphs use the same Chebyshev radius."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.Moves",
+        "FMMJEPA.Spatial.translated",
+        "FMMJEPA.Spatial.translated_mem_iff",
+        "FMMJEPA.Spatial.translation_neighbors._proof_1_1",
+        "FMMJEPA.Spatial.translation_neighbors._proof_1_2",
+        "FMMJEPA.neighbor_iff",
+        "FMMJEPA.neighbors",
+        "FMMJEPA.offset",
+        "FMMJEPA.window"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "An edge between surviving endpoints agrees before and after the shift.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "Other neighbors may be clipped, changing the attention denominator at a surviving query. Absolute position features can change even on an edge that survives.",
+      "empirical_implications": "Test adjacency on matched token IDs separately from the numerical attention weights.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "54003ec30f37b42fe6016da6e9907ddcaad28cf02c16bd64e5c1f04fc3b9b2d7"
+    },
+    {
+      "id": "GEO-012",
+      "declaration": "FMMJEPA.Spatial.translation_graph_iso",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "When every visible point has an in-bounds translate, the shift induces a bijection of visible points that preserves and reflects all local edges.",
+      "assumptions": [
+        "The shift and radius are fixed.",
+        "Every original visible point has an image in the finite grid."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.Moves",
+        "FMMJEPA.Spatial.translated",
+        "FMMJEPA.Spatial.translated_mem_iff",
+        "FMMJEPA.Spatial.translation_graph_iso._simp_1_2",
+        "FMMJEPA.Spatial.translation_graph_iso._simp_1_3",
+        "FMMJEPA.Spatial.translation_neighbors",
+        "FMMJEPA.Spatial.translation_preimage_unique",
+        "FMMJEPA.neighbors"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "The local adjacency graphs are isomorphic for a shifted mask that fits.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "A one-by-two visible row shifted right loses a vertex. The graph statement does not assert numerical translation equivariance of the full encoder.",
+      "empirical_implications": "Use translated masks wholly within the grid to test edge preservation without clipping.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "209ff9d0ca80687cc21fbdda3bac0c016d7bd69775773909d764544111fd9cfc"
+    },
+    {
+      "id": "GEO-013",
+      "declaration": "FMMJEPA.Spatial.boundary_loses_edge",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "In the fully visible one-by-two grid at radius one, a right shift preserves the left point but takes its original right neighbor outside the rectangle.",
+      "assumptions": [
+        "Rows and columns are zero-based, with no wraparound or padding tokens.",
+        "The whole two-cell row is visible before a unit right shift."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.Moves",
+        "FMMJEPA.Spatial.boundary_loses_edge._proof_1_1",
+        "FMMJEPA.neighbors"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "A boundary change can remove a term from the local softmax denominator.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "Periodic boundaries would invalidate this witness. Equal scores and distinct values can change the surviving query output after clipping.",
+      "empirical_implications": "Inspect neighbor counts and local outputs next to image borders.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "6a58f875d21240905b499f7172e15510fd76ae52043e042ecc2213e259a87d54"
+    },
+    {
+      "id": "GEO-014",
+      "declaration": "FMMJEPA.Spatial.local_step_distance",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "The Chebyshev distance between the endpoints of any valid radius-r local edge is at most r.",
+      "assumptions": [
+        "Both endpoints lie on the finite integer grid.",
+        "An edge requires both endpoints visible and its signed offset inside the radius-r square."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.distance",
+        "FMMJEPA.Spatial.local_step_distance._simp_1_1",
+        "FMMJEPA.Spatial.local_step_distance._simp_1_2",
+        "FMMJEPA.neighbor_iff",
+        "FMMJEPA.neighbors",
+        "FMMJEPA.offset",
+        "FMMJEPA.window"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Uses physical patch coordinates even if the visible tokens are densely packed in memory.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "Using packed sequence indices as physical distances would not establish this bound.",
+      "empirical_implications": "Check selected local neighbors against original-grid coordinates.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "8c874e7328f641bcc785ff37f9ea534f8c7c36e401af52bcba2a7f6737b2a179"
+    },
+    {
+      "id": "GEO-015",
+      "declaration": "FMMJEPA.Spatial.distance_triangle",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "Chebyshev distance on the finite patch grid satisfies the triangle inequality.",
+      "assumptions": [
+        "Distance is the maximum absolute difference in either physical coordinate.",
+        "All three points lie in the same rectangular grid."
+      ],
+      "classification": "established literature result",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.distance",
+        "FMMJEPA.offset"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "The one-layer radius can be accumulated along a path.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "Squared Euclidean distance can violate the triangle inequality. This statement concerns the specified Chebyshev distance.",
+      "empirical_implications": "Supports a multi-layer receptive-field test in physical patch units.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "de27eb241f1cf2682ffb87f8095c2fd33463413337bba4632b9a8c046fac3c2b"
+    },
+    {
+      "id": "GEO-016",
+      "declaration": "FMMJEPA.Spatial.local_hop_distance",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "A walk of exactly k valid radius-r local hops has endpoints at Chebyshev distance at most k times r.",
+      "assumptions": [
+        "The walk follows the same mask and radius at every step.",
+        "A zero-step walk starts at a visible point."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.LocalPath",
+        "FMMJEPA.Spatial.LocalPath.rec",
+        "FMMJEPA.Spatial.distance",
+        "FMMJEPA.Spatial.distance_triangle",
+        "FMMJEPA.Spatial.local_step_distance",
+        "FMMJEPA.neighbors",
+        "FMMJEPA.offset"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Bounds the spatial support of dependencies propagated only through local edges.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "The distance bound is necessary; it need not give a path across a hole. Positive global mixing can connect distant visible tokens in one block.",
+      "empirical_implications": "Inject a local-only signal and verify its influence stays inside the depth-dependent radius.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "c35f94adf15929dadd822358dc1dda411a1fde298c385cd9aa5e5ce26cde3343"
+    },
+    {
+      "id": "GEO-017",
+      "declaration": "FMMJEPA.Spatial.closed_under_local_paths",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "Every local walk starting in a one-step-closed set ends in that set, at any finite depth.",
+      "assumptions": [
+        "The local neighbor relation is fixed along the walk.",
+        "Every local neighbor of a point in the specified set is in that set."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.LocalPath",
+        "FMMJEPA.Spatial.LocalPath.rec",
+        "FMMJEPA.neighbors"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Isolated visible components stay isolated across purely local layers.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "Changing the mask or adding a global edge can join distinct components.",
+      "empirical_implications": "Check isolation by intervening on one connected component of a local-only fixture.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "9b6a5cb259ba0c6b40821865cae5eebd7d487e719b0495e2a1f546ab425680ed"
+    },
+    {
+      "id": "GEO-018",
+      "declaration": "FMMJEPA.Spatial.masked_gap_all_depths",
+      "formal_module": "FMMJEPA.SpatialPropagation",
+      "informal_statement": "On a one-by-three row with only its endpoints visible, no finite radius-one local walk joins those endpoints.",
+      "assumptions": [
+        "Only the first and last of the three physical cells are visible.",
+        "The fixed local radius is one and no global edges are available."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "research/formal/FMMJEPA/Geometry.lean",
+        "research/mathematics/spatial_geometry.tex",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Grid",
+        "FMMJEPA.Spatial.LocalPath",
+        "FMMJEPA.Spatial.closed_under_local_paths",
+        "FMMJEPA.Spatial.masked_gap_all_depths._simp_1_1",
+        "FMMJEPA.Spatial.masked_gap_all_depths._simp_1_2",
+        "FMMJEPA.neighbor_iff",
+        "FMMJEPA.neighbors",
+        "FMMJEPA.offset",
+        "FMMJEPA.window"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Demonstrates the permanent effect of a missing middle cell on the local branch.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "independent mathematical reviewer /root",
+      "counterexample_review": "Increasing the radius to two or revealing the middle cell reconnects the endpoints. This witness imposes no isolation on the hybrid encoder.",
+      "empirical_implications": "Check a masked-gap fixture with the local branch alone and after re-enabling the global branch.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "fc221d0639f2182ac391bc2ca591096308dfa4590e75320d8e10267c344d6579"
+    },
+    {
+      "id": "GRAD-001",
+      "declaration": "FMMJEPA.Gradients.local_score_derivative",
+      "formal_module": "FMMJEPA.Gradients",
+      "informal_statement": "Differentiating a local-output coordinate with respect to one score yields its softmax weight times the difference between that value and the mixed output.",
+      "assumptions": [
+        "All other scores and value contributions held fixed with nonnegative remaining exponential mass; finite real data."
+      ],
+      "classification": "application of an existing theorem",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Gradients.localCoord"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Provides a coordinate identity used in the FP64 adjoint oracle.",
+      "implementation_paths": [
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "A singleton with no other contribution has equal value and output and zero score derivative. A full query/key gradient also needs all score derivatives and chain rules.",
+      "empirical_implications": "Compare the independent adjoint with autograd and finite differences on common tensors.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "1720ef507ba2c57c43bcc2f2ae322186a17912ff942e8437cbf10459a57e021a"
+    },
+    {
+      "id": "GRAD-002",
+      "declaration": "FMMJEPA.Gradients.global_quotient_direction",
+      "formal_module": "FMMJEPA.Gradients",
+      "informal_statement": "The derivative of the global numerator/denominator ratio along affine changes is (dnum−(num/den)·dden)/den.",
+      "assumptions": [
+        "Nonzero real denominator at the base point; affine perturbations about t=0."
+      ],
+      "classification": "application of an existing theorem",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Supports the analytic global adjoints evaluated by the CPU reference check.",
+      "implementation_paths": [
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Near a tiny denominator the magnitude can be large despite existence of this derivative. It gives one coordinate derivative rather than full encoder backpropagation.",
+      "empirical_implications": "Compare the independent adjoint with autograd and finite differences on common tensors.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "c3d8225e7f46aac5d409720275773a6bbb9121857e49a0575ab9abe3b82cbd40"
+    },
+    {
+      "id": "NUM-001",
+      "declaration": "FMMJEPA.bounded_feature_lower",
+      "formal_module": "FMMJEPA.FeatureMaps",
+      "informal_statement": "Each softmax coordinate is at least exp(−2A)/r for logits in [−A,A].",
+      "assumptions": [
+        "Finite rank with a queried coordinate and a common two-sided logit bound A."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.softFeature",
+        "FMMJEPA.softFeature.eq_1"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Bounds individual exact-arithmetic features when the temperature is controlled.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Opposing large logits show that positivity alone gives no uniform positive lower bound. The stated bound is conservative.",
+      "empirical_implications": "Measure the actual logit range and global denominator distribution separately from the conservative real bound.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "d78dcb00903e4a3b7d80acfe2535eadb88b2f3d4e45c85144d04068ed761bf99"
+    },
+    {
+      "id": "NUM-002",
+      "declaration": "FMMJEPA.denom_lower",
+      "formal_module": "FMMJEPA.GlobalAttention",
+      "informal_statement": "The global denominator is at least the visible key count times a uniform key-feature lower bound.",
+      "assumptions": [
+        "The nonnegative query coordinates sum to one and each visible key coordinate is at least m."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.affinity",
+        "FMMJEPA.denom"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Convert pointwise bounds into a lower bound for each query's normalizer.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "No normalization of individual keys is required; m≤0 gives only a weak lower bound.",
+      "empirical_implications": "Measure the actual logit range and global denominator distribution separately from the conservative real bound.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "27ac1abcc0e7496fdf79d1d9261a953bfd7709a23ea95b7a6abd48570e2a6f57"
+    },
+    {
+      "id": "NUM-003",
+      "declaration": "FMMJEPA.clipped_norm_le_one",
+      "formal_module": "FMMJEPA.LogitBounds",
+      "informal_statement": "The squared norm of an epsilon-clipped normalized vector is at most one.",
+      "assumptions": [
+        "Positive epsilon, finite real vector and a denominator equal to max(norm,epsilon)."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.clippedUnit",
+        "FMMJEPA.clipped_norm_le_one._simp_1_1"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Matches normalization used on query/key vectors and learned direction rows.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "The zero vector has squared norm zero, ruling out universal equality with one.",
+      "empirical_implications": "Measure the actual logit range and global denominator distribution separately from the conservative real bound.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "599d198302568a7dbe42b781b181f6814c5efb49559e6c15592ff94963aa1479"
+    },
+    {
+      "id": "NUM-004",
+      "declaration": "FMMJEPA.learned_logit_bounded",
+      "formal_module": "FMMJEPA.LogitBounds",
+      "informal_statement": "The absolute learned logit is bounded by b times the square root of the head dimension.",
+      "assumptions": [
+        "Positive normalization epsilon, |temperature|≤b and finite real vectors."
+      ],
+      "classification": "application of an existing theorem",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.clippedUnit",
+        "FMMJEPA.clipped_norm_le_one",
+        "FMMJEPA.learnedLogit"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Connects the prescribed beta range and head dimension to the softmax feature bound.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Zero-norm inputs are admitted. Without a bounded temperature the stated dimension-only envelope has no justification.",
+      "empirical_implications": "Measure the actual logit range and global denominator distribution separately from the conservative real bound.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "80435748676cbf8d18ca10e263992927f8f6fb3135c4a3de36ed8c35f81b7825"
+    },
+    {
+      "id": "NUM-005",
+      "declaration": "FMMJEPA.learned_denom_lower",
+      "formal_module": "FMMJEPA.LogitBounds",
+      "informal_statement": "For the actual clipped learned feature formula, denominator ≥ visible_count·exp(−2b√d)/r.",
+      "assumptions": [
+        "Positive rank r, positive normalization epsilon, bounded |β|≤b, same temperature convention for query and key features."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.bounded_feature_lower",
+        "FMMJEPA.denom",
+        "FMMJEPA.denom_lower",
+        "FMMJEPA.feature_pos",
+        "FMMJEPA.feature_sum_one",
+        "FMMJEPA.learnedLogit",
+        "FMMJEPA.learned_logit_bounded",
+        "FMMJEPA.softFeature"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Provides a conservative analytic conditioning bound only; observed finite-precision errors remain empirical.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "Lean formalisation agent B",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "The empty-set bound becomes zero. For large b√d the bound may be extremely small, and a positive real bound alone does not exclude floating-point underflow.",
+      "empirical_implications": "Measure the actual logit range and global denominator distribution separately from the conservative real bound.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "3e5291cac5b2fe78f3cc51cf84a1ff54cf92f0b810bcef094e468134cd02664d"
+    },
+    {
+      "id": "RK-001",
+      "declaration": "FMMJEPA.Expressivity.affinity_rank",
+      "formal_module": "FMMJEPA.Expressivity",
+      "informal_statement": "The global matrix of feature inner products QKᵀ has rank at most r.",
+      "assumptions": [
+        "One head with finite real factors sharing feature dimension r."
+      ],
+      "classification": "application of an existing theorem",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/LinearAlgebra/Matrix/Rank.lean"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Expressivity.affinity"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Limits the exact rank of a single-head fixed-input global affinity.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Overcomplete features or repeated directions can give rank strictly below r.",
+      "empirical_implications": "Test off-neighborhood singular values or rowwise approximation error on fixed single-head matrices.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "cd5c5cc2207510e7b322e521ffb5f0af6e7e58979aa3be70640058ae1d3b25fa"
+    },
+    {
+      "id": "RK-002",
+      "declaration": "FMMJEPA.Expressivity.normalization_rank",
+      "formal_module": "FMMJEPA.Expressivity",
+      "informal_statement": "Dividing each row by its positive mass preserves exact matrix rank.",
+      "assumptions": [
+        "All row sums of the rectangular real matrix are strictly positive."
+      ],
+      "classification": "application of an existing theorem",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/LinearAlgebra/Matrix/Rank.lean"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Expressivity.rowNormalize"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Visible, positive-mass rows retain the affinity's rank after normalization.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "A nonzero signed row with zero sum can be killed by totalized row division; the hypothesis prevents this.",
+      "empirical_implications": "Test off-neighborhood singular values or rowwise approximation error on fixed single-head matrices.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "66d175260ddc0ece8e01101e71bfae25888f19e724d10934b20de433b07a26d9"
+    },
+    {
+      "id": "RK-003",
+      "declaration": "FMMJEPA.Expressivity.separated_rank",
+      "formal_module": "FMMJEPA.Expressivity",
+      "informal_statement": "A square block on which the local matrix is zero has mixture rank at most r.",
+      "assumptions": [
+        "One head, fixed factors and scalar gate, and zero local entries on all cross-pairs of the selected rows and columns."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/LinearAlgebra/Matrix/Rank.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/LinearAlgebra/Matrix/Gershgorin.lean"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Expressivity.affinity",
+        "FMMJEPA.Expressivity.affinity_rank",
+        "FMMJEPA.Expressivity.mixture"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Constrains only selected off-neighborhood blocks of a frozen attention matrix.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Radius-zero identity local attention mixed with a uniform rank-one global branch can have full rank. The zero-local hypothesis is essential. The global denominator uses every visible key.",
+      "empirical_implications": "Test off-neighborhood singular values or rowwise approximation error on fixed single-head matrices.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "92b227b71db5f92a6c3d13c1937d9a885160202adb099934bfb20755a0db1a11"
+    },
+    {
+      "id": "RK-004",
+      "declaration": "FMMJEPA.Expressivity.separated_dominant_requires_rank",
+      "formal_module": "FMMJEPA.Expressivity",
+      "informal_statement": "A strictly row-diagonally-dominant square off-neighborhood mixture block of size k requires at least k global features.",
+      "assumptions": [
+        "Zero local contribution throughout that selected square block and strict row diagonal dominance."
+      ],
+      "classification": "application of an existing theorem",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/LinearAlgebra/Matrix/Rank.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/LinearAlgebra/Matrix/Gershgorin.lean"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Expressivity.mixture",
+        "FMMJEPA.Expressivity.separated_rank"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "A feature-rank limit can exclude some remote attention patterns within a single head and layer.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Replacing strict dominance with weak dominance allows a singular all-ones 2×2 block. Positive strictly dominant targets exist, so the implication has nonempty examples.",
+      "empirical_implications": "Test off-neighborhood singular values or rowwise approximation error on fixed single-head matrices.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "d810587a49c168f46dfef2d32e358d1fc70371c45675c5d543ba2cf8e6076ece"
+    },
+    {
+      "id": "RK-005",
+      "declaration": "FMMJEPA.Expressivity.dominant_of_row_error",
+      "formal_module": "FMMJEPA.Expressivity",
+      "informal_statement": "Rowwise absolute error below every target dominance margin preserves strict row diagonal dominance.",
+      "assumptions": [
+        "Same-size real square matrices; each row's L1 error is strictly smaller than its target's diagonal dominance margin."
+      ],
+      "classification": "application of an existing theorem",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/LinearAlgebra/Matrix/Rank.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/LinearAlgebra/Matrix/Gershgorin.lean"
+      ],
+      "proof_dependencies": [],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Provides the perturbation inequality used for a quantitative rank obstruction.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Equality at the margin can create a tie or zero row. A nonpositive margin cannot certify dominance with this hypothesis.",
+      "empirical_implications": "Test off-neighborhood singular values or rowwise approximation error on fixed single-head matrices.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "b89cabba2889ccc5ae6261a410dddf61742edde256d114914a6c6754dff8d44e"
+    },
+    {
+      "id": "RK-006",
+      "declaration": "FMMJEPA.Expressivity.separated_error_floor",
+      "formal_module": "FMMJEPA.Expressivity",
+      "informal_statement": "If r<k then some row's total absolute error to a target is at least that row's diagonal-dominance margin on a k×k zero-local block.",
+      "assumptions": [
+        "Fixed one-head real factors and scalar gate, zero local entries on that block, r<k."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/LinearAlgebra/Matrix/Rank.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/LinearAlgebra/Matrix/Gershgorin.lean"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Expressivity.dominant_of_row_error",
+        "FMMJEPA.Expressivity.mixture",
+        "FMMJEPA.Expressivity.separated_dominant_requires_rank"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Predicts a measurable obstruction on deliberately constructed remote target patterns; no downstream accuracy implication follows.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "A nonpositive margin yields a vacuous numerical lower bound for that row. A nontrivial uniform floor requires all target margins positive. This measures attention-entry error, independent of downstream value cancellation.",
+      "empirical_implications": "Test off-neighborhood singular values or rowwise approximation error on fixed single-head matrices.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "50e311cc919ee78cf333a52bd5924e80657f8370fc977700f884f0f6f6bfc2f9"
+    },
+    {
+      "id": "RK-007",
+      "declaration": "FMMJEPA.Depth.rank_sum_bound",
+      "formal_module": "FMMJEPA.DepthExpressivity",
+      "informal_statement": "For any two finite real square token matrices, the rank of their sum is at most the sum of their ranks.",
+      "assumptions": [
+        "Both matrices have the same finite token index set and real entries."
+      ],
+      "classification": "established literature result",
+      "sources": [
+        "research/mathematics/expressivity.tex",
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/LinearAlgebra",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Depth.TokenMat"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "The rank cost of adding a global correction to a local propagation term is subadditive.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher /root",
+      "scientific_reviewer": "independent Lean formalisation reviewer B",
+      "counterexample_review": "For a nonzero matrix A and B=-A the left side vanishes although the right side is positive. Equality is not universal.",
+      "empirical_implications": "Bound the rank of summed realised operators; numerical rank requires an explicit threshold.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "d06c601b1dff9019f73b0a33b2ecbefcc6b77c14bb67805811d165e8aa044e7b"
+    },
+    {
+      "id": "RK-008",
+      "declaration": "FMMJEPA.Depth.chain_rank_budget",
+      "formal_module": "FMMJEPA.DepthExpressivity",
+      "informal_statement": "For a finite sequence of fixed scalar mixing layers, the rank of the full product minus the all-local product is at most the sum of the realised global matrix ranks.",
+      "assumptions": [
+        "Each layer is a pair of finite real square matrices acting on the same token axis.",
+        "The full layer matrix is the sum of its weighted global and local matrices. The all-local comparison uses the same fixed local matrices and the same multiplication order."
+      ],
+      "classification": "application of an existing theorem",
+      "sources": [
+        "research/mathematics/expressivity.tex",
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/LinearAlgebra",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Depth.TokenMat",
+        "FMMJEPA.Depth.chain",
+        "FMMJEPA.Depth.localChain",
+        "FMMJEPA.Depth.rank_sum_bound"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Constrains the realised single-head token-mixing correction across layers at fixed coefficients.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher /root",
+      "scientific_reviewer": "independent Lean formalisation reviewer B",
+      "counterexample_review": "With all global matrices zero the difference vanishes. Two local identity matrices and two global projectors onto distinct coordinates attain rank two with rank-one global terms. The all-local product can itself have full rank. Rerunning the nonlinear network with the global branch disabled can change later coefficients.",
+      "empirical_implications": "Extract realised matrices in an individual fixed-coefficient head, compute the product difference and compare with the layerwise rank sum.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "56aeef966312619aaae62868fa2b9682807996de338147aaab6bc56ff10cacaf"
+    },
+    {
+      "id": "RK-009",
+      "declaration": "FMMJEPA.Depth.unreachable_block_rank",
+      "formal_module": "FMMJEPA.DepthExpressivity",
+      "informal_statement": "On any rectangular selection where the all-local product vanishes entrywise, the full product restricted to that selection has rank at most the summed realised global ranks.",
+      "assumptions": [
+        "The same fixed finite-layer product assumptions apply.",
+        "Selected row and column index maps may have different cardinalities or repeated indices.",
+        "The all-local product vanishes at every selected row-column pair."
+      ],
+      "classification": "conditional theorem",
+      "sources": [
+        "research/mathematics/expressivity.tex",
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib/LinearAlgebra",
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Depth.TokenMat",
+        "FMMJEPA.Depth.chain",
+        "FMMJEPA.Depth.chain_rank_budget",
+        "FMMJEPA.Depth.localChain"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Restricts scalar transfer between sets of tokens having zero all-local transfer.",
+      "implementation_paths": [
+        "recovered_source/experiments/18_learned_kernel/operator.ipynb",
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher /root",
+      "scientific_reviewer": "independent Lean formalisation reviewer B",
+      "counterexample_review": "With only the identity local layer and zero global contribution, a diagonal one-by-one selection has rank one, showing why the zero-block hypothesis is required. Repetition and empty selections cannot increase rank. Algebraic cancellation also can give a zero block without graph disconnection.",
+      "empirical_implications": "Select rows and columns with verified zero local transfer, then compare their realised transfer rank with the global rank budget.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "ec98a05e3cc1d74eb086f17f004ee7afc68850262d84703ef2685a79f6f1e6d7"
+    },
+    {
+      "id": "SPACE-001",
+      "declaration": "FMMJEPA.Space.gather_words",
+      "formal_module": "FMMJEPA.SpaceComplexity",
+      "informal_statement": "A jointly gathered K/V payload with the specified shape occupies 2BHNLd scalar words.",
+      "assumptions": [
+        "The tensor has dimensions B,H,N,L,2d; the count is of logical scalar entries."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Space.Payload.words",
+        "FMMJEPA.Space.gather"
+      ],
+      "axiom_dependencies": [
+        "propext"
+      ],
+      "implementation_relevance": "Quantifies one materialized tensor avoided by a tiled implementation.",
+      "implementation_paths": [
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Views, aliases, allocators and other live tensors change process peak memory independently of logical shape.",
+      "empirical_implications": "Check the named tensor shape and element size in a trace; measure total allocator peak separately.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "112ab45282800b08cf7d07318d885750127f9529e2693a76d3e3747110106c85"
+    },
+    {
+      "id": "SPACE-002",
+      "declaration": "FMMJEPA.Space.normalizer_words",
+      "formal_module": "FMMJEPA.SpaceComplexity",
+      "informal_statement": "The two saved per-row streaming-softmax statistics occupy 2BHN scalar words.",
+      "assumptions": [
+        "Maximum and shifted mass are represented with one scalar each per batch, head and query."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Space.Payload.words",
+        "FMMJEPA.Space.normalizers"
+      ],
+      "axiom_dependencies": [
+        "propext"
+      ],
+      "implementation_relevance": "Quantifies one explicitly saved payload of the corrected tiled path.",
+      "implementation_paths": [
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "The output tensor, inputs, tile on-chip workspace and allocator behavior remain separate costs.",
+      "empirical_implications": "Check the named tensor shape and element size in a trace; measure total allocator peak separately.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "7959c99c5bcc729003d9e820b82e3ced706ef469f759b44b8dae27daada95e93"
+    },
+    {
+      "id": "SPACE-003",
+      "declaration": "FMMJEPA.Space.food_teacher_payload",
+      "formal_module": "FMMJEPA.SpaceComplexity",
+      "informal_statement": "At B=16,H=3,N=1024,L=9,d=64, the gathered pair is 216 MiB and the two normalizers are 384 KiB in FP32.",
+      "assumptions": [
+        "Four bytes per word and the specified exact benchmark dimensions; binary byte units."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Space.Payload.words",
+        "FMMJEPA.Space.gather",
+        "FMMJEPA.Space.normalizers"
+      ],
+      "axiom_dependencies": [
+        "propext"
+      ],
+      "implementation_relevance": "Provides a reproducible numerical cross-check for one teacher attention shape.",
+      "implementation_paths": [
+        "recovered_source/experiments/19_compute_and_gate/operator.ipynb",
+        "notebooks/05_tiled_local_attention.ipynb"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "216 MiB versus 384 KiB compares two named tensor payloads. Treating their difference as total measured memory savings would overstate the result.",
+      "empirical_implications": "Check the named tensor shape and element size in a trace; measure total allocator peak separately.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "1ad9163e0d451681c26dd89433c42291d7904665a0de62cc0021759968fb8fe0"
+    },
+    {
+      "id": "STAT-001",
+      "declaration": "FMMJEPA.Stats.paired_counts",
+      "formal_module": "FMMJEPA.Statistics",
+      "informal_statement": "A common-denominator paired accuracy gap equals 100 times the difference in correct counts divided by that denominator.",
+      "assumptions": [
+        "Natural correct counts, a common test count, rational arithmetic; interpretation as accuracy requires a positive denominator and valid counts."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib",
+        "results/study_protocol.json"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Stats.pairedPP"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Check point differences in percentage points on a common holdout.",
+      "implementation_paths": [
+        "results/study_protocol.json"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "A common denominator is essential to subtracting counts. Lean's 0/0 convention is irrelevant for a nonempty test set.",
+      "empirical_implications": "Recompute seed-level estimates from matched rows and examine inferential assumptions separately.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "1a92945e4b3a1cb764da7f77a9295b9579c3a7e92aabd75fe41ad98a7c33d0c3"
+    },
+    {
+      "id": "STAT-002",
+      "declaration": "FMMJEPA.Stats.mean_paired",
+      "formal_module": "FMMJEPA.Statistics",
+      "informal_statement": "Mean of paired differences equals the difference of equally weighted means.",
+      "assumptions": [
+        "The same indexed finite list of seeds and the same weights on both sides."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib",
+        "results/study_protocol.json"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Stats.mean"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Check summary means against seed-indexed differences.",
+      "implementation_paths": [
+        "results/study_protocol.json"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "A dropped seed or different per-arm weights invalidate the practical comparison even though the algebra holds for matched vectors.",
+      "empirical_implications": "Recompute seed-level estimates from matched rows and examine inferential assumptions separately.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "7d983946ae21011f902f4f3178449f25e207462c7e2d81b1e774263b281e24c8"
+    },
+    {
+      "id": "STAT-003",
+      "declaration": "FMMJEPA.Stats.variance_nonnegative",
+      "formal_module": "FMMJEPA.Statistics",
+      "informal_statement": "The standard sample variance over paired seeds is nonnegative.",
+      "assumptions": [
+        "At least two observations and squared deviations over rational inputs."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib",
+        "results/study_protocol.json"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Stats.mean",
+        "FMMJEPA.Stats.sampleVariance"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Sanity-check the variance used to compute a paired standard error.",
+      "implementation_paths": [
+        "results/study_protocol.json"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "With one seed the usual sample variance and uncertainty interpretation are unavailable despite total division in Lean.",
+      "empirical_implications": "Recompute seed-level estimates from matched rows and examine inferential assumptions separately.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "d50d7a2caa54b32bf72e87b43e55e5e2bc921849fc43b39b77a241003f70f5ca"
+    },
+    {
+      "id": "STAT-004",
+      "declaration": "FMMJEPA.Stats.interval_width",
+      "formal_module": "FMMJEPA.Statistics",
+      "informal_statement": "Upper minus lower endpoint of the symmetric mean interval equals twice the critical multiplier times standard error.",
+      "assumptions": [
+        "The defined symmetric interval and real multiplier; interpretation as width requires a nonnegative multiplier."
+      ],
+      "classification": "re-derived result",
+      "sources": [
+        "https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365/Mathlib",
+        "results/study_protocol.json"
+      ],
+      "proof_dependencies": [
+        "FMMJEPA.Stats.interval",
+        "FMMJEPA.Stats.mean",
+        "FMMJEPA.Stats.standardError"
+      ],
+      "axiom_dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "implementation_relevance": "Cross-check interval arithmetic, with inferential assumptions separately documented.",
+      "implementation_paths": [
+        "results/study_protocol.json"
+      ],
+      "architecture_version": "92df0c8f761aca4d3a6fc9e1879857f4837f33ba",
+      "proof_author": "mathematical researcher A",
+      "scientific_reviewer": "adversarial mathematics reviewer C",
+      "counterexample_review": "Negative multipliers reverse endpoints. This algebra gives no assertion about interval coverage, repeated testing or seed independence.",
+      "empirical_implications": "Recompute seed-level estimates from matched rows and examine inferential assumptions separately.",
+      "verification_status": "kernel_checked_independently_reviewed",
+      "statement_sha256": "7fd3e5b6379965eeb6eff6248dbcc6b7ce8ceb1bb8bf1663e74b806a42b0cb6d"
+    }
+  ]
+}

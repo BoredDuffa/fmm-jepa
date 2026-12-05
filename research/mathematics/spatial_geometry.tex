@@ -1,0 +1,15 @@
+\section{What translation and local depth preserve}
+Let the physical patch grid be $\Omega=\{0,\ldots,h-1\}\times\{0,\ldots,w-1\}$ with visible set $S\subseteq\Omega$. For an integer displacement $\delta$, define the translated and clipped mask $S_\delta=(S+\delta)\cap\Omega$. A radius-$r$ local edge joins $p,q\in S$ exactly when $\|q-p\|_\infty\le r$. For endpoints whose translations lie in the grid,
+\begin{equation}
+ q+\delta\in\mathcal N_{S_\delta,r}(p+\delta)
+ \quad\Longleftrightarrow\quad q\in\mathcal N_{S,r}(p).
+\end{equation}
+Indeed $q+\delta-(p+\delta)=q-p$, and translation is injective on the original integer coordinates. If every visible cell survives, translation gives a bijection of the two visible graphs preserving their edges. If some cells are clipped, weights over the surviving edges can change when a softmax denominator loses a neighbor. For example, on a $1\times2$ row, the first cell and its right neighbor are initially adjacent. After a right shift only the first cell remains in bounds. With equal scores and respective values zero and one, the initial local output of the first cell is $1/2$ and its shifted output is zero.
+
+For a path $p_0,\ldots,p_k$ consisting of $k$ valid local edges, the triangle inequality gives
+\begin{equation}
+ \|p_k-p_0\|_\infty\;\le\;\sum_{j=1}^k\|p_j-p_{j-1}\|_\infty\;\le\;kr.
+\end{equation}
+The bound is attained on a sufficiently long visible row by repeatedly moving $r$ cells. A short physical displacement alone cannot imply reachability. With $r=1$, deleting the middle cell of a $1\times3$ row leaves two isolated self-loops. No finite stack of purely local updates can send a value between these components on this fixed mask. More generally, every one-step-closed set contains the endpoint of every local walk that starts inside it. Token-wise maps and residual self-connections respect this dependency bound. Layers with changing masks or topology require a separate analysis.
+
+In the actual hybrid head a positive global branch connects all visible query/key pairs in one application. Its off-neighborhood influence is constrained by the finite-rank factorization; it need not vanish beyond radius $kr$. The encoder also adds position features of the original coordinates and evaluates nonlinear, content-dependent maps. An equivariance claim about its outputs would require these features and maps to transform compatibly. For example, shifting a constant patch embedding across coordinates with different additive position vectors already changes the representation before mixing. The result above establishes translation of local graph support, and makes no measurement of remote-sensing classification or geographic generalization.

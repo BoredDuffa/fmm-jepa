@@ -1,0 +1,44 @@
+name: Validate the frozen FMM implementation on a reserved A100
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fmm-operator-acceptance
+  cancel-in-progress: false
+jobs:
+  operator-and-step:
+    if: github.ref == 'refs/heads/main'
+    environment: research-a100
+    runs-on:
+      group: fmm-jepa-research
+      labels: [self-hosted, linux, x64]
+    timeout-minutes: 15
+    env:
+      CUDA_VISIBLE_DEVICES: ${{ vars.FMM_GPU_DEVICE }}
+      FMM_FOOD101_ROOT: ${{ vars.FMM_FOOD101_ROOT }}
+      FMM_TILED_DEVICE: cuda:0
+      FMM_VALIDATION_MODE: gpu
+      FMM_VALIDATION_TRIAL: ci-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check the reserved device and existing environment
+        shell: bash
+        run: |
+          test -d "$FMM_FOOD101_ROOT/images"
+          test -n "$CUDA_VISIBLE_DEVICES"
+          test -z "$(nvidia-smi -i "$CUDA_VISIBLE_DEVICES" --query-compute-apps=pid --format=csv,noheader,nounits)"
+          python -c "import torch, triton; assert torch.cuda.device_count() == 1 and 'A100' in torch.cuda.get_device_name(0)"
+      - name: Run numerical regressions and full-update checkpoint checks
+        run: |
+          jupyter execute --timeout=420 notebooks/05_tiled_local_attention.ipynb
+          jupyter execute --timeout=420 notebooks/07_validate_tiled_training.ipynb
+          test -s "checkpoints/public-tiled-validation/$FMM_VALIDATION_TRIAL/validation.json"
+      - name: Retain the completed training-step receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a100-training-step-${{ github.run_id }}-${{ github.run_attempt }}
+          path: checkpoints/public-tiled-validation/${{ env.FMM_VALIDATION_TRIAL }}/validation.json
+          if-no-files-found: error

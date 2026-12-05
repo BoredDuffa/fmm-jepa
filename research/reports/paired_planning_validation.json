@@ -1,0 +1,191 @@
+{
+  "scope": "Synthetic arithmetic and guard checks only",
+  "reference": "base R qchisq, qt, pt",
+  "status": "PASS",
+  "fixture_rule": {
+    "alpha_family": 0.05,
+    "target_power": 0.8,
+    "max_half_width_pp": 0.4,
+    "null_margin_pp": 0.5,
+    "alternative_gain_pp": 1.1,
+    "sd_upper_confidence": 0.8,
+    "sd_floor_pp": 0.2,
+    "max_pairs": 80
+  },
+  "fixture_counts": {
+    "updates": [
+      {
+        "seed": 0,
+        "fmm_correct": 496,
+        "wide_correct": 500,
+        "evaluated_images": 1000
+      },
+      {
+        "seed": 1,
+        "fmm_correct": 496,
+        "wide_correct": 500,
+        "evaluated_images": 1000
+      },
+      {
+        "seed": 2,
+        "fmm_correct": 500,
+        "wide_correct": 500,
+        "evaluated_images": 1000
+      },
+      {
+        "seed": 3,
+        "fmm_correct": 504,
+        "wide_correct": 500,
+        "evaluated_images": 1000
+      },
+      {
+        "seed": 4,
+        "fmm_correct": 504,
+        "wide_correct": 500,
+        "evaluated_images": 1000
+      }
+    ],
+    "time": [
+      {
+        "seed": 0,
+        "fmm_correct": 494,
+        "wide_correct": 500,
+        "evaluated_images": 1000
+      },
+      {
+        "seed": 1,
+        "fmm_correct": 494,
+        "wide_correct": 500,
+        "evaluated_images": 1000
+      },
+      {
+        "seed": 2,
+        "fmm_correct": 500,
+        "wide_correct": 500,
+        "evaluated_images": 1000
+      },
+      {
+        "seed": 3,
+        "fmm_correct": 506,
+        "wide_correct": 500,
+        "evaluated_images": 1000
+      },
+      {
+        "seed": 4,
+        "fmm_correct": 506,
+        "wide_correct": 500,
+        "evaluated_images": 1000
+      }
+    ]
+  },
+  "feasible": {
+    "status": "feasible",
+    "selected_pairs": 31,
+    "max_pairs": 80,
+    "evaluated_at_pairs": 31,
+    "pilot_pairs": 5,
+    "development_images": 1000,
+    "two_sided_alpha_per_contrast": 0.025,
+    "designs": {
+      "updates": {
+        "pilot_sd_pp": 0.4,
+        "upper_sd_pp": 0.6230301690226521,
+        "planning_sd_pp": 0.6230301690226521,
+        "minimum_affordable_pairs": 16,
+        "marginal_power": 0.9980610446292585,
+        "projected_half_width_pp": 0.26403391050060837
+      },
+      "time": {
+        "pilot_sd_pp": 0.6,
+        "upper_sd_pp": 0.934545253533978,
+        "planning_sd_pp": 0.934545253533978,
+        "minimum_affordable_pairs": 31,
+        "marginal_power": 0.8812544355175742,
+        "projected_half_width_pp": 0.3960508657509125
+      }
+    }
+  },
+  "at_30": {
+    "status": "underpowered_at_cap",
+    "selected_pairs": null,
+    "max_pairs": 30,
+    "evaluated_at_pairs": 30,
+    "pilot_pairs": 5,
+    "development_images": 1000,
+    "two_sided_alpha_per_contrast": 0.025,
+    "designs": {
+      "updates": {
+        "pilot_sd_pp": 0.4,
+        "upper_sd_pp": 0.6230301690226521,
+        "planning_sd_pp": 0.6230301690226521,
+        "minimum_affordable_pairs": 16,
+        "marginal_power": 0.9974179358820305,
+        "projected_half_width_pp": 0.26888566087961535
+      },
+      "time": {
+        "pilot_sd_pp": 0.6,
+        "upper_sd_pp": 0.934545253533978,
+        "planning_sd_pp": 0.934545253533978,
+        "minimum_affordable_pairs": null,
+        "marginal_power": 0.8687518682106682,
+        "projected_half_width_pp": 0.40332849131942294
+      }
+    }
+  },
+  "at_24": {
+    "status": "underpowered_at_cap",
+    "selected_pairs": null,
+    "max_pairs": 24,
+    "evaluated_at_pairs": 24,
+    "pilot_pairs": 5,
+    "development_images": 1000,
+    "two_sided_alpha_per_contrast": 0.025,
+    "designs": {
+      "updates": {
+        "pilot_sd_pp": 0.4,
+        "upper_sd_pp": 0.6230301690226521,
+        "planning_sd_pp": 0.6230301690226521,
+        "minimum_affordable_pairs": 16,
+        "marginal_power": 0.9864322213103042,
+        "projected_half_width_pp": 0.30495096197687693
+      },
+      "time": {
+        "pilot_sd_pp": 0.6,
+        "upper_sd_pp": 0.934545253533978,
+        "planning_sd_pp": 0.934545253533978,
+        "minimum_affordable_pairs": null,
+        "marginal_power": 0.7672909152663835,
+        "projected_half_width_pp": 0.45742644296531537
+      }
+    }
+  },
+  "zero_variance_fixture": {
+    "status": "feasible",
+    "selected_pairs": 5,
+    "max_pairs": 80,
+    "evaluated_at_pairs": 5,
+    "pilot_pairs": 5,
+    "development_images": 1000,
+    "two_sided_alpha_per_contrast": 0.025,
+    "designs": {
+      "updates": {
+        "pilot_sd_pp": 0.0,
+        "upper_sd_pp": 0.0,
+        "planning_sd_pp": 0.2,
+        "minimum_affordable_pairs": 5,
+        "marginal_power": 0.9820932183579655,
+        "projected_half_width_pp": 0.3126386109625598
+      },
+      "time": {
+        "pilot_sd_pp": 0.0,
+        "upper_sd_pp": 0.0,
+        "planning_sd_pp": 0.2,
+        "minimum_affordable_pairs": 5,
+        "marginal_power": 0.9820932183579655,
+        "projected_half_width_pp": 0.3126386109625598
+      }
+    }
+  },
+  "invalid_inputs_rejected": 13,
+  "order_invariant": true
+}

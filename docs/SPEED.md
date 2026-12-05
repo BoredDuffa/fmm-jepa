@@ -4,16 +4,20 @@
 
 ## Food101 speed replay
 
-**Interim snapshot, 3 December 2026 at 13:25 UTC.** The faster FMM-JEPA completed 21 of 24 registered seeds. Seeds 22–24 were still training. Each model used 8,000 updates on the same 10,100 Food101 training images. The frozen linear classifier for each seed scored the same 5,050 evaluation images. The original FMM-JEPA and both ViT scores come from their archived matched runs.
+**Final replay, 3 December 2026.** All **24 registered seeds** completed 8,000 updates on the same 10,100 Food101 training images and frozen-probe evaluation on the same 5,050 test images. The last seed was scored at 17:31 UTC. The original FMM-JEPA and both ViT results come from their archived matched runs. [Per-seed results](../results/tables/tiled_food101_replay.csv) · [Verified summary](../results/tiled_food101_replay.json)
 
 | Model | Frozen-probe top-1 | Seconds per update | Active GPU-hours per scored seed |
 | --- | ---: | ---: | ---: |
-| Tiled FMM-JEPA | 18.98% | 2.452 | 6.07 |
-| Original FMM-JEPA | 18.98% | 2.810 | 6.87 |
-| Standard ViT | 16.65% | 2.448 | 6.05 |
-| Wide ViT | 16.56% | 2.455 | 6.08 |
+| Earlier tiled FMM-JEPA | 18.9794% | 2.451 | 6.066 |
+| Original FMM-JEPA | 18.9785% | 2.813 | 6.872 |
+| Standard ViT | 16.6444% | 2.449 | 6.051 |
+| Wide ViT | 16.4901% | 2.457 | 6.078 |
 
-The tiled model beat standard ViT in 20 of 21 seeds and wide ViT in 19. Against original FMM-JEPA, top-1 accuracy matched on 20 seeds. On seed 14 the tiled model classified one additional image correctly. The step statistic averages each seed's median over updates 3–8,000. Active GPU time includes training, checkpointing and the final probe. All 21 FMM comparisons have settled charges for both arms. Two archived ViT runs include conservative charges after interruptions.
+The tiled model beat standard ViT in **23 of 24** seeds and wide ViT in **22 of 24**. Its mean paired gains were **2.335 percentage points** over standard ViT (nominal 95% paired interval 1.649–3.021) and **2.489 points** over wide ViT (1.782–3.197). These intervals summarize training-seed variation on the fixed test set.
+
+Compared with original FMM, the earlier tiled model changed 14 of 121,200 top-1 predictions across all seeds and test images. The number correct matched on 23 seeds. Seed 14 had one more correct prediction. The paired mean accuracy difference was +0.00083 points (95% interval −0.00088 to +0.00253). The replay specified no accuracy-equivalence margin. [Changed predictions](../results/tables/tiled_food101_prediction_changes.csv) · [Prediction audit](../notebooks/94_audit_and_export_tiled_food101.ipynb)
+
+The earlier tiled FMM had a lower median update time on every seed. Averaging the 24 seed medians over updates 3–8,000 gives **12.87% less time per update** than original FMM. Each seed saved **48.36 active GPU-minutes** on average (11.73%), including training, checkpointing and the final probe. Both FMM arms have settled charges for every seed. Two archived ViT runs include conservative charges after interruptions.
 
 The training runner pinned the tiled implementation with SHA-256 `d6f57afe9e2409c14a7d7d7757f64096383049dd7c4a498893f90129c4a78553`. Notebook 05 contains the subsequent backward-pass corrections. The table measures the earlier implementation. [Kernel history and validation](#replace-the-local-gather-with-a-tiled-reduction)
 
@@ -61,6 +65,12 @@ Tiling saved **93 ms per update (3.8% of the original time)** and reduced median
 ![Matched A100 timing for each of the six blocks. Tiling improves on the original FMM-JEPA in every block, and wide ViT is faster throughout.](../results/figures/tiled_attention_replay.png)
 
 The 93 ms mean saving fell short of the **180 ms target** set from the earlier fixed-update study. The nominal 95% paired Student *t* interval was 45–142 ms, calculated from the six within-block mean differences with five degrees of freedom. It describes timing variation in this one sequence on one A100. The six-block training replay predates the backward-pass correction. Its timings apply to the benchmarked revision. The released weights use the original untiled implementation. [Replay summary and validation checks](../results/tiled_attention_replay.json)
+
+## Matched A100 updates with the corrected public kernel
+
+Notebook 07 timed the released corrected tiled kernel against the corrected gathered reference on one A100 40 GB. Both used the same public EMA encoder tensors, seeded predictor, fresh AdamW optimizer, FP32 inputs and masks. Each update processed 128 images in eight microbatches. The corrected tiled path was faster in **6 of 6 paired blocks**, with median update times of **1.609 s tiled** and **1.698 s gathered** and a median paired speedup of **1.055×**. The loss, gradients, parameter update and checkpoint resume checks passed.
+
+These are complete JEPA compute updates on fixed inputs already resident on the GPU. They exclude input preparation, transfers, compilation, restore, disk I/O and probe evaluation. The 24-seed frozen-probe evidence in the opening section applies to the earlier tiled revision. [Notebook 07](../notebooks/07_validate_tiled_training.ipynb) · [Corrected A100 receipt](../results/public_tiled_training_validation.json)
 
 ## Further optimization and accuracy checks
 

@@ -16,7 +16,7 @@ Use the trained image encoder, audit every seed, or try a new attention variant 
 | Standard ViT | 1,816,896 | 2,263,296 | 16.64% |
 | Wide ViT (primary control) | 1,915,456 | 2,361,856 | 16.49% |
 
-The FMM-JEPA encoder had 232 fewer trainable parameters than wide ViT. Each arm used the same 446,400-parameter predictor during training. The released weights contain the frozen EMA encoder.
+This table reports the original untiled Food101 study. The FMM-JEPA encoder had 232 fewer trainable parameters than wide ViT. Each arm used the same 446,400-parameter predictor during training. The released weights contain the frozen EMA encoder.
 
 The paired 95% interval against wide ViT was **+1.78 to +3.20 percentage points**, above the prespecified **+0.5** target. FMM-JEPA led the wide control in **22 of 24 seeds**. Each model trained for **8,000 successful optimizer updates** and was evaluated on the same **5,050 fixed Food101 test images**.
 
@@ -91,7 +91,9 @@ python -m jupyterlab notebooks/02_image_embeddings.ipynb
 
 ## Training speed
 
-**Food101 speed replay, 3 December 2026 at 13:25 UTC.** Of 24 planned seeds, 21 had completed training and frozen-probe evaluation. The tiled implementation averaged **2.452 seconds per update**, compared with **2.810 seconds** for the original FMM. Each scored seed saved **48.0 active GPU-minutes** on average. Both implementations averaged **18.98%** top-1 accuracy. The replay used the earlier kernel revision. The public notebook includes two subsequent gradient corrections. [Replay results and kernel revisions](docs/SPEED.md#food101-speed-replay)
+**Final Food101 speed replay, 3 December 2026.** All **24 registered seeds** completed training and frozen-probe evaluation. The earlier tiled FMM used **2.451 seconds per update**, compared with **2.813 seconds** for original FMM. That is **12.87% less time per update** and **48.36 active GPU-minutes saved per seed**. Mean top-1 accuracy was **18.9794% tiled** and **18.9785% original**. The earlier tiled model beat standard ViT on 23 of 24 seeds and wide ViT on 22 of 24. [Per-seed results and paired intervals](docs/SPEED.md#food101-speed-replay)
+
+**Corrected public kernel.** A separate matched A100 check found median compute time of **1.609 seconds per update** with the corrected tiled kernel and **1.698 seconds** with the corrected gathered implementation. The tiled path was faster in all six paired blocks with fixed device-resident inputs. The 24-seed accuracy figures above refer to the earlier tiled revision. [Corrected training-step validation](docs/SPEED.md#matched-a100-updates-with-the-corrected-public-kernel)
 
 In the original study at 8,000 updates, FMM-JEPA took **48 minutes longer on average** than wide ViT. Median throughput was **45.5 vs. 52.1 images/s**. The timing breakdown places nearly all the overhead in model compute.
 
@@ -109,9 +111,11 @@ For the larger speed-up, I’m targeting **global attention’s backward pass**.
 
 | Stage | What I want to learn |
 | --- | --- |
-| **Measured** | The earlier tiled kernel saved time on each of the first 21 completed seeds and averaged within 0.2% of both ViTs' step times. |
-| **Next** | Finish the remaining Food101 seeds and publish the corrected kernel’s matched A100 training-step measurement. |
-| **Then** | Measure frozen-probe accuracy against wide ViT at equal GPU time. A full Food101 comparison requires both models trained on the same full split. |
+| **Measured** | The earlier tiled kernel reduced step time on all 24 seeds versus original FMM. Its mean of the per-seed median step times was 0.07% above standard ViT and 0.22% below wide ViT. |
+| **Validated** | The corrected public kernel passed full-update numerical and restart checks on an A100 and was faster than the corrected gathered path in all six timed blocks. |
+| **Open** | Measure the corrected model's frozen-probe accuracy against both ViTs at equal GPU time. A full Food101 comparison requires all arms trained on the same full split. |
+
+The formal research programme tracks the frozen encoder, machine-checked claims, token-scaling experiments and the planned ImageNet-100 and RESISC45 comparisons. [Research roadmap](research/ROADMAP.md) · [Mathematical manuscript](research/reports/manuscript.pdf)
 
 ### Longer-term research direction
 

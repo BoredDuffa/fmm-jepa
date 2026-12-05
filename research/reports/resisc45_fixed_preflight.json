@@ -1,0 +1,121 @@
+{
+  "status": "PASS",
+  "arms": [
+    {
+      "status": "PASS",
+      "arm": "vit",
+      "train_images": 18892,
+      "update_resume": {
+        "status": "PASS",
+        "arm": "vit",
+        "step": 2,
+        "compared": [
+          "model",
+          "optimizer",
+          "rng",
+          "sampler",
+          "scheduler",
+          "modes",
+          "witness"
+        ],
+        "witness": "8f2d1571651214c6fef28286e96f0e72f6008a86ecf0ec7ddd0f4d18b6775de2",
+        "data_sha256": [
+          "797a10aa7fe14656bd003a645eb75cfc8660b823938f147cf04239a2aafe36d7",
+          "5d036b3c5ef8d4ed3f7ac050440815f2bf07016a217f4bfa6bbcb6f048f20cde"
+        ],
+        "counts": {
+          "online": 2263296,
+          "predictor": 446400,
+          "teacher": 1816896
+        }
+      },
+      "timed_resume_boundaries": [
+        8,
+        24
+      ],
+      "seconds_per_successful_update": 2.246136835870857,
+      "wall_seconds_per_timed_update": 2.5683992424383177,
+      "timed_checkpoint_bytes": 34569787,
+      "protocol_sha256": "e0baf1f68ed5b348da43cc7df5cec824610f734cd834d620805dc140d8c8edfd"
+    },
+    {
+      "status": "PASS",
+      "arm": "vit_wide",
+      "train_images": 18892,
+      "update_resume": {
+        "status": "PASS",
+        "arm": "vit_wide",
+        "step": 2,
+        "compared": [
+          "model",
+          "optimizer",
+          "rng",
+          "sampler",
+          "scheduler",
+          "modes",
+          "witness"
+        ],
+        "witness": "d78c629d0a22a09043d41d9cb921386576a0aa4038ed524e6a12e49e5c2ac869",
+        "data_sha256": [
+          "797a10aa7fe14656bd003a645eb75cfc8660b823938f147cf04239a2aafe36d7",
+          "5d036b3c5ef8d4ed3f7ac050440815f2bf07016a217f4bfa6bbcb6f048f20cde"
+        ],
+        "counts": {
+          "online": 2361856,
+          "predictor": 446400,
+          "teacher": 1915456
+        }
+      },
+      "timed_resume_boundaries": [
+        8,
+        24
+      ],
+      "seconds_per_successful_update": 2.254709308996098,
+      "wall_seconds_per_timed_update": 2.588251130127901,
+      "timed_checkpoint_bytes": 36146747,
+      "protocol_sha256": "e0baf1f68ed5b348da43cc7df5cec824610f734cd834d620805dc140d8c8edfd"
+    },
+    {
+      "status": "PASS",
+      "arm": "kernel",
+      "train_images": 18892,
+      "update_resume": {
+        "status": "PASS",
+        "arm": "kernel",
+        "step": 2,
+        "compared": [
+          "model",
+          "optimizer",
+          "rng",
+          "sampler",
+          "scheduler",
+          "modes",
+          "witness"
+        ],
+        "witness": "da22800037b9d93583399811fbbcdd3a52aa8865471e10f7ea2c349c42a02432",
+        "data_sha256": [
+          "797a10aa7fe14656bd003a645eb75cfc8660b823938f147cf04239a2aafe36d7",
+          "5d036b3c5ef8d4ed3f7ac050440815f2bf07016a217f4bfa6bbcb6f048f20cde"
+        ],
+        "counts": {
+          "online": 2361624,
+          "predictor": 446400,
+          "teacher": 1915260
+        }
+      },
+      "timed_resume_boundaries": [
+        8,
+        24
+      ],
+      "seconds_per_successful_update": 2.519792728311586,
+      "wall_seconds_per_timed_update": 2.902459820936201,
+      "timed_checkpoint_bytes": 36174827,
+      "protocol_sha256": "e0baf1f68ed5b348da43cc7df5cec824610f734cd834d620805dc140d8c8edfd"
+    }
+  ],
+  "estimated_elapsed_hours_including_probe_buffer": 39.5321794018753,
+  "free_bytes": 73814732800,
+  "min_free_bytes": 26843545600,
+  "protocol_sha256": "e0baf1f68ed5b348da43cc7df5cec824610f734cd834d620805dc140d8c8edfd",
+  "deadline_unix": 1796503456
+}

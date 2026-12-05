@@ -1,0 +1,7 @@
+[mcp_servers.fmm_lean]
+command = "uv"
+args = ["run", "--locked", "--project", "research/formal/editor", "lean-lsp-mcp"]
+startup_timeout_sec = 120
+
+[mcp_servers.fmm_lean.env]
+LEAN_PROJECT_PATH = "research/formal"

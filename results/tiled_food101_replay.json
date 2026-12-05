@@ -2,9 +2,9 @@
   "schema": "tiled-food101-replay/v1",
   "run_id": "tiled-subset-confirmation-v1-24",
   "baseline_run_id": "two-gpu-confirmation-20261117-001",
-  "phase": "INTERIM_DESCRIPTIVE",
+  "phase": "FULL_COHORT",
   "planned_seeds": 24,
-  "complete_seeds": 21,
+  "complete_seeds": 24,
   "seeds": [
     2026111801,
     2026111802,
@@ -26,14 +26,13 @@
     2026111818,
     2026111819,
     2026111820,
-    2026111821
-  ],
-  "pending_seeds": [
+    2026111821,
     2026111822,
     2026111823,
     2026111824
   ],
-  "last_scored_at_utc": "2026-12-03T11:21:16.089586+00:00",
+  "pending_seeds": [],
+  "last_scored_at_utc": "2026-12-03T17:31:51.361493+00:00",
   "measured_kernel_sha256": "d6f57afe9e2409c14a7d7d7757f64096383049dd7c4a498893f90129c4a78553",
   "kernel_scope": "Historical first tiled FP32 radius-one kernel, head dimension 64, NVIDIA A100 40 GB.",
   "kernel_source_commit": "7f45d120270fe8840d71d1485828ee3f08704c19",
@@ -47,69 +46,69 @@
   "registration_sha256": "4cd5915ab7163862df016b2ee1696adce798aea6377c5240185a388ee6f9c6a5",
   "mean_per_seed": {
     "tiled": {
-      "linear_top1_pct": 18.982555398396983,
-      "knn20_pct": 8.323432343234323,
-      "median_update_seconds": 2.451613623403944,
-      "active_gpu_hours": 6.067440447905352
+      "linear_top1_pct": 18.97937293729373,
+      "knn20_pct": 8.306930693069306,
+      "median_update_seconds": 2.4510866049932662,
+      "active_gpu_hours": 6.065815377445294
     },
     "kernel": {
-      "linear_top1_pct": 18.98161244695898,
-      "knn20_pct": 8.324375294672324,
-      "median_update_seconds": 2.8103879238809273,
-      "active_gpu_hours": 6.866910887745441
+      "linear_top1_pct": 18.97854785478548,
+      "knn20_pct": 8.307755775577558,
+      "median_update_seconds": 2.813135561371269,
+      "active_gpu_hours": 6.871854784997298
     },
     "vit": {
-      "linear_top1_pct": 16.64780763790665,
-      "knn20_pct": 7.670909948137671,
-      "median_update_seconds": 2.4475529493182324,
-      "active_gpu_hours": 6.049563903637484
+      "linear_top1_pct": 16.644389438943893,
+      "knn20_pct": 7.683168316831683,
+      "median_update_seconds": 2.44935287092734,
+      "active_gpu_hours": 6.051292589164806
     },
     "vit_wide": {
-      "linear_top1_pct": 16.556341348420556,
-      "knn20_pct": 7.594530881659594,
-      "median_update_seconds": 2.455417248899683,
-      "active_gpu_hours": 6.0782128402113145
+      "linear_top1_pct": 16.49009900990099,
+      "knn20_pct": 7.575082508250825,
+      "median_update_seconds": 2.4565282123916745,
+      "active_gpu_hours": 6.077508593419615
     }
   },
   "tiled_minus_control": {
     "kernel": {
-      "mean_linear_gain_pp": 0.0009429514380010284,
+      "mean_linear_gain_pp": 0.0008250825082508998,
       "paired_t_ci95_pp": [
-        -0.0010240107942158746,
-        0.002909913670217931
+        -0.0008817307016659551,
+        0.0025318957181677546
       ],
       "wins": 1,
-      "ties": 20,
+      "ties": 23,
       "losses": 0,
-      "update_time_reduction_pct": 12.766006337713831,
-      "mean_active_gpu_minutes_saved": 47.96822639040529,
-      "active_gpu_time_reduction_pct": 11.642359321522699
+      "update_time_reduction_pct": 12.869943466269406,
+      "mean_active_gpu_minutes_saved": 48.362364453120236,
+      "active_gpu_time_reduction_pct": 11.729575678923787
     },
     "vit": {
-      "mean_linear_gain_pp": 2.334747760490335,
+      "mean_linear_gain_pp": 2.334983498349835,
       "paired_t_ci95_pp": [
-        1.5683830767023568,
-        3.101112444278313
+        1.6494666032919891,
+        3.020500393407681
       ],
-      "wins": 20,
+      "wins": 23,
       "ties": 0,
       "losses": 1,
-      "update_time_reduction_pct": -0.1659075072039995,
-      "mean_active_gpu_minutes_saved": -1.0725926560721,
-      "active_gpu_time_reduction_pct": -0.29550137088592
+      "update_time_reduction_pct": -0.07078335206431863,
+      "mean_active_gpu_minutes_saved": -0.8713672968293018,
+      "active_gpu_time_reduction_pct": -0.23999481212479967
     },
     "vit_wide": {
-      "mean_linear_gain_pp": 2.426214049976426,
+      "mean_linear_gain_pp": 2.4892739273927393,
       "paired_t_ci95_pp": [
-        1.6644339299683364,
-        3.1879941699845156
+        1.7815518224534141,
+        3.1969960323320645
       ],
-      "wins": 19,
+      "wins": 22,
       "ties": 0,
       "losses": 2,
-      "update_time_reduction_pct": 0.15490750085115357,
-      "mean_active_gpu_minutes_saved": 0.6463435383577298,
-      "active_gpu_time_reduction_pct": 0.17722960003466737
+      "update_time_reduction_pct": 0.2215161776265684,
+      "mean_active_gpu_minutes_saved": 0.7015929584592229,
+      "active_gpu_time_reduction_pct": 0.1924014716652378
     }
   },
   "top1_prediction_changes_vs_original": 14,
@@ -121,7 +120,7 @@
     "paired_t_ci95_pp": "Nominal two-sided paired Student 95% interval across training seeds on the same evaluation images, in percentage points."
   },
   "file_sha256": {
-    "results/tables/tiled_food101_replay.csv": "61670622278c5d64f20b2c29a8987abe366bd3c6a971461c451458d948201012",
+    "results/tables/tiled_food101_replay.csv": "86172cdf786754480f69857fe3887bff99024f97342bd9f3d69bcdc9ae3a590d",
     "results/tables/tiled_food101_prediction_changes.csv": "a7f2f0d52ae4ba0ba57dedb1c7a13ea765162a9e15fa5dc22571b34b81bd7a15"
   }
 }

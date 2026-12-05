@@ -29,3 +29,5 @@ jobs:
           python -m pip install -r requirements.txt
       - name: Run public notebooks in fresh kernels
         run: jupyter execute --timeout=150 notebooks/0[0-5]_*.ipynb notebooks/07_validate_tiled_training.ipynb notebooks/94_audit_and_export_tiled_food101.ipynb
+      - name: Verify the analytic gradient and rank reference against the frozen operator
+        run: jupyter execute --timeout=150 research/verification/numerical_reference.ipynb

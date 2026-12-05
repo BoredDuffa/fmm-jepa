@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "synthetic_only": true,
+  "dataset_rows_opened": 0,
+  "prediction_files_opened": 0,
+  "gpu_used": false,
+  "result_rows": {
+    "endpoints": 18,
+    "paired_differences": 12,
+    "arm_means": 6,
+    "paired_means": 4
+  },
+  "expected_rejections": [
+    "wrong independent metrics pin",
+    "tampered top5 aggregate",
+    "missing member",
+    "unlocked outcome conflicts with ledger",
+    "checkpoint bytes differ from locked score",
+    "edited probe receipt bytes",
+    "write inside input tree"
+  ],
+  "fixture_positive_checks": [
+    "throughput and retry charges",
+    "crossing charges",
+    "known and missing clocks",
+    "stage peak allocation units",
+    "paired percentage-point differences",
+    "CSV hash round trip",
+    "null provider bill"
+  ],
+  "analysis_sha256": "7d75d9d46859ada5d880b81532eb51876abf4e95c3d3fa27e0c16940c19698cd"
+}
