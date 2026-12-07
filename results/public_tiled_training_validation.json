@@ -1,0 +1,216 @@
+{
+  "blocks_faster": 6,
+  "completed_utc": "2026-12-03T16:49:23.120442+00:00",
+  "conditions": {
+    "accumulation": 8,
+    "cuda": "12.9",
+    "device": "NVIDIA A100-SXM4-40GB",
+    "dtype": "float32",
+    "encoder_state_sha256": "a19973e779f40d14eaccb802219a6a5f698473ec11747d760d9bfb3c202d842a",
+    "initialization": "public EMA weights copied to online and target, seeded predictor, fresh AdamW",
+    "membership_sha256": "806c041f43d268d41f656444dfffca122437cf3fc90a673bf3931011cd761cac",
+    "microbatch": 16,
+    "patch_grid": [
+      32,
+      32
+    ],
+    "pillow": "12.3.0",
+    "prepared_inputs_sha256": "90cdbb56809a6093387e4ae98b97a6d3eab2192705740231b5757655c233410b",
+    "safetensors": "0.8.0",
+    "schema": "public-tiled-training-validation/v1",
+    "seed": 2026111801,
+    "selected_train_images": 256,
+    "source_sha256": {
+      "notebooks/00_encoder_definitions.ipynb": "133c89f04dc48f7d8bafe7584cc52c69cb3186f9ad5c3dd59d1c949879ae71c8",
+      "notebooks/05_tiled_local_attention.ipynb": "3ea53863f4539ddcd672d386849a193dd755eaa90f290f074ac21ae30757ea75",
+      "notebooks/07_validate_tiled_training.ipynb": "4012061f92a49fd066f66245544c08a0164bc8f562cc4a4a13e3c9ed9114c895",
+      "recovered_source/experiments/15_vit_geometry/encoder.ipynb": "d3036b5a8a4adf96c2e71ad68500707022246c080226ebae0be02cdce9f36612",
+      "recovered_source/experiments/18_learned_kernel/operator.ipynb": "a1a2f0e94bb56840a688ffa0d57e70fc87c2890b7350410a2df57dc32c78bb86",
+      "recovered_source/experiments/19_compute_and_gate/operator.ipynb": "d3189f2bfa001455c5913eb5b15718a54287b948329ab18a5c93a5c8e2092d6a",
+      "recovered_source/fmm_jepa/bootstrap.ipynb": "6ac58bbe29e557125548fa4f7962e0387d2480c340b50d1323b1741ff9f332f6",
+      "recovered_source/fmm_jepa/data.ipynb": "4ad859e38e40635a1def587483c60da10b1def6ea181fc4318ebe135dea23f52",
+      "recovered_source/fmm_jepa/models.ipynb": "22de54dac2162ed269b084f008cd94532c7e0dda58d529ff9e037660156cbfcf"
+    },
+    "timing_blocks_planned": 6,
+    "torch": "2.9.1+cu129",
+    "triton": "3.5.1",
+    "weights_sha256": "84d5cc021e448c411d6ca5fc1f0e848e577962aa17c4c29b57ddee04dbf57f2a"
+  },
+  "cpu_preflight_loss": 0.5613394379615784,
+  "median_paired_speedup": 1.0548771674431727,
+  "median_update_seconds": {
+    "auto": 1.6087951690133195,
+    "reference": 1.6975808210263494
+  },
+  "numerical": {
+    "default_loss": 0.5335699319839478,
+    "differences": {
+      "gradients": {
+        "max_abs": 4.656612873077393e-10,
+        "relative_l2": 6.40417376574039e-08
+      },
+      "online_update": {
+        "max_abs": 1.7881393432617188e-07,
+        "relative_l2": 1.8850214687072072e-06
+      },
+      "outputs": {
+        "max_abs": 2.1457672119140625e-06,
+        "relative_l2": 2.8244098491931816e-07
+      },
+      "teacher": {
+        "max_abs": 1.4901161193847656e-08,
+        "relative_l2": 5.257526935012176e-10
+      }
+    },
+    "limits_max_abs_and_relative_l2": {
+      "gradients": [
+        2e-05,
+        0.0002
+      ],
+      "online_update": [
+        4e-05,
+        0.002
+      ],
+      "outputs": [
+        0.0005,
+        2e-05
+      ],
+      "teacher": [
+        3e-06,
+        1e-06
+      ]
+    },
+    "reference_loss": 0.5335699319839478,
+    "status": "PASS",
+    "tiled_local_calls": {
+      "auto": 64,
+      "reference": 0
+    }
+  },
+  "paired_blocks": [
+    {
+      "auto": {
+        "incremental_peak_cuda_bytes": 2056770560,
+        "loss": 0.5137128233909607,
+        "seconds": 1.6064684789744206
+      },
+      "block": 1,
+      "identity": "fd69df64dc45c1d0826606f95d988be2e65ece50b14b6230288501ea90a45711",
+      "order": [
+        "reference",
+        "auto"
+      ],
+      "reference": {
+        "incremental_peak_cuda_bytes": 2566513664,
+        "loss": 0.5137128233909607,
+        "seconds": 1.7003607719670981
+      }
+    },
+    {
+      "auto": {
+        "incremental_peak_cuda_bytes": 2056770560,
+        "loss": 0.5137128233909607,
+        "seconds": 1.6081009820336476
+      },
+      "block": 2,
+      "identity": "fd69df64dc45c1d0826606f95d988be2e65ece50b14b6230288501ea90a45711",
+      "order": [
+        "auto",
+        "reference"
+      ],
+      "reference": {
+        "incremental_peak_cuda_bytes": 2566513664,
+        "loss": 0.5137128233909607,
+        "seconds": 1.7105099429609254
+      }
+    },
+    {
+      "auto": {
+        "incremental_peak_cuda_bytes": 2056770560,
+        "loss": 0.5137128233909607,
+        "seconds": 1.6094893559929915
+      },
+      "block": 3,
+      "identity": "fd69df64dc45c1d0826606f95d988be2e65ece50b14b6230288501ea90a45711",
+      "order": [
+        "reference",
+        "auto"
+      ],
+      "reference": {
+        "incremental_peak_cuda_bytes": 2566513664,
+        "loss": 0.5137128233909607,
+        "seconds": 1.6946626410353929
+      }
+    },
+    {
+      "auto": {
+        "incremental_peak_cuda_bytes": 2056770560,
+        "loss": 0.5137128233909607,
+        "seconds": 1.6113765559857711
+      },
+      "block": 4,
+      "identity": "fd69df64dc45c1d0826606f95d988be2e65ece50b14b6230288501ea90a45711",
+      "order": [
+        "auto",
+        "reference"
+      ],
+      "reference": {
+        "incremental_peak_cuda_bytes": 2566513664,
+        "loss": 0.5137128233909607,
+        "seconds": 1.6913470100262202
+      }
+    },
+    {
+      "auto": {
+        "incremental_peak_cuda_bytes": 2056770560,
+        "loss": 0.5137128233909607,
+        "seconds": 1.6054466150235385
+      },
+      "block": 5,
+      "identity": "fd69df64dc45c1d0826606f95d988be2e65ece50b14b6230288501ea90a45711",
+      "order": [
+        "reference",
+        "auto"
+      ],
+      "reference": {
+        "incremental_peak_cuda_bytes": 2566513664,
+        "loss": 0.5137128233909607,
+        "seconds": 1.6966919950209558
+      }
+    },
+    {
+      "auto": {
+        "incremental_peak_cuda_bytes": 2056770560,
+        "loss": 0.5137128233909607,
+        "seconds": 1.6150649629998952
+      },
+      "block": 6,
+      "identity": "fd69df64dc45c1d0826606f95d988be2e65ece50b14b6230288501ea90a45711",
+      "order": [
+        "auto",
+        "reference"
+      ],
+      "reference": {
+        "incremental_peak_cuda_bytes": 2566513664,
+        "loss": 0.5137128233909607,
+        "seconds": 1.698469647031743
+      }
+    }
+  ],
+  "resume": {
+    "equal_checks": [
+      "loss",
+      "model_including_teacher_and_predictor",
+      "optimizer",
+      "rng",
+      "input_cursor"
+    ],
+    "restored_step": 1,
+    "resumed_loss": 0.5137128233909607,
+    "status": "PASS",
+    "uninterrupted_loss": 0.5137128233909607,
+    "verified_step": 2
+  },
+  "scope": "One A100, full corrected JEPA compute on fixed device-resident inputs; excludes data preparation, transfers, compilation, restore, disk I/O, and probe.",
+  "status": "PASS"
+}

@@ -25,6 +25,6 @@ The public encoder loads the same released EMA tensors with strict state-diction
 
 The model was self-supervised on a class-balanced 10,100-image subset of Food101. The study fitted a separate supervised linear classifier on frozen embeddings and evaluated it on a fixed, balanced 5,050-image subset of the official test split. You can recount predictions for all 24 seeds and refit the three probes for the released seed using the public embeddings. Prior use of the test images could only be partially audited. [Reproduction guide](docs/REPRODUCING.md)
 
-This model is an early research encoder for representation experiments. Performance outside the tested Food101 setup remains unestablished. In the original study, FMM-JEPA used more training time than both ViT variants at the same update count. The subsequent speed replay records the effect of tiling. [Speed study](docs/SPEED.md)
+These checkpoints come from the original Food101 study. Later experiments trained separate encoders on RESISC45 and measured full-update speed on synthetic inputs. The RESISC45 accuracy ordering depended on the training budget. Performance on a new dataset or deployment shape needs its own evaluation. [Benchmark results](docs/BENCHMARKS.md) · [Food101 speed replay](docs/SPEED.md)
 
 [Study protocol](docs/STUDY.md) · [Recomputed study results](notebooks/01_audit_food101.ipynb)

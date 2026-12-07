@@ -4,6 +4,8 @@
 
 I plan to test FMM-JEPA on more datasets over time to see how well the Food101 findings carry over. [Suggest a dataset](#feedback-and-ideas)
 
+**December benchmark update.** Across all 24 Food101 seeds, the tiled replay cut time per update by **12.9%** and both versions averaged **18.98%** top-1. The first held-out benchmark on RESISC45 favored FMM-JEPA at equal updates and Wide ViT at equal training time. [Benchmark results, data and caveats](docs/BENCHMARKS.md)
+
 Use the trained image encoder, audit every seed, or try a new attention variant from a notebook. On supported NVIDIA A100s, the public loader selects the corrected tiled local-attention implementation for FMM-JEPA.
 
 [Reproduce the result](#reproduce-the-food101-result) · [Get embeddings](notebooks/02_image_embeddings.ipynb) · [Related work](#related-work) · [Read the model card](MODEL_CARD.md) · [Contribute](CONTRIBUTING.md) · [Share feedback](#feedback-and-ideas)
@@ -91,7 +93,7 @@ python -m jupyterlab notebooks/02_image_embeddings.ipynb
 
 ## Training speed
 
-**Food101 speed replay, 3 December 2026 at 13:25 UTC.** Of 24 planned seeds, 21 had completed training and frozen-probe evaluation. The tiled implementation averaged **2.452 seconds per update**, compared with **2.810 seconds** for the original FMM. Each scored seed saved **48.0 active GPU-minutes** on average. Both implementations averaged **18.98%** top-1 accuracy. The replay used the earlier kernel revision. The public notebook includes two subsequent gradient corrections. [Replay results and kernel revisions](docs/SPEED.md#food101-speed-replay)
+**Completed Food101 replay.** The earlier tiled kernel averaged **2.451 seconds per update** across 24 seeds, compared with **2.813** for original FMM-JEPA and **2.457** for Wide ViT. It saved **48.36 active GPU-minutes** per seed on average. The corrected kernel used by the public loader has a separate A100 training-step and checkpoint-resume validation. [Full replay](docs/SPEED.md#food101-speed-replay) · [Corrected kernel validation](docs/SPEED.md#validate-the-corrected-public-kernel)
 
 In the original study at 8,000 updates, FMM-JEPA took **48 minutes longer on average** than wide ViT. Median throughput was **45.5 vs. 52.1 images/s**. The timing breakdown places nearly all the overhead in model compute.
 
@@ -109,9 +111,9 @@ For the larger speed-up, I’m targeting **global attention’s backward pass**.
 
 | Stage | What I want to learn |
 | --- | --- |
-| **Measured** | The earlier tiled kernel saved time on each of the first 21 completed seeds and averaged within 0.2% of both ViTs' step times. |
-| **Next** | Finish the remaining Food101 seeds and publish the corrected kernel’s matched A100 training-step measurement. |
-| **Then** | Measure frozen-probe accuracy against wide ViT at equal GPU time. A full Food101 comparison requires both models trained on the same full split. |
+| **Measured** | The 24-seed Food101 replay is complete. RESISC45 has held-out scores at equal updates and equal active training time. Synthetic A100 tests measured how full-update time changes with image size. |
+| **In development** | Caltech-256 pilot comparing FMM-JEPA with both ViT controls at both training budgets. |
+| **Open** | Test the large-image speed crossover on real images and measure accuracy at equal GPU time in more settings. |
 
 ### Longer-term research direction
 

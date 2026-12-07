@@ -6,7 +6,9 @@ To recalculate a figure's headline, start with the [reproduction guide](../docs/
 
 Each numbered figure is one PDF page after the index. The paired interval uses seeds as the unit. Historical use of the fixed Food101 test membership is unverified.
 
-The subsequent speed replay used the same Food101 training subset, seeds, update budget and probe. Its table covers four implementations and records which trained kernel produced the tiled results. [Replay summary](tiled_food101_replay.json) · [Scores and timings by seed](tables/tiled_food101_replay.csv) · [Recount the tiled predictions](../notebooks/94_audit_and_export_tiled_food101.ipynb)
+The subsequent speed replay used the same Food101 training subset, 24 seeds, update budget and probe. Its table covers four implementations and identifies which kernel produced the tiled results. [Replay summary](tiled_food101_replay.json) · [Scores and timings by seed](tables/tiled_food101_replay.csv) · [Recount the tiled predictions](../notebooks/94_audit_and_export_tiled_food101.ipynb)
+
+See the [December benchmark update](../docs/BENCHMARKS.md) for the RESISC45 held-out results and the synthetic A100 scaling sweep.
 
 **01 · FMM-JEPA clears the prespecified gain against wide ViT**   [SVG](figures/01_primary-effect.svg) · [PNG](figures/01_primary-effect.png)
 
