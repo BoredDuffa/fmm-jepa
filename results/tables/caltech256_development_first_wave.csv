@@ -1,0 +1,4 @@
+seed,split,design,arm,updates,n_evaluated,top1_correct,top1_percent,active_seconds_per_update
+2026120501,development,updates,kernel,8000,2560,572,22.34375,3.025966728992638
+2026120501,development,updates,vit,8000,2560,473,18.4765625,2.759805937692881
+2026120501,development,updates,vit_wide,8000,2560,465,18.1640625,2.7571209464793704

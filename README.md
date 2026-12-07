@@ -4,7 +4,7 @@
 
 I plan to test FMM-JEPA on more datasets over time to see how well the Food101 findings carry over. [Suggest a dataset](#feedback-and-ideas)
 
-**December benchmark update.** Across all 24 Food101 seeds, the tiled replay cut time per update by **12.9%** and both versions averaged **18.98%** top-1. The first held-out benchmark on RESISC45 favored FMM-JEPA at equal updates and Wide ViT at equal training time. [Benchmark results, data and caveats](docs/BENCHMARKS.md)
+**December benchmark update.** Across all 24 Food101 seeds, the tiled replay cut time per update by **12.9%** and both versions averaged **18.98%** top-1. On RESISC45, FMM-JEPA had the higher mean at equal updates and Wide ViT had the higher mean at equal active training time. The three-seed intervals leave the accuracy comparison inconclusive. [Benchmark results and data](docs/BENCHMARKS.md) · [Lean-checked operation counts](docs/BENCHMARKS.md#what-scales-linearly)
 
 Use the trained image encoder, audit every seed, or try a new attention variant from a notebook. On supported NVIDIA A100s, the public loader selects the corrected tiled local-attention implementation for FMM-JEPA.
 
