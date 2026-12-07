@@ -4,7 +4,7 @@
 
 I plan to test FMM-JEPA on more datasets over time to see how well the Food101 findings carry over. [Suggest a dataset](#feedback-and-ideas)
 
-**December benchmark update.** Across all 24 Food101 seeds, the tiled replay cut time per update by **12.9%** and both versions averaged **18.98%** top-1. On RESISC45, FMM-JEPA had the higher mean at equal updates and Wide ViT had the higher mean at equal active training time. The three-seed intervals leave the accuracy comparison inconclusive. [Benchmark results and data](docs/BENCHMARKS.md) · [Lean-checked operation counts](docs/BENCHMARKS.md#what-scales-linearly)
+**December benchmark update.** Across all 24 Food101 seeds, the tiled replay cut time per update by **12.9%** and both versions averaged **18.98%** top-1. On RESISC45, FMM-JEPA had the higher mean at equal updates and Wide ViT had the higher mean at equal active training time. The three-seed intervals leave the accuracy comparison inconclusive. [Benchmark results and data](docs/BENCHMARKS.md) · [Complexity and Lean proofs](#complexity-and-lean-proofs)
 
 Use the trained image encoder, audit every seed, or try a new attention variant from a notebook. On supported NVIDIA A100s, the public loader selects the corrected tiled local-attention implementation for FMM-JEPA.
 
@@ -60,6 +60,12 @@ flowchart LR
 Each head mixes a global summary and an exact neighborhood softmax. For global output $g_i$, local output $\ell_i$, and a learned gate $\gamma$, the output is $y_i=(1-\gamma)g_i+\gamma\ell_i$.
 
 [Mathematical formulation](docs/ATTENTION.md) · [Experiment protocol](docs/STUDY.md)
+
+### Complexity and Lean proofs
+
+**Encoder attention mixing is $O(N)$ at fixed rank.** For $N$ padded patch-token slots, feature rank $R$, head width $d$, and at most $L$ neighbours per patch, Lean checks that the forward mixing contractions use $N(4Rd + R + 2Ld + 2d)$ scalar multiplications per head. This grows linearly in $N$ when $R$, $d$, and $L$ stay fixed. [Lean operation-count proof](https://github.com/BoredDuffa/fmm-jepa/blob/20747f31ebaa229a24ffab2865e348b9072a6f97/research/formal/FMMJEPA/TimeComplexity.lean)
+
+**The full training update still contains quadratic work.** The dense JEPA predictor does pairwise attention over its context and target slots. Under the current masking policy, the target lengths grow with the number of image patches, giving the update a quadratic arithmetic lower bound. GPU step time is measured separately. [Lean predictor proof](https://github.com/BoredDuffa/fmm-jepa/blob/20747f31ebaa229a24ffab2865e348b9072a6f97/research/formal/FMMJEPA/PredictorSequenceCost.lean) · [Assumptions and rank bounds](docs/BENCHMARKS.md#what-scales-linearly)
 
 ## Related work
 
